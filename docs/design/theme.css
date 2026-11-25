@@ -1,0 +1,72 @@
+/* Theme: shadcn-like, neutral, flat, 1px borders, small radius.
+   Secondary text uses the solid tokens --color-muted and --color-subtle, never
+   opacity (text-base-content/60 reads far weaker on dark than on light).
+   Status colors differ in lightness, not only hue, so they stay apart under
+   color blindness; still pair them with an icon or text. Comparison and
+   contrast figures: palette/index.html. */
+html[data-theme="schlemmer"] {
+  color-scheme: light;
+  --color-base-100: oklch(100% 0 0);
+  --color-base-200: oklch(97% 0 0);
+  --color-base-300: oklch(89% 0 0);
+  --color-base-content: oklch(14.5% 0 0);
+  --color-muted: oklch(48% 0 0);
+  --color-subtle: oklch(55% 0 0);
+  --color-primary: oklch(20.5% 0 0);
+  --color-primary-content: oklch(98.5% 0 0);
+  --color-secondary: oklch(97% 0 0);
+  --color-secondary-content: oklch(20.5% 0 0);
+  --color-accent: oklch(53% 0.15 50);
+  --color-accent-content: oklch(98.5% 0 0);
+  --color-neutral: oklch(20.5% 0 0);
+  --color-neutral-content: oklch(98.5% 0 0);
+  --color-info: oklch(50% 0.12 250);
+  --color-info-content: oklch(98.5% 0 0);
+  --color-success: oklch(50% 0.11 175);
+  --color-success-content: oklch(98.5% 0 0);
+  --color-warning: oklch(52% 0.11 65);
+  --color-warning-content: oklch(98.5% 0 0);
+  --color-error: oklch(51% 0.2 25);
+  --color-error-content: oklch(98.5% 0 0);
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+html[data-theme="schlemmer-dark"] {
+  color-scheme: dark;
+  --color-base-100: oklch(20% 0 0);
+  --color-base-200: oklch(24% 0 0);
+  --color-base-300: oklch(34% 0 0);
+  --color-base-content: oklch(93% 0 0);
+  --color-muted: oklch(80% 0 0);
+  --color-subtle: oklch(72% 0 0);
+  --color-primary: oklch(90% 0 0);
+  --color-primary-content: oklch(20% 0 0);
+  --color-secondary: oklch(28% 0 0);
+  --color-secondary-content: oklch(93% 0 0);
+  --color-accent: oklch(74% 0.14 55);
+  --color-accent-content: oklch(20% 0.03 50);
+  --color-neutral: oklch(28% 0 0);
+  --color-neutral-content: oklch(93% 0 0);
+  --color-info: oklch(72% 0.11 250);
+  --color-info-content: oklch(20% 0.03 250);
+  --color-success: oklch(80% 0.12 170);
+  --color-success-content: oklch(20% 0.03 170);
+  --color-warning: oklch(86% 0.13 90);
+  --color-warning-content: oklch(22% 0.05 75);
+  --color-error: oklch(70% 0.16 20);
+  --color-error-content: oklch(18% 0.03 22);
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}

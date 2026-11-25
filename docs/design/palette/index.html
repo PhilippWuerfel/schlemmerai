@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SchlemmerAI – Farbpaletten im Vergleich</title>
+<!-- Comparison page only: CDN builds, like ../mockup.html. -->
+<link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --color-base-100: oklch(100% 0 0);
+    --color-base-200: oklch(97% 0 0);
+    --color-base-300: oklch(92.2% 0 0);
+    --color-base-content: oklch(14.5% 0 0);
+    --color-muted: oklch(48% 0 0);
+    --color-subtle: oklch(55% 0 0);
+    --color-primary: oklch(20.5% 0 0);
+    --color-primary-content: oklch(98.5% 0 0);
+    --color-accent: oklch(62% 0.16 45);
+    --color-accent-content: oklch(98.5% 0 0);
+    --color-success: oklch(60% 0.13 155);
+    --color-warning: oklch(75% 0.15 75);
+    --color-error: oklch(57.7% 0.245 27.325);
+    --color-info: oklch(60% 0.12 245);
+  }
+</style>
+<link href="palette.css" rel="stylesheet">
+<style>
+  .menu :where(a).menu-active { background: var(--color-base-200); color: var(--color-base-content); font-weight: 500; }
+  #grid.cvd-protan { filter: url(#protan); }
+  #grid.cvd-deutan { filter: url(#deutan); }
+  #grid.cvd-tritan { filter: url(#tritan); }
+  #grid.cvd-achroma { filter: grayscale(1); }
+  .metrics td { padding: 2px 6px; white-space: nowrap; }
+  .metrics td:first-child { padding-left: 0; white-space: normal; }
+</style>
+</head>
+<body class="antialiased min-h-dvh" data-theme="l1" id="page">
+
+<!-- Machado et al. (2009), severity 1.0 -->
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+  <filter id="protan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0"/></filter>
+  <filter id="deutan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/></filter>
+  <filter id="tritan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0"/></filter>
+</svg>
+
+<header class="sticky top-0 z-20 border-b border-base-300 bg-base-100/95 backdrop-blur">
+  <div class="max-w-[1800px] mx-auto px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+    <div class="mr-auto">
+      <h1 class="font-semibold tracking-tight">Farbpaletten im Vergleich</h1>
+      <p class="text-xs text-muted">Erster Entwurf gegen drei Alternativen; „gewählt“ steht in ../theme.css, gleiche Inhalte. Kennzahlen werden live aus den gerenderten Farben berechnet.</p>
+    </div>
+    <div class="join" role="radiogroup" aria-label="Modus">
+      <input class="join-item btn btn-sm" type="radio" name="mode" value="light" aria-label="Hell" checked>
+      <input class="join-item btn btn-sm" type="radio" name="mode" value="dark" aria-label="Dunkel">
+      <input class="join-item btn btn-sm" type="radio" name="mode" value="all" aria-label="Beide">
+    </div>
+    <label class="flex items-center gap-2 text-sm">Sehsimulation
+      <select id="cvd" class="select select-sm w-48">
+        <option value="">Normal</option>
+        <option value="protan">Protanopie (rot-blind)</option>
+        <option value="deutan">Deuteranopie (grün-blind)</option>
+        <option value="tritan">Tritanopie (blau-blind)</option>
+        <option value="achroma">Graustufen</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main class="max-w-[1800px] mx-auto px-4 py-6">
+  <div id="grid" class="grid gap-4 grid-cols-[repeat(auto-fill,minmax(340px,1fr))]"></div>
+
+  <section class="mt-10 max-w-3xl text-sm space-y-2">
+    <h2 class="font-semibold">So liest du die Kennzahlen</h2>
+    <ul class="list-disc ml-5 space-y-1 text-muted">
+      <li><b>WCAG</b>: Kontrastverhältnis nach WCAG 2 (AA: 4,5 für normalen Text). Überschätzt den Kontrast auf dunklem Grund.</li>
+      <li><b>Lc</b>: APCA-Lesekontrast (Betrag). Richtwerte: ≥ 75 Fließtext, ≥ 60 kleiner Sekundärtext, ≥ 45 große oder nebensächliche Schrift.</li>
+      <li><b>Farbabstand</b>: OKLab-Abstand ×100 zwischen zwei Statusfarben unter simulierter Farbenblindheit. Unter ~10 schwer unterscheidbar, unter ~5 praktisch gleich.</li>
+      <li>Die Vorschläge ersetzen Text-Transparenz durch feste Töne <code>muted</code> (statt /60) und <code>subtle</code> (statt /50, /40). Bei „Vorher“ sind diese Töne die heutigen Transparenzwerte.</li>
+    </ul>
+  </section>
+</main>
+
+<template id="panel">
+  <article class="rounded-box border border-base-300 overflow-hidden flex flex-col">
+    <div class="px-4 pt-4 pb-3 border-b border-base-300">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="font-semibold tracking-tight" data-name></h2>
+        <span class="badge badge-sm badge-outline" data-tag></span>
+      </div>
+      <p class="text-xs text-muted mt-1" data-desc></p>
+    </div>
+
+    <div class="p-4 space-y-5 text-sm">
+      <!-- Navigation -->
+      <div class="rounded-box border border-base-300 bg-base-200/40 p-2 space-y-2">
+        <div class="flex items-center gap-2 px-1">
+          <span class="grid place-items-center size-7 rounded-field bg-primary text-primary-content"><i data-icon="chef-hat" class="size-4"></i></span>
+          <span class="font-semibold tracking-tight">SchlemmerAI</span>
+        </div>
+        <ul class="menu menu-sm w-full p-0 gap-0.5">
+          <li><a class="menu-active"><i data-icon="sparkles" class="size-4"></i>Kochen</a></li>
+          <li><a><i data-icon="package" class="size-4"></i>Vorrat</a></li>
+          <li><a><i data-icon="book" class="size-4"></i>Rezepte</a></li>
+        </ul>
+        <div class="rounded-box border border-base-300 bg-base-100 p-2.5">
+          <div class="flex justify-between text-xs"><span class="text-muted">KI-Anfragen heute</span><span class="font-medium">7 / 20</span></div>
+          <progress class="progress h-1.5 w-full mt-2" value="7" max="20"></progress>
+        </div>
+      </div>
+
+      <!-- Chat + recipe -->
+      <div class="divider text-xs text-subtle my-0">Heute</div>
+      <div class="flex justify-end"><div class="max-w-[85%] rounded-box bg-base-200 px-3.5 py-2">Etwas Schnelles mit Linsen, höchstens 30 Minuten.</div></div>
+      <p>Wie wär's mit einem cremigen Dal? Kokosmilch und Kurkuma hast du nicht im Vorrat – ich habe sie als Extras markiert.</p>
+      <div class="card card-border bg-base-100">
+        <div class="card-body p-4 gap-3">
+          <div>
+            <h3 class="text-base font-semibold tracking-tight">Rote-Linsen-Dal mit Spinat</h3>
+            <div class="flex gap-4 text-xs text-muted mt-1">
+              <span class="flex items-center gap-1"><i data-icon="clock" class="size-3.5"></i>30 Min</span>
+              <span class="flex items-center gap-1"><i data-icon="users" class="size-3.5"></i>2 Portionen</span>
+            </div>
+          </div>
+          <div>
+            <h4 class="text-xs font-medium uppercase tracking-wide text-subtle mb-1.5">Zutaten</h4>
+            <ul class="space-y-0.5">
+              <li>200 g rote Linsen</li>
+              <li>400 g passierte Tomaten</li>
+              <li class="flex items-center gap-2">200 ml Kokosmilch <span class="badge badge-xs badge-accent badge-soft">Extra</span></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-xs font-medium uppercase tracking-wide text-subtle mb-1.5">Zubereitung</h4>
+            <ol class="list-decimal list-outside ml-4 space-y-0.5 marker:text-subtle">
+              <li>Zwiebel, Knoblauch und Ingwer glasig anschwitzen.</li>
+              <li>Linsen, Tomaten und 400 ml Wasser zugeben, 15 Minuten köcheln.</li>
+            </ol>
+          </div>
+          <div class="card-actions justify-between items-center">
+            <i data-icon="star" class="size-4 fill-current text-accent"></i>
+            <button class="btn btn-primary btn-sm"><i data-icon="bookmark" class="size-4"></i>Speichern</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pantry -->
+      <ul class="rounded-box border border-base-300 divide-y divide-base-300">
+        <li class="flex justify-between px-3 py-2"><span>Linsen, braun</span><span class="text-xs text-subtle">Hülsenfrüchte</span></li>
+        <li class="flex items-center gap-3 px-3 py-2"><input type="checkbox" class="checkbox checkbox-sm" checked><span class="line-through text-subtle">1 Zwiebel</span></li>
+        <li class="flex items-center gap-3 px-3 py-2"><input type="checkbox" class="checkbox checkbox-sm"><span>2 Knoblauchzehen</span></li>
+      </ul>
+
+      <!-- Status -->
+      <div class="flex flex-wrap gap-2">
+        <span class="badge badge-sm badge-accent badge-soft">Extra</span>
+        <span class="badge badge-sm badge-success badge-soft">bestätigt</span>
+        <span class="badge badge-sm badge-warning badge-soft">ausstehend</span>
+        <span class="badge badge-sm badge-error badge-soft">Fehler</span>
+        <span class="badge badge-sm badge-info badge-soft">Info</span>
+      </div>
+      <div class="space-y-2">
+        <div role="alert" class="alert alert-success alert-soft py-2"><i data-icon="check" class="size-4"></i>Rezept gespeichert.</div>
+        <div role="alert" class="alert alert-warning alert-soft py-2"><i data-icon="mail" class="size-4"></i>E-Mail noch nicht bestätigt.</div>
+        <div role="alert" class="alert alert-error alert-soft py-2"><i data-icon="alert" class="size-4"></i>Generierung fehlgeschlagen.</div>
+      </div>
+
+      <!-- Buttons + form -->
+      <div class="flex flex-wrap gap-2">
+        <button class="btn btn-sm btn-primary">Primär</button>
+        <button class="btn btn-sm">Standard</button>
+        <button class="btn btn-sm btn-outline">Outline</button>
+        <button class="btn btn-sm btn-accent">Akzent</button>
+        <button class="btn btn-sm btn-error">Löschen</button>
+      </div>
+      <div class="space-y-1.5">
+        <input class="input input-sm w-full" placeholder="Worauf hast du Lust?">
+        <input class="input input-sm input-error w-full" value="philipp@">
+        <p class="text-xs text-error">Bitte eine gültige E-Mail-Adresse eingeben.</p>
+      </div>
+
+      <!-- Swatches -->
+      <div class="grid grid-cols-5 gap-1.5 text-[10px] text-subtle">
+        <div><div class="h-7 rounded-field border border-base-300 bg-base-100"></div>100</div>
+        <div><div class="h-7 rounded-field border border-base-300 bg-base-200"></div>200</div>
+        <div><div class="h-7 rounded-field bg-base-300"></div>300</div>
+        <div><div class="h-7 rounded-field bg-primary"></div>primary</div>
+        <div><div class="h-7 rounded-field bg-accent"></div>accent</div>
+        <div><div class="h-7 rounded-field bg-success"></div>success</div>
+        <div><div class="h-7 rounded-field bg-warning"></div>warning</div>
+        <div><div class="h-7 rounded-field bg-error"></div>error</div>
+        <div><div class="h-7 rounded-field bg-info"></div>info</div>
+        <div><div class="h-7 rounded-field bg-base-content"></div>text</div>
+      </div>
+
+      <p class="text-xs text-subtle text-center"><a class="link link-hover">Impressum</a> · <a class="link link-hover">Datenschutz</a></p>
+    </div>
+
+    <!-- Metrics -->
+    <div class="mt-auto border-t border-base-300 bg-base-200/50 p-4 text-xs">
+      <h3 class="font-medium mb-2">Kennzahlen</h3>
+      <table class="metrics w-full tabular-nums"><tbody data-metrics></tbody></table>
+      <h3 class="font-medium mt-3 mb-2">Farbabstand bei Farbenblindheit</h3>
+      <table class="metrics w-full tabular-nums"><tbody data-cvd></tbody></table>
+    </div>
+  </article>
+</template>
+
+<script src="../icons.js"></script>
+<script>
+const VARIANTS = [
+  { id: "l0", mode: "light", name: "Vorher", tag: "Hell", desc: "Erster Entwurf: Sekundärtext über Transparenz (/60, /50), Statusfarben hell." },
+  { id: "l1", mode: "light", name: "Neutral, korrigiert", tag: "Hell · gewählt", desc: "Gleiche Optik, aber feste Grautöne, etwas kräftigere Rahmen und dunklere Statusfarben, die auch als Text taugen." },
+  { id: "l2", mode: "light", name: "Warm", tag: "Hell", desc: "Leicht cremiger Grund und warmes Dunkelbraun als Text. Passt zum Orange-Akzent und zum Thema Essen." },
+  { id: "l3", mode: "light", name: "Gedämpft", tag: "Hell", desc: "Off-White statt Reinweiß und etwas weicherer Text: weniger Blendung, besonders auf hellen Handydisplays." },
+  { id: "d0", mode: "dark", name: "Vorher", tag: "Dunkel", desc: "Erster Entwurf: fast weißer Text auf fast Schwarz, Sekundärtext über Transparenz, kaum sichtbare Rahmen." },
+  { id: "dA", mode: "dark", name: "Neutral weich", tag: "Dunkel · gewählt", desc: "Dunkelgrau statt Schwarz, gebrochenes Weiß, feste Grautöne für Sekundärtext, sichtbare Rahmen." },
+  { id: "dB", mode: "dark", name: "Warm", tag: "Dunkel", desc: "Wie „Neutral weich“, aber mit leicht warmem Anthrazit. Wirkt ruhiger und passt zum Orange." },
+  { id: "dC", mode: "dark", name: "Minimal", tag: "Dunkel", desc: "Hintergrund bleibt fast schwarz; nur Text, Sekundärtext und Rahmen werden angepasst." },
+];
+
+/* ---- Colour maths ---------------------------------------------------- */
+const cv = Object.assign(document.createElement("canvas"), { width: 1, height: 1 });
+const cx = cv.getContext("2d", { willReadFrequently: true });
+// Resolve a CSS colour composited over an opaque background to sRGB 0..1.
+function rgb(color, over = "#fff") {
+  cx.clearRect(0, 0, 1, 1);
+  cx.fillStyle = over; cx.fillRect(0, 0, 1, 1);
+  cx.fillStyle = color; cx.fillRect(0, 0, 1, 1);
+  const d = cx.getImageData(0, 0, 1, 1).data;
+  return [d[0] / 255, d[1] / 255, d[2] / 255];
+}
+const lin = x => x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+const lum = c => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
+function wcag(a, b) { const [h, l] = [lum(a), lum(b)].sort((x, y) => y - x); return (h + 0.05) / (l + 0.05); }
+function apca(t, b) {
+  const sy = c => { const y = 0.2126729 * c[0] ** 2.4 + 0.7151522 * c[1] ** 2.4 + 0.072175 * c[2] ** 2.4; return y > 0.022 ? y : y + (0.022 - y) ** 1.414; };
+  const yt = sy(t), yb = sy(b);
+  if (yb > yt) { const s = (yb ** 0.56 - yt ** 0.57) * 1.14; return s < 0.1 ? 0 : (s - 0.027) * 100; }
+  const s = (yb ** 0.65 - yt ** 0.62) * 1.14; return s > -0.1 ? 0 : (s + 0.027) * 100;
+}
+const MACHADO = {
+  protan: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+  deutan: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]],
+  tritan: [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.3039]],
+};
+const simulate = (c, m) => m.map(r => Math.min(1, Math.max(0, r[0] * c[0] + r[1] * c[1] + r[2] * c[2])));
+function oklab(c) {
+  const [r, g, b] = c.map(lin);
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
+}
+const dist = (a, b) => 100 * Math.hypot(...oklab(a).map((v, i) => v - oklab(b)[i]));
+
+/* ---- Metrics --------------------------------------------------------- */
+// [label, fg, bg, kind]; kind picks the threshold.
+const ROWS = [
+  ["Text", "--color-base-content", "--color-base-100", "body"],
+  ["Sekundär (muted)", "--color-muted", "--color-base-100", "muted"],
+  ["Sekundär auf Fläche", "--color-muted", "--color-base-200", "muted"],
+  ["Nebensächlich (subtle)", "--color-subtle", "--color-base-100", "subtle"],
+  ["Akzent als Text", "--color-accent", "soft:--color-accent", "status"],
+  ["Erfolg als Text", "--color-success", "soft:--color-success", "status"],
+  ["Warnung als Text", "--color-warning", "soft:--color-warning", "status"],
+  ["Fehler als Text", "--color-error", "soft:--color-error", "status"],
+  ["Button Akzent", "--color-accent-content", "--color-accent", "status"],
+  ["Button Fehler", "--color-error-content", "--color-error", "status"],
+  ["Rahmen", "--color-base-300", "--color-base-100", "border"],
+];
+function verdict(kind, w, lc, raw) {
+  if (kind === "border") return w >= 1.5 ? ["✓", "gut sichtbar"] : w >= 1.3 ? ["~", "dezent"] : ["✗", "kaum sichtbar"];
+  if (kind === "status") return w >= 4.5 ? ["✓", "ok"] : w >= 3 ? ["~", "knapp"] : ["✗", "zu schwach"];
+  const [good, ok] = { body: [75, 60], muted: [60, 50], subtle: [45, 35] }[kind];
+  if (kind === "body" && raw < -100) return ["~", "sehr grell"]; // light text on near-black
+  if (lc >= good && w >= 4.5) return ["✓", "ok"];
+  return lc >= ok ? ["~", "knapp"] : ["✗", "zu schwach"];
+}
+const fmt = (n, d = 1) => n.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+function measure(panel) {
+  // Resolve each token through a probe so var() and color-mix() come back as a plain colour.
+  const probe = panel.appendChild(document.createElement("span"));
+  const v = name => { probe.style.color = `var(${name})`; return getComputedStyle(probe).color; };
+  const bg100 = rgb(v("--color-base-100"));
+  const col = name => {
+    if (name.startsWith("soft:")) { // daisyUI soft: 8 % of the colour over base-100
+      const c = rgb(v(name.slice(5)), v("--color-base-100"));
+      return c.map((x, i) => 0.08 * x + 0.92 * bg100[i]);
+    }
+    return null;
+  };
+  const toCss = c => `rgb(${c.map(x => Math.round(x * 255)).join(" ")})`;
+  panel.querySelector("[data-metrics]").innerHTML = ROWS.map(([label, fg, bg, kind]) => {
+    const b = col(bg) ?? rgb(v(bg), v("--color-base-100"));
+    const f = rgb(v(fg), toCss(b));
+    const raw = apca(f, b), w = wcag(f, b), lc = Math.abs(raw);
+    const [mark, text] = verdict(kind, w, lc, raw);
+    return `<tr><td class="w-full">${label}</td><td class="text-right">WCAG ${fmt(w)}</td><td class="text-right">${kind === "border" ? "" : "Lc " + fmt(lc, 0)}</td><td class="whitespace-nowrap"><span class="font-semibold">${mark}</span> ${text}</td></tr>`;
+  }).join("");
+
+  const status = ["accent", "success", "warning", "error", "info"].reduce((o, k) => (o[k] = rgb(v(`--color-${k}`)), o), {});
+  const PAIRS = [["success", "error", "Erfolg ↔ Fehler"], ["accent", "error", "Akzent ↔ Fehler"], ["success", "info", "Erfolg ↔ Info"]];
+  const head = `<tr class="text-muted"><td></td><td class="text-right">Normal</td><td class="text-right">Protan</td><td class="text-right">Deutan</td><td class="text-right">Tritan</td></tr>`;
+  panel.querySelector("[data-cvd]").innerHTML = head + PAIRS.map(([a, b, label]) => {
+    const cells = [null, MACHADO.protan, MACHADO.deutan, MACHADO.tritan].map(m => {
+      const d = m ? dist(simulate(status[a], m), simulate(status[b], m)) : dist(status[a], status[b]);
+      const mark = d < 5 ? " ✗" : d < 10 ? " ~" : "";
+      return `<td class="text-right whitespace-nowrap ${d < 10 ? "font-semibold" : ""}">${fmt(d)}${mark}</td>`;
+    }).join("");
+    return `<tr><td class="w-full">${label}</td>${cells}</tr>`;
+  }).join("");
+  probe.remove();
+}
+
+/* ---- Render ---------------------------------------------------------- */
+const grid = document.getElementById("grid");
+const tpl = document.getElementById("panel");
+for (const variant of VARIANTS) {
+  const node = tpl.content.firstElementChild.cloneNode(true);
+  node.dataset.theme = variant.id;
+  node.dataset.mode = variant.mode;
+  node.querySelector("[data-name]").textContent = variant.name;
+  node.querySelector("[data-tag]").textContent = variant.tag;
+  node.querySelector("[data-desc]").textContent = variant.desc;
+  grid.append(node);
+}
+renderIcons();
+
+function setMode(mode) {
+  document.getElementById("page").dataset.theme = mode === "dark" ? "dB" : "l1";
+  grid.querySelectorAll("article").forEach(p => p.hidden = mode !== "all" && p.dataset.mode !== mode);
+}
+document.querySelectorAll('input[name="mode"]').forEach(r => r.addEventListener("change", () => setMode(r.value)));
+document.getElementById("cvd").addEventListener("change", e => {
+  grid.className = grid.className.replace(/\bcvd-\w+/g, "").trim();
+  if (e.target.value) grid.classList.add(`cvd-${e.target.value}`);
+});
+const initial = new URLSearchParams(location.search).get("mode") || "light";
+document.querySelector(`input[name="mode"][value="${initial}"]`).checked = true;
+setMode(initial);
+// Tailwind's browser build compiles asynchronously; measure once styles are in.
+requestAnimationFrame(() => setTimeout(() => grid.querySelectorAll("article").forEach(measure), 300));
+</script>
+</body>
+</html>

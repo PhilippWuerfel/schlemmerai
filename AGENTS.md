@@ -1,0 +1,70 @@
+# AGENTS.md
+
+<!-- Replace this comment with one short paragraph: what the project is, who
+maintains it, and the constraints that shape every change. -->
+
+This file holds only what the code does not show; prefer enforcing a rule with
+tooling, and delete a line once it no longer changes what an agent does.
+
+## Ask First
+
+- Take a destructive or irreversible action, or change production.
+- Add or replace a dependency, integration, permission, or credential.
+- Change a public interface, persisted data, protocol, or configuration in a
+  way that may require compatibility or migration work.
+- Change behavior or boundaries in a way that conflicts with a specification,
+  `docs/architecture.md`, or an accepted decision.
+- Depart from an approved active plan.
+
+<!-- Add project-specific approval boundaries here. -->
+
+## Working Preferences
+
+- Agreed steps and owner-provided conditions are constraints. A concern is not
+  permission to redesign the agreed approach; raise it first.
+- Do not invent scale, users, availability needs, or future requirements: no
+  speculative workarounds, rollback automation, or configurability.
+- Assess security findings against code and configuration; scanner severity
+  alone does not justify work. Avoid broad audits without a concrete reason.
+- Match test scope to risk. Never weaken, skip, or retry checks to get green;
+  an unrun required check is missing evidence, not a pass.
+- Update the governing specification, architecture section, or decision in the
+  same change as the behavior.
+- Work in the primary checkout on a new branch from freshly fetched
+  `origin/main`. For larger tasks, propose isolated subtasks in
+  `.worktrees/<task>/` branched from the task branch; bring finished subtasks
+  in uncommitted with `git merge --squash`, then remove the worktree. Worktrees
+  isolate checkout and branch state, not services or data: run only checks
+  there that need neither, and run app and UI checks in the primary checkout.
+
+<!-- Add owner preferences only after a real correction made them necessary. -->
+
+## Commands
+
+<!-- List the few entry-point commands: full check, single test, build, run.
+Point to the project tooling for the rest. -->
+
+## Invariants The Code Does Not Show
+
+<!-- List constraints an agent cannot derive from the code: data conventions,
+generated or vendored paths that must not be edited, intent where two patterns
+coexist, and security boundaries that must hold. -->
+
+## Read When Relevant
+
+- Changing product or domain behavior: `docs/specs/README.md`, then the topic.
+- Changing architecture or a boundary: `docs/architecture.md` and
+  `docs/decisions/README.md`.
+- Ongoing multi-step work: `docs/plans/README.md`.
+- Repeatable procedures: `.agents/skills/README.md`.
+
+## Knowledge Ownership
+
+Specifications hold behavior that must stay true, decisions hold the rationale
+for non-obvious choices someone might reopen, architecture holds the current
+system shape, plans or issues hold upcoming work, and Git holds history. Keep
+each concept in one place, and delete completed plans and obsolete decisions.
+
+Shared files come from the Copier template named in `.copier-answers.yml`.
+Make generally useful improvements there and pull them in with
+`uvx copier update`; local edits are kept across updates.

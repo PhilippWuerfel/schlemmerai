@@ -1,0 +1,59 @@
+# LLM Integration
+
+**Last reviewed:** 2026-11-25
+**Status:** Accepted
+
+## Context
+
+Recipe generation and the recipe chat need an LLM. The provider must be
+swappable (Claude Haiku first, Qwen or others later, possibly an own model
+served behind an OpenAI-compatible API). Development, CI, and agents must work
+without network access or cost. LLM output is untrusted input.
+
+## Decision
+
+- **Pydantic AI** is the only LLM abstraction. Provider and model come from
+  configuration; application code never imports a provider SDK.
+- **Two model slots:** one for generation, one for chat, each set by an
+  environment variable. Claude Haiku 5.5 is the starting model for both.
+- **Structured output:** generation returns Pydantic models that are validated
+  before anything is shown as final or saved. The edit schema for stored
+  recipes is looser than the generation schema.
+- **Prompt assembly:** a stable system prompt (role, rules, PHD reference
+  values) followed by composable per-request context blocks (preferences,
+  pantry, mode, request). Later retrieved knowledge is one more block.
+- **Constraint order:** diet and excluded ingredients are hard constraints,
+  then the explicit request, then the PHD default. Generated ingredients are
+  also checked against hard constraints in code.
+- **Modes:** strict uses only pantry ingredients and basics; free may add
+  extras, which are marked in the recipe.
+- **Chat answers in prose** and never edits a recipe; the user applies changes
+  through the edit form.
+- **Rendering:** structured output renders through autoescaped templates. Chat
+  prose is Markdown, converted by markdown-it-py with raw HTML disabled and
+  then cleaned by nh3 against a tag allowlist with no attributes, links, or
+  images. Containers holding LLM or user content carry `hx-ignore`.
+- **Cost bounds:** output token limits, windowed chat history, input length
+  limits, and a per-user daily quota.
+- **Offline:** without an API key, a Pydantic AI test or function model
+  produces schema-valid output, and all tests use it.
+
+## Consequences
+
+- Anthropic prompt caching is available through Pydantic AI's Anthropic model
+  settings (system prompt, tool definitions, conversation). It only takes
+  effect when the stable prefix exceeds the model's minimum cacheable length,
+  and anything per-request in the system prompt breaks it.
+- Swapping or adding a provider is a configuration change plus, if needed, an
+  optional dependency extra.
+
+## Alternatives
+
+- **LiteLLM:** broad provider coverage, but compromised PyPI releases in March
+  2026 conflict with the dependency rule.
+- **Provider SDKs directly:** best access to provider features, but every
+  provider switch touches call sites.
+- **LangChain:** large dependency surface for what is single calls and short
+  chats.
+- **AI-driven recipe editing from chat:** built and removed in `schlemmbot`; it
+  duplicated the edit form with far more complexity.
