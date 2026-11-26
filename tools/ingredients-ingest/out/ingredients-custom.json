@@ -1,0 +1,44 @@
+[
+  {
+    "blsCode": "CUSTOM-000001",
+    "nameDe": "Nudeln",
+    "nameEn": "pasta",
+    "isRaw": false,
+    "blsGroup": "CUSTOM"
+  },
+  {
+    "blsCode": "CUSTOM-000005",
+    "nameDe": "Pflanzenöl",
+    "nameEn": "vegetable oil",
+    "isRaw": false,
+    "blsGroup": "CUSTOM"
+  },
+  {
+    "blsCode": "CUSTOM-000006",
+    "nameDe": "Räuchertofu",
+    "nameEn": "smoked tofu",
+    "isRaw": false,
+    "blsGroup": "CUSTOM"
+  },
+  {
+    "blsCode": "CUSTOM-000002",
+    "nameDe": "Salz",
+    "nameEn": "salt",
+    "isRaw": false,
+    "blsGroup": "CUSTOM"
+  },
+  {
+    "blsCode": "CUSTOM-000004",
+    "nameDe": "Wasser",
+    "nameEn": "water",
+    "isRaw": false,
+    "blsGroup": "CUSTOM"
+  },
+  {
+    "blsCode": "CUSTOM-000003",
+    "nameDe": "Zucker",
+    "nameEn": "sugar",
+    "isRaw": false,
+    "blsGroup": "CUSTOM"
+  }
+]
