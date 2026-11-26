@@ -75,7 +75,7 @@
 <figcaption>Kochen · Start</figcaption>
 </figure>
 
-<!-- ============================================================ 2 KOCHEN CHAT -->
+<!-- ============================================================ 2 KOCHEN ERGEBNIS (Variante A) -->
 <figure>
 <div class="phone">
   <div data-statusbar></div>
@@ -84,38 +84,79 @@
     <span class="text-sm font-medium">Neuer Chat</span>
     <button class="btn btn-ghost btn-sm btn-square" aria-label="Neuer Chat"><i data-icon="plus" class="size-5"></i></button>
   </div>
-  <div class="screen px-4 py-4 space-y-5">
-    <div class="flex justify-end"><div class="max-w-[85%] rounded-box bg-base-200 px-3.5 py-2 text-sm">Etwas Schnelles mit Linsen, höchstens 30 Minuten.</div></div>
-    <div class="space-y-3">
-      <p class="text-sm">Wie wär's mit einem cremigen Dal? Kokosmilch und Kurkuma sind als Extras markiert.</p>
-      <article class="rounded-box border border-base-300 p-4 space-y-4">
-        <div>
-          <div class="flex items-start justify-between gap-2">
-            <h3 class="font-semibold tracking-tight">Rote-Linsen-Dal mit Spinat</h3>
-          </div>
-          <div class="flex gap-4 text-xs text-muted mt-1">
-            <span class="flex items-center gap-1"><i data-icon="clock" class="size-3.5"></i>30 Min</span>
-            <span class="flex items-center gap-1"><i data-icon="users" class="size-3.5"></i>2 Portionen</span>
-          </div>
+  <div class="screen px-4 py-4 space-y-4">
+    <div class="flex justify-end"><div class="max-w-[85%] rounded-box bg-base-200 px-3.5 py-2 text-sm">Etwas Schnelles mit Linsen</div></div>
+    <p class="text-xs text-muted">Drei Ideen für dich. Antippen zeigt das ganze Rezept.</p>
+    <article class="rounded-box border border-base-content overflow-hidden">
+      <div class="flex items-start">
+        <button class="flex-1 min-w-0 text-left pl-4 pr-1 py-3.5">
+          <span class="block font-semibold text-sm">Rote-Linsen-Dal mit Spinat</span>
+          <span class="flex items-center gap-1 text-xs text-muted mt-0.5"><i data-icon="clock" class="size-3.5"></i>30 Min · Cremig und mild</span>
+          <span class="flex flex-wrap gap-1 mt-2"><span class="badge badge-xs badge-accent badge-soft">+ Kokosmilch</span><span class="badge badge-xs badge-accent badge-soft">+ Kurkuma</span></span>
+        </button>
+        <button class="btn btn-ghost btn-square size-11 mt-1.5 mr-1.5 text-muted" aria-label="Speichern"><i data-icon="bookmark" class="size-5"></i></button>
+      </div>
+      <div class="px-4 pb-4 border-t border-base-300">
+        <div class="grid grid-cols-2 gap-2 mt-3">
+          <button class="btn"><i data-icon="bookmark" class="size-4"></i>Speichern</button>
+          <button class="btn btn-primary"><i data-icon="chef-hat" class="size-4"></i>Will ich kochen</button>
         </div>
-        <ul class="text-sm space-y-1">
+        <h3 class="text-xs font-medium uppercase tracking-wide text-subtle mt-3.5 mb-1.5">Zutaten</h3>
+        <ul class="text-sm space-y-0.5">
           <li>200 g rote Linsen</li><li>1 Zwiebel</li><li>2 Knoblauchzehen</li><li>400 g passierte Tomaten</li><li>100 g Babyspinat</li>
           <li class="flex items-center gap-2">200 ml Kokosmilch <span class="badge badge-xs badge-accent badge-soft">Extra</span></li>
           <li class="flex items-center gap-2">1 TL Kurkuma <span class="badge badge-xs badge-accent badge-soft">Extra</span></li>
         </ul>
-        <details class="text-sm">
-          <summary class="cursor-pointer text-muted">Zubereitung (4 Schritte)</summary>
-        </details>
-        <button class="btn btn-primary btn-sm w-full"><i data-icon="bookmark" class="size-4"></i>Speichern</button>
-      </article>
-    </div>
-    <div class="flex justify-end"><div class="max-w-[85%] rounded-box bg-base-200 px-3.5 py-2 text-sm">Geht das auch ohne Kokosmilch?</div></div>
-    <p class="text-sm caret">Klar – nimm stattdessen 150 g Joghurt und rühre ihn erst am Ende</p>
+        <h3 class="text-xs font-medium uppercase tracking-wide text-subtle mt-3 mb-1.5">Zubereitung</h3>
+        <ol class="list-decimal list-outside ml-4 text-sm space-y-0.5 marker:text-subtle"><li>Zwiebel und Knoblauch hacken, in Öl anschwitzen.</li><li>Kurkuma mitrösten, Linsen, Tomaten und Wasser zugeben.</li><li>15 Minuten köcheln, Kokosmilch einrühren.</li><li>Spinat unterheben und abschmecken.</li></ol>
+      </div>
+    </article>
+    <article class="rounded-box border border-base-300 overflow-hidden">
+      <div class="flex items-start">
+        <button class="flex-1 min-w-0 text-left pl-4 pr-1 py-3.5">
+          <span class="block font-semibold text-sm">Lauwarmer Linsensalat mit Feta</span>
+          <span class="flex items-center gap-1 text-xs text-muted mt-0.5"><i data-icon="clock" class="size-3.5"></i>20 Min · Frisch mit Zitrone</span>
+          <span class="flex flex-wrap gap-1 mt-2"><span class="badge badge-xs badge-success badge-soft">Alles im Vorrat</span></span>
+        </button>
+        <button class="btn btn-ghost btn-square size-11 mt-1.5 mr-1.5" aria-label="Nicht mehr speichern"><i data-icon="bookmark" class="size-5 fill-current"></i></button>
+      </div>
+      <a class="flex items-center gap-2 px-4 py-2.5 bg-success/10 text-success text-xs font-medium"><i data-icon="check" class="size-4"></i><span class="flex-1">Gespeichert in „Will ich kochen“</span>Öffnen<i data-icon="chevron-right" class="size-3.5"></i></a>
+    </article>
+    <article class="rounded-box border border-base-300 flex items-start">
+      <button class="flex-1 min-w-0 text-left pl-4 pr-1 py-3.5">
+        <span class="block font-semibold text-sm">Linsen-Bolognese</span>
+        <span class="flex items-center gap-1 text-xs text-muted mt-0.5"><i data-icon="clock" class="size-3.5"></i>30 Min · Herzhaft, zu Nudeln</span>
+        <span class="flex flex-wrap gap-1 mt-2"><span class="badge badge-xs badge-accent badge-soft">+ Tomatenmark</span></span>
+      </button>
+      <button class="btn btn-ghost btn-square size-11 mt-1.5 mr-1.5 text-muted" aria-label="Speichern"><i data-icon="bookmark" class="size-5"></i></button>
+    </article>
   </div>
-  <div data-composer></div>
+  <div data-composer="result"></div>
   <div data-dock="cook"></div>
 </div>
-<figcaption>Kochen · Chat</figcaption>
+<figcaption>Kochen · 3 Rezepte (Variante A)</figcaption>
+</figure>
+
+<!-- ============================================================ 2b OHNE-SHEET -->
+<figure>
+<div class="phone relative">
+  <div data-statusbar></div>
+  <div class="screen px-4"><div class="h-10 flex items-center"><h2 class="font-semibold">Vorschläge</h2></div></div>
+  <div data-composer></div>
+  <div data-dock="cook"></div>
+  <div class="absolute inset-0 z-50 bg-black/40"></div>
+  <div class="absolute z-50 inset-x-0 bottom-0 rounded-t-[1.5rem] bg-base-100 px-4 pt-2 pb-8">
+    <div class="mx-auto w-10 h-1 rounded-full bg-base-300 mb-4"></div>
+    <h3 class="font-semibold text-center">Ohne diese Zutaten</h3>
+    <p class="text-xs text-muted text-center mt-0.5 mb-3">Gleiche Liste wie „Ausgeschlossene Zutaten“ in den Einstellungen. <a class="link text-base-content">Dort verwalten</a></p>
+    <div class="flex flex-wrap gap-1.5 mb-4" data-avoid-chips></div>
+    <p class="text-xs font-medium uppercase tracking-wide text-subtle mb-1.5">Schnell hinzufügen</p>
+    <div class="flex flex-wrap gap-1.5 mb-3"><button class="btn btn-xs h-8 font-normal"><i data-icon="plus" class="size-3.5"></i>Laktose</button><button class="btn btn-xs h-8 font-normal"><i data-icon="plus" class="size-3.5"></i>Gluten</button><button class="btn btn-xs h-8 font-normal"><i data-icon="plus" class="size-3.5"></i>Nüsse</button><button class="btn btn-xs h-8 font-normal"><i data-icon="plus" class="size-3.5"></i>Schweinefleisch</button><button class="btn btn-xs h-8 font-normal"><i data-icon="plus" class="size-3.5"></i>Scharf</button></div>
+    <label class="input w-full rounded-full"><i data-icon="plus" class="size-4 opacity-50"></i><input placeholder="Andere Zutat…"></label>
+    <button class="btn btn-primary w-full mt-4">Fertig</button>
+  </div>
+</div>
+<figcaption>„Ohne“ antippen: ausgeschlossene Zutaten</figcaption>
 </figure>
 
 <!-- ============================================================ 3 VORRAT -->
@@ -147,10 +188,10 @@
 <div class="phone">
   <div data-statusbar></div>
   <div class="screen px-4">
-    <div class="h-10 flex items-center justify-between mb-1"><h2 class="font-semibold">Rezepte</h2>
-      <div role="tablist" class="tabs tabs-box tabs-xs">
-        <input type="radio" name="m-rf" class="tab" aria-label="Alle" checked>
-        <input type="radio" name="m-rf" class="tab" aria-label="Favoriten">
+    <div class="h-12 flex items-center justify-between mb-1"><h2 class="font-semibold">Rezepte</h2>
+      <div class="flex items-center gap-1.5">
+        <button class="btn btn-sm h-10 rounded-full font-normal" aria-haspopup="menu"><i data-icon="bookmark" class="size-3.5"></i>Alle<i data-icon="chevron-down" class="size-3.5 opacity-60"></i></button>
+        <label class="btn btn-sm btn-square size-10 rounded-full text-muted has-[:checked]:bg-accent/15 has-[:checked]:text-accent has-[:checked]:border-transparent"><input type="checkbox" class="hidden" aria-label="Nur Favoriten"><i data-icon="star" class="size-4"></i></label>
       </div>
     </div>
     <ul class="divide-y divide-base-300 -mx-4 border-y border-base-300" data-recipes></ul>
@@ -162,7 +203,31 @@
   </div>
   <div data-dock="recipes"></div>
 </div>
-<figcaption>Rezepte · mit Favoriten</figcaption>
+<figcaption>Rezepte · Listen-Dropdown und Favoriten-Filter</figcaption>
+</figure>
+
+<!-- ============================================================ 4b LISTEN-MENÜ -->
+<figure>
+<div class="phone relative">
+  <div data-statusbar></div>
+  <div class="screen px-4">
+    <div class="h-12 flex items-center justify-between mb-1"><h2 class="font-semibold">Rezepte</h2>
+      <div class="flex items-center gap-1.5">
+        <button class="btn btn-sm h-10 rounded-full font-normal bg-accent/15 text-accent border-transparent"><i data-icon="bookmark" class="size-3.5"></i>Will ich kochen<i data-icon="chevron-down" class="size-3.5 opacity-60"></i></button>
+        <label class="btn btn-sm btn-square size-10 rounded-full text-muted"><input type="checkbox" class="hidden" aria-label="Nur Favoriten"><i data-icon="star" class="size-4"></i></label>
+      </div>
+    </div>
+    <ul class="menu w-64 absolute right-4 top-24 z-20 rounded-box border border-base-300 bg-base-100 shadow-lg p-1 text-sm">
+      <li><a class="justify-between min-h-10"><span class="flex items-center gap-2"><span class="w-4"></span>Alle</span><span class="text-xs text-muted">6</span></a></li>
+      <li><a class="justify-between min-h-10 font-medium"><span class="flex items-center gap-2"><i data-icon="check" class="size-4"></i>Will ich kochen</span><span class="text-xs text-muted">2</span></a></li>
+      <li><a class="justify-between min-h-10"><span class="flex items-center gap-2"><span class="w-4"></span>Habe ich gekocht</span><span class="text-xs text-muted">3</span></a></li>
+      <li class="border-t border-base-300 mt-1 pt-1"><div class="flex gap-1.5 p-1 hover:bg-transparent"><input class="input input-sm h-10 w-full" placeholder="Neue Liste…"><button class="btn btn-sm h-10 btn-primary">Anlegen</button></div></li>
+    </ul>
+    <ul class="divide-y divide-base-300 -mx-4 border-y border-base-300 opacity-40" data-recipes="2"></ul>
+  </div>
+  <div data-dock="recipes"></div>
+</div>
+<figcaption>Rezepte · Listen-Menü mit „Neue Liste“</figcaption>
 </figure>
 
 <!-- ============================================================ 5 REZEPT-DETAIL -->
@@ -227,6 +292,29 @@
   <div data-dock="recipes"></div>
 </div>
 <figcaption>Rezept · Tab „Fragen“</figcaption>
+</figure>
+
+<!-- ============================================================ 6b IN LISTE SPEICHERN -->
+<figure>
+<div class="phone relative">
+  <div data-statusbar></div>
+  <div data-detailbar></div>
+  <div class="screen px-4"><h2 class="text-2xl font-semibold tracking-tight pt-3">Rote-Linsen-Dal mit Spinat</h2></div>
+  <div data-dock="recipes"></div>
+  <div class="absolute inset-0 z-50 bg-black/40"></div>
+  <div class="absolute z-50 inset-x-0 bottom-0 rounded-t-[1.5rem] bg-base-100 px-4 pt-2 pb-8">
+    <div class="mx-auto w-10 h-1 rounded-full bg-base-300 mb-4"></div>
+    <h3 class="font-semibold text-center">In Liste speichern</h3>
+    <p class="text-xs text-muted text-center mt-0.5 mb-4">Rote-Linsen-Dal mit Spinat</p>
+    <ul class="rounded-box border border-base-300 divide-y divide-base-300 text-sm">
+      <li><label class="flex items-center gap-3 px-4 py-3.5"><input type="checkbox" class="checkbox checkbox-sm">Will ich kochen</label></li>
+      <li><label class="flex items-center gap-3 px-4 py-3.5"><input type="checkbox" class="checkbox checkbox-sm" checked>Habe ich gekocht</label></li>
+      <li><button class="flex items-center gap-3 px-4 py-3.5 w-full text-left"><i data-icon="plus" class="size-4"></i>Neue Liste…</button></li>
+    </ul>
+    <button class="btn btn-primary w-full mt-4">Fertig</button>
+  </div>
+</div>
+<figcaption>Rezept · Lesezeichen: in Listen speichern</figcaption>
 </figure>
 
 <!-- ============================================================ 7 EINSTELLUNGEN -->
@@ -304,21 +392,24 @@
     <button class="btn btn-ghost btn-sm btn-square" aria-label="Zurück"><i data-icon="chevron-left" class="size-5"></i></button>
     <h2 class="text-sm font-semibold">Ausgeschlossene Zutaten</h2>
   </div>
-  <div class="screen px-4 pt-4">
-    <ul class="rounded-box border border-base-300 divide-y divide-base-300 text-sm">
-      <li class="flex items-center justify-between pl-4 pr-2 py-1.5">Koriander<button class="btn btn-ghost btn-sm btn-square" aria-label="Entfernen"><i data-icon="x" class="size-4"></i></button></li>
-      <li class="flex items-center justify-between pl-4 pr-2 py-1.5">Haselnüsse<button class="btn btn-ghost btn-sm btn-square" aria-label="Entfernen"><i data-icon="x" class="size-4"></i></button></li>
-      <li class="flex items-center justify-between pl-4 pr-2 py-1.5">Pilze<button class="btn btn-ghost btn-sm btn-square" aria-label="Entfernen"><i data-icon="x" class="size-4"></i></button></li>
-    </ul>
+  <div class="screen px-4">
+    <div class="h-10 flex items-center justify-between"><p class="text-xs text-muted">Diese Zutaten kommen in Vorschlägen nicht vor.</p><span class="text-xs text-muted shrink-0">3 Zutaten</span></div>
+    <div class="flex flex-wrap gap-2 pt-1 pb-4" data-avoid-chips="lg"></div>
   </div>
   <div class="relative shrink-0 px-3 py-2 border-t border-base-300 bg-base-100">
+    <!-- Same pattern as Vorrat: autocomplete opens upward, best match next to the field -->
+    <ul class="menu w-[calc(100%-1.5rem)] absolute left-3 right-3 bottom-full mb-1 z-20 rounded-box border border-base-300 bg-base-100 shadow-lg p-1 text-sm">
+      <li><a class="justify-between py-3"><span><b>Sel</b>leriesalz</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
+      <li><a class="justify-between py-3"><span><b>Se</b>nf</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
+      <li><a class="justify-between py-3 bg-base-200"><span><b>Sel</b>lerie</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
+    </ul>
     <form class="flex items-center gap-2" onsubmit="return false">
-      <label class="input w-full rounded-full"><i data-icon="plus" class="size-4 opacity-50"></i><input placeholder="Zutat ausschließen"></label>
+      <label class="input w-full rounded-full"><i data-icon="plus" class="size-4 opacity-50"></i><input value="Sel" placeholder="Zutat ausschließen"></label>
     </form>
   </div>
   <div data-dock="settings"></div>
 </div>
-<figcaption>Einstellungen · Unterseite</figcaption>
+<figcaption>Einstellungen · Ausgeschlossene Zutaten (wie Vorrat)</figcaption>
 </figure>
 
 <!-- ============================================================ TEILEN SHEET -->
@@ -369,14 +460,52 @@
       <li class="flex gap-3"><span class="grid place-items-center size-6 shrink-0 rounded-full bg-base-200 text-xs font-medium">1</span><p class="pt-0.5">Zwiebel, Knoblauch und Ingwer fein hacken und in Öl glasig anschwitzen.</p></li>
       <li class="flex gap-3"><span class="grid place-items-center size-6 shrink-0 rounded-full bg-base-200 text-xs font-medium">2</span><p class="pt-0.5">Kurkuma kurz mitrösten, dann Linsen, Tomaten und Wasser zugeben.</p></li>
     </ol>
-    <div class="rounded-box border border-base-300 p-4">
-      <p class="font-medium text-sm">Rezepte aus deinem Vorrat</p>
-      <a class="btn btn-sm btn-primary w-full mt-3">Kostenlos registrieren</a>
-    </div>
+    <section class="rounded-box bg-base-200 p-5">
+      <h3 class="text-lg font-semibold tracking-tight">Dieses Rezept behalten?</h3>
+      <p class="text-sm text-muted mt-1">Mit einem kostenlosen Konto landet es direkt in deinen Rezepten – und SchlemmerAI kocht ab dann mit dir.</p>
+      <a class="btn btn-primary w-full h-12 mt-4"><i data-icon="bookmark" class="size-4"></i>Kostenlos registrieren</a>
+      <p class="text-xs text-muted text-center mt-2.5">Schon ein Konto? <a class="link font-medium text-base-content">Anmelden und speichern</a></p>
+    </section>
     <p class="text-xs text-subtle text-center mt-6"><a class="link link-hover">Rezept melden</a> · <a class="link link-hover">Impressum</a> · <a class="link link-hover">Datenschutz</a></p>
+  </div>
+  <div class="shrink-0 flex items-center gap-3 border-t border-base-300 bg-base-100 px-4 pt-2.5 pb-5">
+    <div class="min-w-0 flex-1"><p class="text-sm font-medium">Rezept in dein Konto übernehmen</p><p class="text-xs text-muted">Kostenlos, nur E-Mail und Passwort</p></div>
+    <a class="btn btn-primary"><i data-icon="bookmark" class="size-4"></i>Speichern</a>
   </div>
 </div>
 <figcaption>Geteiltes Rezept · öffentlich, ohne Login</figcaption>
+</figure>
+
+<!-- ============================================================ ÖFFENTLICHE ANSICHT, ANGEMELDET -->
+<figure>
+<div class="phone">
+  <div data-statusbar></div>
+  <div class="h-12 shrink-0 px-4 flex items-center justify-between border-b border-base-300">
+    <span class="flex items-center gap-2"><span class="grid place-items-center size-6 rounded-field bg-primary text-primary-content"><i data-icon="chef-hat" class="size-3.5"></i></span><span class="text-sm font-semibold tracking-tight">SchlemmerAI</span></span>
+    <a class="grid place-items-center size-8 rounded-full bg-base-200 text-xs font-semibold" aria-label="Zur App">M</a>
+  </div>
+  <div class="screen px-4 pb-6">
+    <h2 class="text-2xl font-semibold tracking-tight pt-4">Rote-Linsen-Dal mit Spinat</h2>
+    <div class="flex gap-4 text-sm text-muted mt-1 mb-5">
+      <span class="flex items-center gap-1"><i data-icon="clock" class="size-4"></i>30 Min</span>
+      <span class="flex items-center gap-1"><i data-icon="users" class="size-4"></i>2 Portionen</span>
+    </div>
+    <h3 class="font-semibold mb-2">Zutaten</h3>
+    <ul class="list-disc list-outside ml-5 space-y-1 text-sm mb-6 marker:text-subtle">
+      <li>200 g rote Linsen</li><li>1 Zwiebel</li><li>2 Knoblauchzehen</li><li>400 g passierte Tomaten</li><li>100 g Babyspinat</li><li>200 ml Kokosmilch</li>
+    </ul>
+    <h3 class="font-semibold mb-3">Zubereitung</h3>
+    <ol class="space-y-4 text-sm mb-8">
+      <li class="flex gap-3"><span class="grid place-items-center size-6 shrink-0 rounded-full bg-base-200 text-xs font-medium">1</span><p class="pt-0.5">Zwiebel, Knoblauch und Ingwer fein hacken und in Öl glasig anschwitzen.</p></li>
+      <li class="flex gap-3"><span class="grid place-items-center size-6 shrink-0 rounded-full bg-base-200 text-xs font-medium">2</span><p class="pt-0.5">Kurkuma kurz mitrösten, dann Linsen, Tomaten und Wasser zugeben.</p></li>
+    </ol>
+    <p class="text-xs text-subtle text-center mt-6"><a class="link link-hover">Rezept melden</a> · <a class="link link-hover">Impressum</a> · <a class="link link-hover">Datenschutz</a></p>
+  </div>
+  <div class="shrink-0 border-t border-base-300 bg-base-100 px-4 pt-2.5 pb-5">
+    <button type="button" class="btn btn-primary w-full h-12"><i data-icon="bookmark" class="size-4"></i>In meine Rezepte speichern</button>
+</div>
+</div>
+<figcaption>Geteiltes Rezept · angemeldet, nur Speichern</figcaption>
 </figure>
 
 <!-- ============================================================ 10 ANMELDEN -->
@@ -414,27 +543,36 @@
     <div class="h-12 shrink-0 px-2 flex items-center justify-between">
       <button class="btn btn-ghost btn-sm gap-0 px-1"><i data-icon="chevron-left" class="size-5"></i>Rezepte</button>
       <div class="flex">
-        <button class="btn btn-ghost btn-sm btn-square" aria-label="Favorit"><i data-icon="star" class="size-5 fill-current text-accent"></i></button>
+        <button class="btn btn-ghost btn-sm btn-square" aria-label="Aus Favoriten entfernen"><i data-icon="star" class="size-5 fill-current text-accent"></i></button>
+        <button class="btn btn-ghost btn-sm btn-square" aria-label="In Liste speichern"><i data-icon="bookmark" class="size-5 fill-current"></i></button>
         <button class="btn btn-ghost btn-sm btn-square" aria-label="Teilen"><i data-icon="share" class="size-5"></i></button>
         <button class="btn btn-ghost btn-sm btn-square" aria-label="Bearbeiten"><i data-icon="pencil" class="size-5"></i></button>
         <button class="btn btn-ghost btn-sm btn-square" aria-label="Mehr"><i data-icon="ellipsis" class="size-5"></i></button>
       </div>
     </div>`);
 
-  $$("[data-composer]").forEach(el => el.outerHTML = `
-    <div class="shrink-0 px-3 pt-2 pb-2 border-t border-base-300">
-      <div class="flex items-center justify-between mb-2">
-        <label class="flex items-center gap-2 text-xs cursor-pointer select-none"><input type="checkbox" class="toggle toggle-xs">Nur Vorrat verwenden</label>
-        <div class="dropdown dropdown-top dropdown-end">
-          <button type="button" tabindex="0" class="btn btn-ghost btn-xs gap-1 font-normal"><i data-icon="clock" class="size-3.5"></i>30 Min<i data-icon="chevron-down" class="size-3 opacity-50"></i></button>
-          <ul tabindex="0" class="dropdown-content menu menu-sm z-30 w-32 mb-1 rounded-box border border-base-300 bg-base-100 shadow-lg p-1"><li><a class="">Egal</a></li><li><a class="">15 Min</a></li><li><a class="bg-base-200 font-medium">30 Min</a></li><li><a class="">45 Min</a></li><li><a class="">60 Min</a></li></ul>
-        </div>
-      </div>
+  const OPT = "flex items-center gap-1.5 w-full min-w-0 min-h-11 px-2.5 py-1 rounded-[10px] border border-base-300 bg-base-100 text-left";
+  const opt = (cap, val, span) => `<button type="button" class="${OPT}${span ? " col-span-2" : ""}"><span class="flex-1 min-w-0 flex flex-col leading-tight"><span class="text-[11px] text-muted">${cap}</span><span class="text-[13px] font-medium truncate">${val}</span></span><i data-icon="chevron-down" class="size-3.5 opacity-50"></i></button>`;
+  const send = `<button class="btn btn-primary btn-circle btn-sm shrink-0" aria-label="Senden"><i data-icon="arrow-up" class="size-4"></i></button>`;
+  const generate = `<button class="btn btn-primary btn-sm h-11 rounded-full shrink-0"><i data-icon="sparkles" class="size-4"></i>Generieren</button>`;
+  $$("[data-composer]").forEach(el => {
+    const result = el.dataset.composer === "result";
+    const options = result
+      ? `<button type="button" class="flex items-center gap-1.5 w-full min-h-8 mb-1 text-xs text-muted"><i data-icon="sliders" class="size-3.5"></i><span class="flex-1 truncate text-left">Vegetarisch · 30 Min · 2 Personen · Ohne 3</span><i data-icon="chevron-down" class="size-3.5"></i></button>`
+      : `<div class="grid grid-cols-3 gap-2 mb-2.5">${opt("Ernährung", "Vegetarisch")}${opt("Zeit", "30 Min")}${opt("Personen", "2")}${opt("Ohne", "Koriander, Haselnüsse, Pilze", true)}<label class="${OPT} has-[:checked]:border-accent has-[:checked]:bg-accent/15"><span class="flex-1 text-[13px] font-medium">Nur Vorrat</span><input type="checkbox" class="toggle toggle-xs"></label></div>`;
+    el.outerHTML = `
+    <div class="shrink-0 px-3 pt-3 pb-2 border-t border-base-300">
+      ${options}
       <form class="flex items-center gap-2" onsubmit="return false">
-        <input class="input w-full rounded-full" placeholder="Worauf hast du Lust?">
-        <button class="btn btn-primary btn-circle btn-sm shrink-0" aria-label="Senden"><i data-icon="arrow-up" class="size-4"></i></button>
+        <input class="input w-full rounded-full" placeholder="${result ? "Mehr Kontext, z. B. „ohne Tomaten“" : "Worauf hast du Lust?"}">
+        ${result ? generate : send}
       </form>
-    </div>`);
+    </div>`;
+  });
+
+  const avoid = ["Koriander", "Haselnüsse", "Pilze"];
+  $$("[data-avoid-chips]").forEach(el => el.innerHTML = avoid.map(n =>
+    `<span class="badge ${el.dataset.avoidChips === "lg" ? "badge-lg h-9" : "h-8"} badge-outline gap-1 pr-1 font-normal">${n}<button class="btn btn-ghost btn-xs btn-circle" aria-label="${n} entfernen"><i data-icon="x" class="size-3.5"></i></button></span>`).join(""));
 
   const tabs = [["cook", "sparkles", "Kochen"], ["pantry", "package", "Vorrat"], ["recipes", "book", "Rezepte"], ["settings", "sliders", "Einstellungen"]];
   $$("[data-dock]").forEach(el => el.outerHTML = `
@@ -450,7 +588,7 @@
   const recipes = [["Rote-Linsen-Dal mit Spinat", "2 Portionen · 30 Min", true, ""], ["Shakshuka mit Feta", "2 Portionen · 25 Min", false, ""],
     ["Lemon Chickpea Orzo", "4 Portionen · 30 Min", true, "EN"], ["Kartoffel-Lauch-Suppe", "4 Portionen · 40 Min", false, ""],
     ["Gebackener Haferbrei mit Apfel", "2 Portionen · 35 Min", false, ""], ["Kichererbsen-Curry", "2 Portionen · 35 Min", false, ""]];
-  $$("[data-recipes]").forEach(el => el.innerHTML = recipes.map(([t, m, f, lang]) => `
+  $$("[data-recipes]").forEach(el => el.innerHTML = recipes.slice(0, +el.dataset.recipes || recipes.length).map(([t, m, f, lang]) => `
     <li class="flex items-center pl-4 pr-2 active:bg-base-200">
       <div class="min-w-0 flex-1 py-3"><div class="text-sm font-medium truncate flex items-center gap-2">${t}${lang ? ` <span class="badge badge-xs badge-ghost">${lang}</span>` : ""}</div><div class="text-xs text-muted">${m}</div></div>
       <button class="btn btn-ghost btn-square" aria-label="Favorit"><i data-icon="star" class="size-5 ${f ? "fill-current text-accent" : "opacity-30"}"></i></button>

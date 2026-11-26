@@ -23,6 +23,17 @@ survive a later move to another frontend framework.
   attribute, `<details>`). No JavaScript UI library; Alpine.js only if a
   concrete interaction cannot be done with HTMX and native HTML, and then its
   CSP build (`@alpinejs/csp`), because the strict CSP forbids `unsafe-eval`.
+- **Interaction patterns:** choices and short forms open as a bottom sheet on
+  phones and as a dropdown or popover on desktop, with the same content.
+  Touch targets are at least 44 px high on phones. An on/off option is a
+  switch inside a bordered option field, or a toggle button with
+  `aria-pressed`; it carries no extra "on/off" text. Cooking options use one
+  option-field pattern (small caption above the value, chevron when it opens
+  a choice) in a three-column grid.
+- **Mockups:** `docs/design/mockup.html` (desktop and responsive) and
+  `docs/design/mockup-mobile.html` (phone frames) are the reference for
+  screens. A design change updates both mockups, and the plan and
+  decisions where it changes scope or behavior.
 - **Forms:** a project-wide form renderer (`FORM_RENDERER`) with daisyUI field
   templates. Templates render forms with `{{ form }}` or
   `{{ field.as_field_group }}`, never with hand-written field markup.

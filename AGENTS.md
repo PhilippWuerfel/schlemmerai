@@ -20,6 +20,7 @@ tooling, and delete a line once it no longer changes what an agent does.
 
 ## Working Preferences
 
+- Do not add `Co-authored-by` trailers to commits.
 - Agreed steps and owner-provided conditions are constraints. A concern is not
   permission to redesign the agreed approach; raise it first.
 - Do not invent scale, users, availability needs, or future requirements: no
@@ -56,6 +57,8 @@ coexist, and security boundaries that must hold. -->
 - Changing architecture or a boundary: `docs/architecture.md` and
   `docs/decisions/README.md`.
 - Ongoing multi-step work: `docs/plans/README.md`.
+- Changing screens or UI behavior: `docs/decisions/ui-components.md` and the
+  mockups in `docs/design/`.
 - Repeatable procedures: `.agents/skills/README.md`.
 
 ## Knowledge Ownership

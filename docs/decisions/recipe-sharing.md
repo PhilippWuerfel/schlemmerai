@@ -1,6 +1,6 @@
 # Recipe Sharing
 
-**Last reviewed:** 2026-11-25
+**Last reviewed:** 2026-11-26
 **Status:** Accepted
 
 ## Context
@@ -18,6 +18,17 @@ by default, and a shared recipe must be easy to take back.
 - **Public page:** read-only title, time, servings, ingredients, and steps; no
   author name, chat, favorites, or other owner data; `noindex`; no login
   required and no LLM calls.
+- **Sign-up from a shared recipe:** the public page invites visitors to keep
+  the recipe: a call to action at the end of the recipe and, on phones, a
+  fixed bar at the bottom. Its register and login links carry the share token;
+  after sign-up or login the recipe is copied into the new account (into the
+  "want to cook" list) and the user lands on the copy. The copy is independent
+  of the original, so revoking the link or editing the original does not
+  touch it.
+- **Signed-in visitors:** a visitor who is already logged in sees no sign-up
+  pitch, only one "save to my recipes" button (fixed at the bottom on
+  phones). It copies the recipe the same way; once copied, or when the
+  visitor owns the recipe, the button opens their copy instead.
 - **Snapshot semantics:** the page always shows the current saved recipe;
   later edits are visible to anyone with the link.
 - **Reporting:** the public page links to a report form (reason, description,
