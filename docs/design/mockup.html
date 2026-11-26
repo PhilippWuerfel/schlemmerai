@@ -738,8 +738,7 @@
     <div class="dropdown dropdown-top col-span-2">
       <button type="button" tabindex="0" class="${OPT}" aria-label="Ohne: ${avoided.join(", ")}">${optBtn("Ohne", avoided.join(", "))}</button>
       <div tabindex="0" class="dropdown-content z-30 w-96 max-w-[calc(100vw-2rem)] mb-1 rounded-box border border-base-300 bg-base-100 shadow-lg p-4 text-sm">
-        <h3 class="font-semibold">Ohne diese Zutaten</h3>
-        <p class="text-xs text-muted mt-0.5 mb-3">Gleiche Liste wie „Ausgeschlossene Zutaten“ in den Einstellungen. <a href="#settings" class="link text-base-content">Dort verwalten</a></p>
+        <h3 class="font-semibold mb-3">Ohne diese Zutaten</h3>
         <div class="flex flex-wrap gap-1.5 mb-4">${avoided.map(n => `<span class="badge badge-outline h-8 gap-1 pr-0.5">${n}<button class="btn btn-ghost btn-xs btn-circle" aria-label="${n} nicht mehr meiden"><i data-icon="x" class="size-3"></i></button></span>`).join("")}</div>
         <label class="input input-sm w-full"><i data-icon="plus" class="size-4 opacity-50"></i><input placeholder="Andere Zutat…" aria-label="Andere Zutat meiden"></label>
       </div>
