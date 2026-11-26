@@ -1,1 +1,13 @@
+# Agents
 /.worktrees/
+/.pi
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Per-service env files (real secrets); keep only *.example tracked
+.envs/*
+!.envs/*.example

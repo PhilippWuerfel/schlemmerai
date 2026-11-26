@@ -1,0 +1,19 @@
+# Server and browser error reporting. The DSN is a public routing key.
+# PUBLIC_SENTRY_DSN=https://PUBLIC_KEY@oORG_ID.ingest.sentry.io/PROJECT_ID
+# SENTRY_ENVIRONMENT=production
+
+# AI cooking companion (optional — mock fallback when unset)
+# ANTHROPIC_API_KEY=sk-ant-...
+# AI_RECIPE_MODEL=claude-sonnet-4-6
+# AI_CHAT_MODEL=claude-haiku-4-5
+
+# --- Transactional email (ADR 0010). Unset SMTP_HOST -> console transport (agent/dev). ---
+# Active provider: Scaleway Transactional Email (EU/France, no link wrapping/tracking).
+# SMTP_USER = your Scaleway Project ID; SMTP_PASS = an IAM API *secret* key whose principal
+# has the TransactionalEmailFullAccess permission (NOT the access key). Verify the sending
+# domain via SPF/DKIM/DMARC first. Swapping these four vars moves to any other SMTP provider.
+# SMTP_HOST=smtp.tem.scaleway.com
+# SMTP_PORT=587
+# SMTP_USER=                       # Scaleway Project ID
+# SMTP_PASS=                       # Scaleway IAM API secret key
+# EMAIL_FROM="SCHLEMMERai <no-reply@schlemmerai.de>"
