@@ -1,6 +1,6 @@
 # Account Access
 
-**Last reviewed:** 2026-11-25
+**Last reviewed:** 2026-11-26
 **Status:** Accepted
 
 ## Context
@@ -25,7 +25,8 @@ verification and password reset, and must work offline in development.
   because single-use verification links break otherwise.
 - **Account deletion** removes all user data through cascading foreign keys.
 - **Legal pages** (imprint, privacy) name Scaleway and the LLM provider as
-  processors.
+  processors. The privacy notice also explains what error data is sent to
+  Sentry and why.
 
 ## Consequences
 

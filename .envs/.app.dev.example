@@ -5,9 +5,8 @@
 # AI cooking companion (optional — mock fallback when unset)
 # ANTHROPIC_API_KEY=sk-ant-...
 # AI_RECIPE_MODEL=claude-sonnet-4-6
-# AI_CHAT_MODEL=claude-haiku-4-5
+# AI_CHAT_MODEL=claude-haiku-5-5
 
-# --- Transactional email (ADR 0010). Unset SMTP_HOST -> console transport (agent/dev). ---
 # Active provider: Scaleway Transactional Email (EU/France, no link wrapping/tracking).
 # SMTP_USER = your Scaleway Project ID; SMTP_PASS = an IAM API *secret* key whose principal
 # has the TransactionalEmailFullAccess permission (NOT the access key). Verify the sending

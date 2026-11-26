@@ -1,6 +1,6 @@
 # Application Stack
 
-**Last reviewed:** 2026-11-25
+**Last reviewed:** 2026-11-26
 **Status:** Accepted
 
 ## Context
@@ -42,6 +42,11 @@ mobile app may be added later without replacing the backend.
 - **Content Security Policy:** Django's built-in CSP support with a strict
   policy: no inline scripts, styles, or event handlers, and no `hx-on`.
 - **Testing:** pytest, pytest-django, pytest-playwright, factory_boy.
+- **Error monitoring:** Sentry reports unhandled Django and browser errors so
+  failures on either side can be diagnosed after deployment. `PUBLIC_SENTRY_DSN`
+  enables reporting; without it neither side sends events. `SENTRY_ENVIRONMENT`
+  labels events. Exclude credentials, share tokens, and user content (including
+  prompts and recipes) from reports.
 - **Code checks:** ruff (lint and format) for Python and djLint for templates,
   run as pre-commit hooks; CI runs the same hooks.
 - **Deployment:** Docker Compose locally and in production; production joins

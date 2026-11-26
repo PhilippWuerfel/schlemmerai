@@ -1,12 +1,12 @@
 # LLM Integration
 
-**Last reviewed:** 2026-11-25
+**Last reviewed:** 2026-11-26
 **Status:** Accepted
 
 ## Context
 
 Recipe generation and the recipe chat need an LLM. The provider must be
-swappable (Claude Haiku first, Qwen or others later, possibly an own model
+swappable (Claude first, Qwen or others later, possibly an own model
 served behind an OpenAI-compatible API). Development, CI, and agents must work
 without network access or cost. LLM output is untrusted input.
 
@@ -15,7 +15,9 @@ without network access or cost. LLM output is untrusted input.
 - **Pydantic AI** is the only LLM abstraction. Provider and model come from
   configuration; application code never imports a provider SDK.
 - **Two model slots:** one for generation, one for chat, each set by an
-  environment variable. Claude Haiku 5.5 is the starting model for both.
+  environment variable. Recipe generation starts with Claude Sonnet 4.6
+  (`AI_RECIPE_MODEL`); per-recipe chat starts with Claude Haiku 5.5
+  (`AI_CHAT_MODEL`).
 - **Structured output:** generation returns Pydantic models that are validated
   before anything is shown as final or saved. The edit schema for stored
   recipes is looser than the generation schema.
