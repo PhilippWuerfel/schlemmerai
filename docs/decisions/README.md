@@ -13,7 +13,6 @@ boundary between document types is defined in the
 | [UI components](ui-components.md) | Tailwind with daisyUI and a shadcn-style theme, native HTML primitives, project-wide form renderer | Accepted |
 | [LLM integration](llm-integration.md) | Pydantic AI, two model slots, validated structured output, offline fake model | Accepted |
 | [Account access](account-access.md) | allauth, open registration, LLM features after email verification, Scaleway SMTP | Accepted |
-| [Progressive web app](progressive-web-app.md) | Installable PWA, hand-written service worker, offline page only, no cached user pages | Proposed |
 | [Localization](localization.md) | Django i18n, German and English, LLM output in the user's language | Accepted |
 | [Recipe sharing](recipe-sharing.md) | Revocable public link per recipe via random token, read-only `noindex` page without owner data | Accepted |
 
