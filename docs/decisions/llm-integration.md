@@ -27,9 +27,11 @@ without network access or cost. LLM output is untrusted input.
 - **Constraint order:** diet and excluded ingredients are hard constraints,
   then the explicit request, then the PHD default. Generated ingredients are
   also checked against hard constraints in code.
-- **Modes:** strict uses only pantry ingredients and basics; free may add
-  extras, which are marked in the recipe. Basics come from the single list in
-  `backend/pantry/basics.py` and are never marked as extras.
+- **Modes:** Free mode marks ingredients missing from the user's pantry as
+  extras. Strict mode uses only the current pantry, including in recipe steps:
+  “cooking oil” does not imply “sesame oil”. If three distinct recipes are not
+  possible, return an insufficient-pantry result, not recipes. Both modes
+  respect exclusions.
 - **Chat answers in prose** and never edits a recipe; the user applies changes
   through the edit form.
 - **Rendering:** structured output renders through autoescaped templates. Chat

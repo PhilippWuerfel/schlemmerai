@@ -60,10 +60,6 @@
       <li><a href="#settings" data-nav="settings"><i data-icon="sliders" class="size-4"></i>Einstellungen</a></li>
     </ul>
     <div class="mt-auto space-y-3">
-      <div class="rounded-box border border-base-300 bg-base-100 p-3">
-        <div class="flex justify-between text-xs"><span class="text-muted">KI-Anfragen heute</span><span class="font-medium quota-text">7 / 20</span></div>
-        <progress class="progress h-1.5 w-full mt-2 quota-bar" value="7" max="20"></progress>
-      </div>
       <div class="flex items-center gap-2 px-2">
         <div class="avatar avatar-placeholder"><div class="bg-base-300 text-base-content w-8 rounded-full"><span class="text-xs">PW</span></div></div>
         <div class="min-w-0 flex-1 text-xs"><div class="font-medium truncate">Philipp</div><div class="text-muted truncate">philipp@example.org</div></div>
@@ -79,7 +75,6 @@
         <span class="grid place-items-center size-7 rounded-field bg-primary text-primary-content"><i data-icon="chef-hat" class="size-4"></i></span>
         <span class="font-semibold tracking-tight">SchlemmerAI</span>
       </a>
-      <span class="badge badge-sm badge-ghost quota-text">7 / 20</span>
     </header>
 
     <main class="flex-1 pb-24 lg:pb-0">
@@ -97,37 +92,18 @@
     <span>Tageslimit erreicht. Morgen geht's weiter – gespeicherte Rezepte bleiben verfügbar.</span>
   </div>
 
-  <div class="flex items-end justify-between gap-4 mb-3">
-    <div>
-      <h1 class="text-2xl font-semibold tracking-tight">Kochen</h1>
-    </div>
-    <span class="hidden sm:flex items-center gap-1.5 text-xs text-muted"><span class="loading loading-spinner loading-xs"></span>Neue Vorschläge werden erstellt…</span>
-  </div>
-
-  <!-- Suggestions: horizontal scroll on phones, grid on larger screens -->
-  <div class="flex gap-3 overflow-x-auto snap-x scroll-px-4 -mx-4 px-4 pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible sm:mx-0 sm:px-0">
-    <button class="card card-border bg-base-100 hover:bg-base-200/60 transition text-left snap-start shrink-0 w-64 sm:w-auto">
-      <div class="card-body p-4 gap-1">
-        <h3 class="font-medium text-sm">Shakshuka mit Feta</h3>
-        <p class="text-xs text-muted line-clamp-2">Eier in würziger Tomaten-Paprika-Sauce, dazu Joghurt.</p>
-        <div class="flex items-center gap-1 text-xs text-muted mt-2"><i data-icon="clock" class="size-3.5"></i>25 Min</div>
-      </div>
-    </button>
-    <button class="card card-border bg-base-100 hover:bg-base-200/60 transition text-left snap-start shrink-0 w-64 sm:w-auto">
-      <div class="card-body p-4 gap-1">
-        <h3 class="font-medium text-sm">Kichererbsen-Curry</h3>
-        <p class="text-xs text-muted line-clamp-2">Mit Spinat, Ingwer und Reis – mild und sättigend.</p>
-        <div class="flex items-center gap-1 text-xs text-muted mt-2"><i data-icon="clock" class="size-3.5"></i>35 Min</div>
-      </div>
-    </button>
-    <button class="card card-border bg-base-100 hover:bg-base-200/60 transition text-left snap-start shrink-0 w-64 sm:w-auto">
-      <div class="card-body p-4 gap-1">
-        <h3 class="font-medium text-sm">Ofenkartoffeln mit Kräuterjoghurt</h3>
-        <p class="text-xs text-muted line-clamp-2">Knusprige Kartoffeln und Karotten vom Blech.</p>
-        <div class="flex items-center gap-1 text-xs text-muted mt-2"><i data-icon="clock" class="size-3.5"></i>45 Min</div>
-      </div>
-    </button>
-  </div>
+  <h1 class="text-2xl font-semibold tracking-tight mb-4">Kochen</h1>
+  <section data-saved-suggestions hidden>
+    <h2 class="font-semibold mb-2">Aus deinen Rezepten</h2>
+    <div data-cards class="flex gap-3 overflow-x-auto snap-x pb-2 sm:grid sm:grid-cols-3"></div>
+    <template>
+      <article class="rounded-box border border-base-300 p-4 snap-start shrink-0 w-64 sm:w-auto">
+        <h3 data-title class="font-medium text-sm"></h3>
+        <p data-description class="my-1 text-xs text-muted"></p>
+        <span data-time class="text-xs text-muted"></span>
+      </article>
+    </template>
+  </section>
 
   <div class="divider text-xs text-subtle my-6">Heute</div>
 
@@ -137,7 +113,8 @@
       <div class="max-w-[85%] rounded-box bg-base-200 px-4 py-2.5 text-sm">Etwas Schnelles mit Linsen</div>
     </div>
 
-    <div class="flex gap-3">
+    <p id="insufficient-pantry" hidden class="text-sm" role="status">Dein Vorrat reicht für diesen Wunsch nicht für drei verschiedene Rezepte. <a class="link" href="#pantry">Ergänze Zutaten im Vorrat</a> oder schalte „Nur Vorrat“ aus.</p>
+    <div id="recipe-batch" class="flex gap-3">
       <span class="grid place-items-center size-7 shrink-0 rounded-full border border-base-300"><i data-icon="chef-hat" class="size-3.5"></i></span>
       <div class="min-w-0 flex-1 space-y-3">
         <p class="text-sm">Drei Ideen für dich. Klick auf eine Karte zeigt das ganze Rezept.</p>
@@ -212,10 +189,15 @@
   <!-- Composer: wish or more context, cooking options, generate -->
   <div class="composer sticky bottom-16 lg:bottom-0 pt-6 pb-3 lg:pb-6 bg-gradient-to-t from-base-100 via-base-100 to-transparent">
     <form class="rounded-box border border-base-300 bg-base-100 shadow-sm p-2" onsubmit="return false">
-      <textarea class="textarea textarea-ghost w-full resize-none min-h-12 border-0 focus:outline-none text-sm" rows="2" aria-label="Wunsch" placeholder="Mehr Kontext, z. B. „ohne Tomaten“ – oder ein neuer Wunsch"></textarea>
-      <div class="flex gap-2 p-1">
-        <div class="flex-1 min-w-0 grid grid-cols-3 gap-2" data-options></div>
-        <button class="btn btn-primary self-stretch h-auto"><i data-icon="sparkles" class="size-4"></i>Generieren</button>
+      <details class="px-2 mb-2">
+        <summary class="cursor-pointer py-3 text-sm text-muted">Vegetarisch · 30 Min · 2 Personen · Ohne 3</summary>
+        <div class="grid grid-cols-3 gap-2" data-options></div>
+      </details>
+      <textarea required class="textarea textarea-ghost w-full resize-none min-h-12 border-0 focus:outline-none text-sm" rows="2" aria-label="Mehr Kontext" placeholder="Mehr Kontext, z. B. „ohne Tomaten und mit mehr Abwechslung“"></textarea>
+      <div class="flex items-center justify-between gap-2 p-1">
+        <span class="text-xs text-muted">KI-Anfragen heute: <span class="quota-text">7 / 20</span></span>
+        <button id="generate" class="btn btn-primary"><i data-icon="sparkles" class="size-4"></i>Generieren</button>
+        <span id="generating" hidden role="status" class="text-sm"><span class="loading loading-spinner loading-xs"></span> Rezepte werden generiert…</span>
       </div>
     </form>
   </div>
@@ -227,7 +209,7 @@
     <div>
       <h1 class="text-2xl font-semibold tracking-tight">Vorrat</h1>
     </div>
-    <span class="text-sm text-muted">16 Zutaten</span>
+    <span class="text-sm text-muted">20 Zutaten</span>
   </div>
 
   <div class="relative group">
@@ -266,21 +248,21 @@
     </div>
   </div>
 
-  <ul class="rounded-box border border-base-300 divide-y divide-base-300 overflow-hidden">
+  <ul id="saved-recipes" class="rounded-box border border-base-300 divide-y divide-base-300 overflow-hidden">
     <li class="flex items-center hover:bg-base-200/60">
-      <a href="#recipe" class="min-w-0 flex-1 px-4 py-3"><div class="font-medium text-sm truncate flex items-center gap-2">Rote-Linsen-Dal mit Spinat <span class="badge badge-xs badge-ghost gap-1"><i data-icon="globe" class="size-3"></i>Geteilt</span></div><div class="text-xs text-muted">2 Portionen · 30 Min · 24. Nov.</div></a>
+      <a href="#recipe" class="min-w-0 flex-1 px-4 py-3" data-description="Rote Linsen und Babyspinat in cremiger Kokosmilch."><div class="font-medium text-sm truncate flex items-center gap-2">Rote-Linsen-Dal mit Spinat <span class="badge badge-xs badge-ghost gap-1"><i data-icon="globe" class="size-3"></i>Geteilt</span></div><div class="text-xs text-muted">2 Portionen · 30 Min · 24. Nov.</div></a>
       <button class="btn btn-ghost btn-sm btn-square mr-2" aria-label="Favorit"><i data-icon="star" class="size-4 fill-current text-accent"></i></button></li>
     <li class="flex items-center hover:bg-base-200/60">
-      <a href="#recipe" class="min-w-0 flex-1 px-4 py-3"><div class="font-medium text-sm truncate flex items-center gap-2">Shakshuka mit Feta</div><div class="text-xs text-muted">2 Portionen · 25 Min · 21. Nov.</div></a>
+      <a href="#recipe" class="min-w-0 flex-1 px-4 py-3" data-description="Eier in würziger Tomaten-Paprika-Sauce, dazu Joghurt."><div class="font-medium text-sm truncate flex items-center gap-2">Shakshuka mit Feta</div><div class="text-xs text-muted">2 Portionen · 25 Min · 21. Nov.</div></a>
       <button class="btn btn-ghost btn-sm btn-square mr-2" aria-label="Favorit"><i data-icon="star" class="size-4 opacity-40"></i></button></li>
     <li class="flex items-center hover:bg-base-200/60">
-      <a href="#recipe" class="min-w-0 flex-1 px-4 py-3"><div class="font-medium text-sm truncate flex items-center gap-2">Lemon Chickpea Orzo <span class="badge badge-xs badge-ghost">EN</span></div><div class="text-xs text-muted">4 Portionen · 30 Min · 18. Nov.</div></a>
+      <a href="#recipe" class="min-w-0 flex-1 px-4 py-3" data-description="Orzo with chickpeas and a squeeze of lemon."><div class="font-medium text-sm truncate flex items-center gap-2">Lemon Chickpea Orzo <span class="badge badge-xs badge-ghost">EN</span></div><div class="text-xs text-muted">4 Portionen · 30 Min · 18. Nov.</div></a>
       <button class="btn btn-ghost btn-sm btn-square mr-2" aria-label="Favorit"><i data-icon="star" class="size-4 fill-current text-accent"></i></button></li>
     <li class="flex items-center hover:bg-base-200/60">
-      <a href="#recipe" class="min-w-0 flex-1 px-4 py-3"><div class="font-medium text-sm truncate flex items-center gap-2">Kartoffel-Lauch-Suppe</div><div class="text-xs text-muted">4 Portionen · 40 Min · 12. Nov.</div></a>
+      <a href="#recipe" class="min-w-0 flex-1 px-4 py-3" data-description="Eine cremige Suppe aus Kartoffeln und mildem Lauch."><div class="font-medium text-sm truncate flex items-center gap-2">Kartoffel-Lauch-Suppe</div><div class="text-xs text-muted">4 Portionen · 40 Min · 12. Nov.</div></a>
       <button class="btn btn-ghost btn-sm btn-square mr-2" aria-label="Favorit"><i data-icon="star" class="size-4 opacity-40"></i></button></li>
     <li class="flex items-center hover:bg-base-200/60">
-      <a href="#recipe" class="min-w-0 flex-1 px-4 py-3"><div class="font-medium text-sm truncate flex items-center gap-2">Gebackener Haferbrei mit Apfel</div><div class="text-xs text-muted">2 Portionen · 35 Min · 3. Nov.</div></a>
+      <a href="#recipe" class="min-w-0 flex-1 px-4 py-3" data-description="Haferflocken mit Apfel und Zimt, warm aus dem Ofen."><div class="font-medium text-sm truncate flex items-center gap-2">Gebackener Haferbrei mit Apfel</div><div class="text-xs text-muted">2 Portionen · 35 Min · 3. Nov.</div></a>
       <button class="btn btn-ghost btn-sm btn-square mr-2" aria-label="Favorit"><i data-icon="star" class="size-4 opacity-40"></i></button></li>
   </ul>
 
@@ -726,6 +708,8 @@
       <div class="text-xs text-subtle">Zustand</div>
       <label class="flex items-center justify-between">E-Mail unbestätigt <input type="checkbox" class="toggle toggle-xs" data-state="s-unverified"></label>
       <label class="flex items-center justify-between">Angemeldet (geteiltes Rezept) <input type="checkbox" class="toggle toggle-xs" data-state="s-signedin"></label>
+      <label class="flex items-center justify-between">Vorrat reicht nicht aus <input type="checkbox" class="toggle toggle-xs" data-state="s-insufficient"></label>
+      <label class="flex items-center justify-between">Generierung läuft <input type="checkbox" class="toggle toggle-xs" data-state="s-generating"></label>
       <label class="flex items-center justify-between">Tageslimit erreicht <input type="checkbox" class="toggle toggle-xs" data-state="s-limit"></label>
       <label class="flex items-center justify-between">Dunkles Theme <input type="checkbox" class="toggle toggle-xs" id="darkToggle"></label>
     </div>
@@ -735,7 +719,7 @@
 <script src="icons.js"></script>
 <script>
   // Pantry chips
-  const pantry = ["Linsen, rot", "Zwiebeln", "Knoblauch", "Karotten", "Babyspinat", "Haferflocken", "Tomaten, passiert",
+  const pantry = ["Salz", "Zucker", "Wasser", "Neutrales Speiseöl", "Linsen, rot", "Zwiebeln", "Knoblauch", "Karotten", "Babyspinat", "Haferflocken", "Tomaten, passiert",
     "Kichererbsen", "Reis", "Eier", "Feta", "Zitronen", "Ingwer", "Kartoffeln", "Paprika, rot", "Joghurt"];
   document.getElementById("pantry-chips").innerHTML = pantry.map(n =>
     `<span class="badge badge-lg badge-outline gap-1 pr-1 font-normal">${n}<button class="btn btn-ghost btn-xs btn-circle size-5 min-h-0" aria-label="${n} entfernen"><i data-icon="x" class="size-3"></i></button></span>`
@@ -768,6 +752,17 @@
     lists.map(([n, c, on]) => `<li><a class="justify-between${on ? " font-medium" : ""}"><span class="flex items-center gap-2"><span class="w-4">${on ? '<i data-icon="check" class="size-4"></i>' : ""}</span>${n}</span><span class="text-xs text-muted">${c}</span></a></li>`).join("") +
     `<li class="border-t border-base-300 mt-1 pt-1"><a><i data-icon="plus" class="size-4"></i>Neue Liste…</a></li>`);
 
+  const savedRecipes = [...document.querySelectorAll('#saved-recipes li > a')];
+  const suggestions = document.querySelector('[data-saved-suggestions]');
+  suggestions.hidden = !savedRecipes.length;
+  for (let i = 0; i < 3 && savedRecipes.length; i++) {
+    const [link] = savedRecipes.splice(Math.floor(Math.random() * savedRecipes.length), 1);
+    const card = suggestions.querySelector('template').content.cloneNode(true);
+    card.querySelector('[data-title]').textContent = link.firstElementChild.firstChild.textContent.trim();
+    card.querySelector('[data-time]').textContent = link.lastElementChild.textContent.split(' · ')[1];
+    card.querySelector('[data-description]').textContent = link.dataset.description;
+    suggestions.querySelector('[data-cards]').append(card);
+  }
   renderIcons();
 
   // Hash routing between screens
@@ -798,10 +793,20 @@
   // Mockup states
   document.querySelectorAll("[data-state]").forEach(t => t.addEventListener("change", () => {
     document.body.classList.toggle(t.dataset.state, t.checked);
+    if (t.dataset.state === "s-insufficient") {
+      document.getElementById('insufficient-pantry').hidden = !t.checked;
+      document.getElementById('recipe-batch').hidden = t.checked;
+      document.querySelector('.composer details').open = t.checked;
+      document.querySelector('[data-options] input[type="checkbox"]').checked = t.checked;
+    }
+    if (t.dataset.state === "s-generating") {
+      document.getElementById('generate').disabled = t.checked;
+      document.getElementById('generate').hidden = t.checked;
+      document.getElementById('generating').hidden = !t.checked;
+    }
     if (t.dataset.state === "s-limit") {
       const v = t.checked ? 20 : 7;
       document.querySelectorAll(".quota-text").forEach(e => e.textContent = `${v} / 20`);
-      document.querySelectorAll(".quota-bar").forEach(e => e.value = v);
     }
   }));
   const dark = document.getElementById("darkToggle");

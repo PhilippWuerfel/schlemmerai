@@ -46,28 +46,19 @@
 <div class="phone">
   <div data-statusbar></div>
   <div class="screen px-4">
-    <div class="h-10 flex items-center justify-between mb-1">
-      <h2 class="font-semibold">Vorschläge</h2>
-      <span class="flex items-center gap-1"><span class="badge badge-sm badge-ghost">7 / 20</span><button class="btn btn-ghost btn-xs btn-square" aria-label="Aktualisieren"><i data-icon="refresh" class="size-3.5"></i></button></span>
-    </div>
-    <div class="space-y-2">
-      <button class="w-full text-left rounded-box border border-base-300 p-4 active:bg-base-200">
-        <div class="flex justify-between gap-3"><span class="font-medium text-sm">Shakshuka mit Feta</span><span class="text-xs text-muted flex items-center gap-1 shrink-0"><i data-icon="clock" class="size-3.5"></i>25 Min</span></div>
-        <p class="text-xs text-muted mt-1">Eier in würziger Tomaten-Paprika-Sauce, dazu Joghurt.</p>
-      </button>
-      <button class="w-full text-left rounded-box border border-base-300 p-4 active:bg-base-200">
-        <div class="flex justify-between gap-3"><span class="font-medium text-sm">Kichererbsen-Curry</span><span class="text-xs text-muted flex items-center gap-1 shrink-0"><i data-icon="clock" class="size-3.5"></i>35 Min</span></div>
-        <p class="text-xs text-muted mt-1">Mit Spinat, Ingwer und Reis.</p>
-      </button>
-      <button class="w-full text-left rounded-box border border-base-300 p-4 active:bg-base-200">
-        <div class="flex justify-between gap-3"><span class="font-medium text-sm">Ofenkartoffeln mit Kräuterjoghurt</span><span class="text-xs text-muted flex items-center gap-1 shrink-0"><i data-icon="clock" class="size-3.5"></i>45 Min</span></div>
-        <p class="text-xs text-muted mt-1">Kartoffeln und Karotten vom Blech.</p>
-      </button>
-      <button class="w-full text-left rounded-box border border-base-300 p-4 active:bg-base-200">
-        <div class="flex justify-between gap-3"><span class="font-medium text-sm">Haferbrei mit Apfel</span><span class="text-xs text-muted flex items-center gap-1 shrink-0"><i data-icon="clock" class="size-3.5"></i>15 Min</span></div>
-        <p class="text-xs text-muted mt-1">Mit Zimt und Joghurt.</p>
-      </button>
-    </div>
+    <section data-saved-suggestions hidden>
+      <h2 class="font-semibold py-2">Aus deinen Rezepten</h2>
+      <div data-cards class="space-y-2"></div>
+      <template>
+        <article class="rounded-box border border-base-300 p-4">
+          <div class="flex justify-between gap-3">
+            <h3 data-title class="font-medium text-sm"></h3>
+            <span data-time class="text-xs text-muted shrink-0"></span>
+          </div>
+          <p data-description class="mt-1 text-xs text-muted"></p>
+        </article>
+      </template>
+    </section>
   </div>
   <div data-composer></div>
   <div data-dock="cook"></div>
@@ -141,7 +132,7 @@
 <figure>
 <div class="phone relative">
   <div data-statusbar></div>
-  <div class="screen px-4"><div class="h-10 flex items-center"><h2 class="font-semibold">Vorschläge</h2></div></div>
+  <div class="screen px-4"><div class="h-10 flex items-center"><h2 class="font-semibold">Kochen</h2></div></div>
   <div data-composer></div>
   <div data-dock="cook"></div>
   <div class="absolute inset-0 z-50 bg-black/40"></div>
@@ -157,12 +148,26 @@
 <figcaption>„Ohne“ antippen: ausgeschlossene Zutaten</figcaption>
 </figure>
 
+<figure>
+<div class="phone">
+  <div data-statusbar></div>
+  <div class="screen px-4">
+    <h2 class="font-semibold py-3">Kochen</h2>
+    <p class="rounded-box bg-base-200 p-3 text-sm mb-3">Etwas Schnelles mit Linsen</p>
+    <p class="text-sm">Dein Vorrat reicht für diesen Wunsch nicht für drei verschiedene Rezepte. Ergänze Zutaten im Vorrat oder schalte „Nur Vorrat“ aus.</p>
+  </div>
+  <div data-composer="insufficient"></div>
+  <div data-dock="cook"></div>
+</div>
+<figcaption>Kochen · Vorrat reicht nicht aus</figcaption>
+</figure>
+
 <!-- ============================================================ 3 VORRAT -->
 <figure>
 <div class="phone">
   <div data-statusbar></div>
   <div class="screen px-4">
-    <div class="h-10 flex items-center justify-between"><h2 class="font-semibold">Vorrat</h2><span class="text-xs text-muted">16 Zutaten</span></div>
+    <div class="h-10 flex items-center justify-between"><h2 class="font-semibold">Vorrat</h2><span class="text-xs text-muted">20 Zutaten</span></div>
     <div class="flex flex-wrap gap-2 pt-1 pb-4" data-pantry></div>
   </div>
   <div class="relative shrink-0 px-3 py-2 border-t border-base-300 bg-base-100">
@@ -557,10 +562,11 @@
     const result = el.dataset.composer === "result";
     const options = result
       ? `<button type="button" class="flex items-center gap-1.5 w-full min-h-8 mb-1 text-xs text-muted"><i data-icon="sliders" class="size-3.5"></i><span class="flex-1 truncate text-left">Vegetarisch · 30 Min · 2 Personen · Ohne 3</span><i data-icon="chevron-down" class="size-3.5"></i></button>`
-      : `<div class="grid grid-cols-3 gap-2 mb-2.5">${opt("Ernährung", "Vegetarisch")}${opt("Zeit", "30 Min")}${opt("Personen", "2")}${opt("Ohne", "Koriander, Haselnüsse, Pilze", true)}<label class="${OPT} has-[:checked]:border-accent has-[:checked]:bg-accent/15"><span class="flex-1 text-[13px] font-medium">Nur Vorrat</span><input type="checkbox" class="toggle toggle-xs"></label></div>`;
+      : `<div class="grid grid-cols-3 gap-2 mb-2.5">${opt("Ernährung", "Vegetarisch")}${opt("Zeit", "30 Min")}${opt("Personen", "2")}${opt("Ohne", "Koriander, Haselnüsse, Pilze", true)}<label class="${OPT} has-[:checked]:border-accent has-[:checked]:bg-accent/15"><span class="flex-1 text-[13px] font-medium">Nur Vorrat</span><input type="checkbox" class="toggle toggle-xs" ${el.dataset.composer === 'insufficient' ? 'checked' : ''}></label></div>`;
     el.outerHTML = `
     <div class="shrink-0 px-3 pt-3 pb-2 border-t border-base-300">
       ${options}
+      <p class="text-xs text-muted mb-1">KI-Anfragen heute: 7 / 20</p>
       <form class="flex items-center gap-2" onsubmit="return false">
         <input class="input w-full rounded-full" placeholder="${result ? "Mehr Kontext, z. B. „ohne Tomaten“" : "Worauf hast du Lust?"}">
         ${result ? generate : send}
@@ -578,20 +584,36 @@
       ${tabs.map(([k, i, l]) => `<button class="${k === el.dataset.dock ? "dock-active" : ""}"><i data-icon="${i}" class="size-5"></i><span class="dock-label">${l}</span></button>`).join("")}
     </nav>`);
 
-  const pantry = ["Linsen, rot", "Zwiebeln", "Knoblauch", "Karotten", "Babyspinat", "Haferflocken", "Tomaten, passiert",
+  const pantry = ["Salz", "Zucker", "Wasser", "Neutrales Speiseöl", "Linsen, rot", "Zwiebeln", "Knoblauch", "Karotten", "Babyspinat", "Haferflocken", "Tomaten, passiert",
     "Kichererbsen", "Reis", "Eier", "Feta", "Zitronen", "Ingwer", "Kartoffeln", "Paprika, rot", "Joghurt"];
   $$("[data-pantry]").forEach(el => el.innerHTML = pantry.map(n =>
     `<span class="badge badge-lg badge-outline gap-1 pr-1 h-9 font-normal">${n}<button class="btn btn-ghost btn-xs btn-circle" aria-label="${n} entfernen"><i data-icon="x" class="size-3.5"></i></button></span>`).join(""));
 
-  const recipes = [["Rote-Linsen-Dal mit Spinat", "2 Portionen · 30 Min", true, ""], ["Shakshuka mit Feta", "2 Portionen · 25 Min", false, ""],
-    ["Lemon Chickpea Orzo", "4 Portionen · 30 Min", true, "EN"], ["Kartoffel-Lauch-Suppe", "4 Portionen · 40 Min", false, ""],
-    ["Gebackener Haferbrei mit Apfel", "2 Portionen · 35 Min", false, ""], ["Kichererbsen-Curry", "2 Portionen · 35 Min", false, ""]];
+  const recipes = [
+    ["Rote-Linsen-Dal mit Spinat", "2 Portionen · 30 Min", true, "", "Rote Linsen und Babyspinat in cremiger Kokosmilch."],
+    ["Shakshuka mit Feta", "2 Portionen · 25 Min", false, "", "Eier in würziger Tomaten-Paprika-Sauce, dazu Joghurt."],
+    ["Lemon Chickpea Orzo", "4 Portionen · 30 Min", true, "EN", "Orzo with chickpeas and a squeeze of lemon."],
+    ["Kartoffel-Lauch-Suppe", "4 Portionen · 40 Min", false, "", "Eine cremige Suppe aus Kartoffeln und mildem Lauch."],
+    ["Gebackener Haferbrei mit Apfel", "2 Portionen · 35 Min", false, "", "Haferflocken mit Apfel und Zimt, warm aus dem Ofen."],
+    ["Kichererbsen-Curry", "2 Portionen · 35 Min", false, "", "Mit Spinat, Ingwer und Reis – mild und sättigend."],
+  ];
   $$("[data-recipes]").forEach(el => el.innerHTML = recipes.slice(0, +el.dataset.recipes || recipes.length).map(([t, m, f, lang]) => `
     <li class="flex items-center pl-4 pr-2 active:bg-base-200">
       <div class="min-w-0 flex-1 py-3"><div class="text-sm font-medium truncate flex items-center gap-2">${t}${lang ? ` <span class="badge badge-xs badge-ghost">${lang}</span>` : ""}</div><div class="text-xs text-muted">${m}</div></div>
       <button class="btn btn-ghost btn-square" aria-label="Favorit"><i data-icon="star" class="size-5 ${f ? "fill-current text-accent" : "opacity-30"}"></i></button>
     </li>`).join(""));
 
+  const remaining = [...recipes];
+  const suggestions = document.querySelector('[data-saved-suggestions]');
+  suggestions.hidden = !remaining.length;
+  for (let i = 0; i < 3 && remaining.length; i++) {
+    const [[title, meta, , , description]] = remaining.splice(Math.floor(Math.random() * remaining.length), 1);
+    const card = suggestions.querySelector('template').content.cloneNode(true);
+    card.querySelector('[data-title]').textContent = title;
+    card.querySelector('[data-time]').textContent = meta.split(' · ')[1];
+    card.querySelector('[data-description]').textContent = description;
+    suggestions.querySelector('[data-cards]').append(card);
+  }
   renderIcons();
   $$("figcaption").forEach(c => c.className = "text-sm text-muted mt-3 text-center");
 
