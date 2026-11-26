@@ -26,7 +26,8 @@ without network access or cost. LLM output is untrusted input.
   then the explicit request, then the PHD default. Generated ingredients are
   also checked against hard constraints in code.
 - **Modes:** strict uses only pantry ingredients and basics; free may add
-  extras, which are marked in the recipe.
+  extras, which are marked in the recipe. Basics come from the single list in
+  `backend/pantry/basics.py` and are never marked as extras.
 - **Chat answers in prose** and never edits a recipe; the user applies changes
   through the edit form.
 - **Rendering:** structured output renders through autoescaped templates. Chat
