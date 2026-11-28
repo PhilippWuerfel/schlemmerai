@@ -1,0 +1,9 @@
+{% load i18n %}
+<form method="post"
+      action="{% url 'resend_verification' %}"
+      class="flex items-center justify-between gap-3 text-xs text-muted">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.path }}">
+  <span>{% translate "Confirm your email address to generate recipes." %}</span>
+  <button type="submit" class="btn btn-sm btn-ghost">{% translate "Send again" %}</button>
+</form>

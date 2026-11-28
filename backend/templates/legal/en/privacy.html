@@ -1,0 +1,91 @@
+{% extends "legal/base.html" %}
+{% block legal_title %}
+  Privacy policy
+{% endblock legal_title %}
+{% block legal %}
+  <h1>Privacy policy</h1>
+  <p class="text-muted">Last updated: November 2026</p>
+  <h2>1. Controller</h2>
+  {% include "legal/_operator.html" with country="Germany" %}
+  <p>
+    Email: <a href="mailto:schlemmerai@mailbox.org">schlemmerai@mailbox.org</a>
+  </p>
+  <h2>2. Account and registration</h2>
+  <p>
+    When you register we store your email address, whether it is confirmed, and a hashed password. Legal basis: Art. 6(1)(b) GDPR (contract performance).
+  </p>
+  <h2>3. Sign-in and cookies</h2>
+  <p>
+    We use two technically necessary cookies: a session cookie (<code>sessionid</code>, up to two weeks) that keeps you signed in, and a CSRF cookie (<code>csrftoken</code>, one year) that protects forms against forgery. The session itself is stored in our database; it holds your account identifier but neither your IP address nor your browser identification. Both cookies are required for the app to work, so no consent banner is needed (§ 25(2) no. 2 TDDDG).
+  </p>
+  <p>
+    To prevent abuse (such as repeated sign-in attempts), we briefly count requests per IP address and per email address in the server’s memory. Legal basis: Art. 6(1)(f) GDPR (legitimate interest in security).
+  </p>
+  <p>There is no tracking or analytics.</p>
+  <h2>4. Server log files</h2>
+  <p>
+    When the app is accessed, the server automatically stores access data in server log files: IP address, date and time of access, the requested resource, the amount of data transferred, and the user agent (browser and operating system). This data serves the secure and stable operation of the service and the detection and prevention of attacks. Legal basis: Art. 6(1)(f) GDPR (legitimate interest). Log files are deleted once they are no longer needed for these purposes, at the latest after 14 days.
+  </p>
+  <h2>5. Preferences</h2>
+  <p>
+    We store your language, default servings, default time budget, diet, and excluded ingredients. The data is used to personalise recipe suggestions. We do not ask why an ingredient is excluded. Legal basis: Art. 6(1)(b) GDPR (contract performance). You can change these entries at any time in your settings.
+  </p>
+  <h2>6. User content</h2>
+  <p>
+    Recipes, recipe lists, pantry items, and recipe-chat messages are stored in our database and deleted with the account.
+  </p>
+  <h2>7. Shared recipes</h2>
+  <p>
+    When you share a recipe, we create a random link. Anyone with this link can view the recipe without an account; your email address and other account data are not shown. The page is closed to search engines. When you stop sharing, we delete the link and it stops working. Copies that others have already saved to their accounts remain with them. Legal basis: Art. 6(1)(b) GDPR (contract performance).
+  </p>
+  <h2>8. Reports of shared recipes</h2>
+  <p>
+    With “Report recipe”, anyone can report a shared recipe as illegal or inappropriate. We store the report (the recipe concerned, reason, description, and, if given, a contact address) and email it to the operator. If a recipe is no longer shared because of a report, we email the person who shared it the reasons. Legal basis: Art. 6(1)(c) GDPR in conjunction with Articles 16 and 17 of Regulation (EU) 2022/2065 (Digital Services Act). Reports are deleted once they are handled and no longer needed as evidence.
+  </p>
+  <h2>9. AI recipe generation (Anthropic)</h2>
+  <p>
+    When you generate recipes or use the recipe chat, we transmit your pantry, preferences, your wish, the recipe concerned, and the conversation to Anthropic PBC (USA), which processes the data on our behalf (processing under Art. 28 GDPR). For the transfer to the USA, Anthropic relies on the EU standard contractual clauses. We do not transmit your email address.
+  </p>
+  <p>
+    There is no automated decision-making producing legal effects or similarly significant effects within the meaning of Art. 22 GDPR; recipe suggestions are non-binding recommendations.
+  </p>
+  <p>
+    Anthropic privacy policy: <a href="https://www.anthropic.com/legal/privacy"
+                                 rel="noopener">anthropic.com/legal/privacy</a>
+  </p>
+  <h2>10. Error reports (Sentry)</h2>
+  <p>
+    If an unexpected error occurs on the server, we send an error report to Sentry (Functional Software, Inc., USA) so we can find and fix it. The report contains the error message, the stack trace, the requested address without query parameters (share links masked), the request method, a few technical headers, and the environment. It contains no cookies, no form or chat content, no IP address, and no account identifier. No Sentry script runs in your browser. Sentry processes the data on our behalf (Art. 28 GDPR); the EU standard contractual clauses apply to the transfer to the USA. Legal basis: Art. 6(1)(f) GDPR (legitimate interest in error-free operation).
+  </p>
+  <p>
+    More information: <a href="https://sentry.io/privacy/" rel="noopener">sentry.io/privacy</a>
+  </p>
+  <h2>11. Transactional emails (Scaleway)</h2>
+  <p>
+    To confirm your email address, to confirm a new email address, and to reset your password, we send emails containing a link. We do not send marketing or promotional emails.
+  </p>
+  <p>
+    For delivery we use the Transactional Email service of Scaleway SAS (8 rue de la Ville-l’Évêque, 75008 Paris, France). We transmit the recipient address and the content of the email. Scaleway processes this data exclusively on our behalf (Art. 28 GDPR) on servers in the EU. No tracking of opens or clicks takes place. Legal basis: Art. 6(1)(b) GDPR (contract performance) and Art. 6(1)(f) GDPR (legitimate interest in account security).
+  </p>
+  <p>
+    More information: <a href="https://www.scaleway.com/en/transactional-email-tem/"
+                         rel="noopener">scaleway.com</a>
+  </p>
+  <h2>12. Hosting</h2>
+  <p>
+    The app runs on a server we manage ourselves, hosted by IONOS SE (Elgendorfer Straße 57, 56410 Montabaur, Germany) in a data centre in Germany. IONOS provides the infrastructure and processes personal data exclusively on our behalf (Art. 28 GDPR). Legal basis: Art. 6(1)(f) GDPR (legitimate interest in secure and reliable operation).
+  </p>
+  <h2>13. Storage period</h2>
+  <ul>
+    <li>Account and preferences: until the account is deleted.</li>
+    <li>User content (recipes, lists, pantry, chat messages): until you delete it, at the latest until the account is deleted.</li>
+    <li>Sessions: until you sign out or they expire after at most two weeks.</li>
+    <li>Server log files: at most 14 days.</li>
+    <li>Error reports at Sentry: at most 90 days.</li>
+  </ul>
+  <p>When you delete your account in the settings, all associated data is deleted immediately.</p>
+  <h2>14. Your rights</h2>
+  <p>
+    You have the right to access, rectification, erasure, restriction of processing, data portability, and objection, as well as the right to lodge a complaint with a supervisory authority. To exercise them, write to the email address above.
+  </p>
+{% endblock legal %}

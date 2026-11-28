@@ -1,0 +1,28 @@
+{% extends "account/base_entrance.html" %}
+{# Registration card from the #auth section of docs/design/mockup.html, plus the preferences. #}
+{% load i18n allauth %}
+{% block head_title %}
+  {% translate "Create account" %}
+{% endblock head_title %}
+{% block content %}
+  <h1 class="text-xl font-semibold tracking-tight text-center">{% translate "Create account" %}</h1>
+  <form method="post"
+        action="{% url 'account_signup' %}"
+        class="flex flex-col gap-4">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form.account_fields %}{{ field.as_field_group }}{% endfor %}
+    <div class="border-t border-base-300 pt-4">
+      <h2 class="font-semibold">{% translate "Your preferences" %}</h2>
+      <p class="text-xs text-muted">{% translate "You can change them any time in the settings." %}</p>
+    </div>
+    {% for field in form.preference_fields %}{{ field.as_field_group }}{% endfor %}
+    {% for field in form.hidden_fields %}{{ field }}{% endfor %}
+    {{ redirect_field }}
+    <button type="submit" class="btn btn-primary w-full">{% translate "Register" %}</button>
+  </form>
+  <p class="text-sm text-center text-muted">
+    {% translate "Already registered?" %}
+    <a href="{{ login_url }}" class="link font-medium text-base-content">{% translate "Sign in" %}</a>
+  </p>
+{% endblock content %}

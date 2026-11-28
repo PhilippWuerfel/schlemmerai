@@ -1,0 +1,58 @@
+{% extends "account/base_manage_email.html" %}
+{# Change the single email address (ACCOUNT_CHANGE_EMAIL); replaces allauth's template, whose inline style the CSP blocks. #}
+{% load i18n %}
+{% block head_title %}
+  {% translate "Change email" %}
+{% endblock head_title %}
+{% block content %}
+  <h1 class="text-xl font-semibold tracking-tight">{% translate "Change email" %}</h1>
+  {% if current_emailaddress %}
+    <div class="text-sm">
+      <p class="text-muted">{% translate "Current address" %}</p>
+      <p class="flex flex-wrap items-center gap-2">
+        {{ current_emailaddress.email }}
+        {% include "accounts/_verified_badge.html" with email_verified=current_emailaddress.verified %}
+      </p>
+    </div>
+  {% endif %}
+  {% if new_emailaddress %}
+    <div class="text-sm space-y-2">
+      <p class="text-muted">
+        {% if current_emailaddress %}
+          {% translate "Changing to" %}
+        {% else %}
+          {% translate "Current address" %}
+        {% endif %}
+      </p>
+      <p class="flex flex-wrap items-center gap-2">
+        {{ new_emailaddress.email }}
+        {% include "accounts/_verified_badge.html" with email_verified=False %}
+      </p>
+      <form method="post"
+            action="{% url 'account_email' %}"
+            class="flex flex-wrap gap-2">
+        {% csrf_token %}
+        <input type="hidden" name="email" value="{{ new_emailaddress.email }}">
+        <button type="submit" name="action_send" class="btn btn-sm btn-outline">
+          {% translate "Send the link again" %}
+        </button>
+        {% if current_emailaddress %}
+          <button type="submit"
+                  name="action_remove"
+                  class="btn btn-sm btn-ghost">{% translate "Cancel change" %}</button>
+        {% endif %}
+      </form>
+    </div>
+  {% endif %}
+  <div class="border-t border-base-300"></div>
+  <form method="post"
+        action="{% url 'account_email' %}"
+        class="flex flex-col gap-4">
+    {% csrf_token %}
+    {{ form }}
+    <p class="text-xs text-muted">
+      {% translate "We send a confirmation link to the new address. The current address stays in use until you confirm." %}
+    </p>
+    <button type="submit" name="action_add" class="btn btn-primary">{% translate "Change email" %}</button>
+  </form>
+{% endblock content %}

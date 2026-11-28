@@ -2,14 +2,23 @@
 {# App shell from docs/design/mockup.html (desktop) and mockup-mobile.html (phone). #}
 {% block body %}
   <div class="min-h-dvh lg:flex">
-    {% include "ui/sidebar.html" %}
+    {% block sidebar %}
+      {% include "ui/sidebar.html" %}
+    {% endblock sidebar %}
     <div class="flex-1 min-w-0 flex flex-col">
       {% include "ui/mobile_header.html" %}
       <main class="flex-1 pb-24 lg:pb-0">
-        {% block content %}
-        {% endblock content %}
+        {% if messages %}
+          <div class="max-w-3xl px-4 lg:px-8 pt-6">{% include "ui/messages.html" %}</div>
+        {% endif %}
+        {% block frame %}
+          {% block content %}
+          {% endblock content %}
+        {% endblock frame %}
       </main>
     </div>
-    {% include "ui/tab_bar.html" %}
+    {% block tab_bar %}
+      {% include "ui/tab_bar.html" %}
+    {% endblock tab_bar %}
   </div>
 {% endblock body %}

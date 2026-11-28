@@ -1,0 +1,21 @@
+{% extends "account/base_entrance.html" %}
+{# Sign-in card from the #auth section of docs/design/mockup.html. #}
+{% load i18n allauth %}
+{% block head_title %}
+  {% translate "Sign in" %}
+{% endblock head_title %}
+{% block content %}
+  <h1 class="text-xl font-semibold tracking-tight text-center">{% translate "Sign in" %}</h1>
+  <form method="post"
+        action="{% url 'account_login' %}"
+        class="flex flex-col gap-4">
+    {% csrf_token %}
+    {{ form }}
+    {{ redirect_field }}
+    <button type="submit" class="btn btn-primary w-full">{% translate "Sign in" %}</button>
+  </form>
+  <p class="text-sm text-center text-muted">
+    {% translate "No account yet?" %}
+    <a href="{{ signup_url }}" class="link font-medium text-base-content">{% translate "Register" %}</a>
+  </p>
+{% endblock content %}

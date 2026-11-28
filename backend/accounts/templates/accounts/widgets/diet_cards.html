@@ -1,0 +1,17 @@
+{# Diet option cards (mockup.html, settings). #}
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2"{% if widget.attrs.id %} id="{{ widget.attrs.id }}"{% endif %}>
+  {% for group, options, index in widget.optgroups %}
+    {% for option in options %}
+      <label class="rounded-field border border-base-300 p-3 cursor-pointer has-[:checked]:border-base-content has-[:checked]:bg-base-200/60 has-[:focus-visible]:outline-2">
+        <input type="radio"
+               name="{{ option.name }}"
+               value="{{ option.value }}"
+               class="sr-only"
+               {% if option.attrs.id %}id="{{ option.attrs.id }}"{% endif %}
+               {% if option.selected %}checked{% endif %}>
+        <span class="block text-sm font-medium">{{ option.label }}</span>
+        <span class="block text-xs text-muted">{{ option.description }}</span>
+      </label>
+    {% endfor %}
+  {% endfor %}
+</div>

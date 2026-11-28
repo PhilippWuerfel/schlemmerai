@@ -1,0 +1,374 @@
+# German UI texts for SchlemmerAI. English source strings; see AGENTS.md.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: schlemmerai\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 13:09+0100\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: accounts/admin.py
+msgid "Preferences"
+msgstr "Einstellungen"
+
+#: accounts/admin.py
+msgid "Permissions"
+msgstr "Berechtigungen"
+
+#: accounts/admin.py
+msgid "Important dates"
+msgstr "Wichtige Daten"
+
+#: accounts/forms.py
+msgid "Everything"
+msgstr "Alles"
+
+#: accounts/forms.py
+msgid "Fish, no meat"
+msgstr "Fisch, kein Fleisch"
+
+#: accounts/forms.py
+msgid "No meat or fish"
+msgstr "Ohne Fleisch, Fisch"
+
+#: accounts/forms.py
+msgid "Plant-based only"
+msgstr "Rein pflanzlich"
+
+#: accounts/forms.py
+msgid "Language"
+msgstr "Sprache"
+
+#: accounts/forms.py
+msgid "Default servings"
+msgstr "Standard-Portionen"
+
+#: accounts/forms.py
+msgid "Default time budget"
+msgstr "Standard-Zeitbudget"
+
+#: accounts/forms.py
+msgid "Diet"
+msgstr "Ernährungsweise"
+
+#: accounts/forms.py
+msgid "Password to confirm"
+msgstr "Passwort zur Bestätigung"
+
+#: accounts/forms.py
+msgid "The password is not correct."
+msgstr "Das Passwort ist nicht korrekt."
+
+#: accounts/forms.py
+msgid "At least 10 characters."
+msgstr "Mindestens 10 Zeichen."
+
+#: accounts/models.py
+msgid "Omnivore"
+msgstr "Omnivor"
+
+#: accounts/models.py
+msgid "Pescetarian"
+msgstr "Pescetarisch"
+
+#: accounts/models.py
+msgid "Vegetarian"
+msgstr "Vegetarisch"
+
+#: accounts/models.py
+msgid "Vegan"
+msgstr "Vegan"
+
+#: accounts/models.py
+msgid "Any"
+msgstr "Egal"
+
+#: accounts/models.py
+msgid "15 min"
+msgstr "15 Min"
+
+#: accounts/models.py
+msgid "30 min"
+msgstr "30 Min"
+
+#: accounts/models.py
+msgid "45 min"
+msgstr "45 Min"
+
+#: accounts/models.py
+msgid "60 min"
+msgstr "60 Min"
+
+#: accounts/models.py
+msgid "email address"
+msgstr "E-Mail-Adresse"
+
+#: accounts/models.py
+msgid "staff status"
+msgstr "Mitarbeiterstatus"
+
+#: accounts/models.py
+msgid "active"
+msgstr "aktiv"
+
+#: accounts/models.py
+msgid "date joined"
+msgstr "Registriert am"
+
+#: accounts/models.py
+msgid "language"
+msgstr "Sprache"
+
+#: accounts/models.py
+msgid "default servings"
+msgstr "Standard-Portionen"
+
+#: accounts/models.py
+msgid "default time budget"
+msgstr "Standard-Zeitbudget"
+
+#: accounts/models.py
+msgid "diet"
+msgstr "Ernährungsweise"
+
+#: accounts/models.py
+msgid "user"
+msgstr "Benutzer"
+
+#: accounts/models.py
+msgid "users"
+msgstr "Benutzer"
+
+#: accounts/templates/accounts/_resend_form.html templates/home.html
+msgid "Confirm your email address to generate recipes."
+msgstr "Bestätige deine E-Mail-Adresse, um Rezepte zu generieren."
+
+#: accounts/templates/accounts/_resend_form.html templates/home.html
+msgid "Send again"
+msgstr "Erneut senden"
+
+#: accounts/templates/accounts/_sheet.html
+msgid "Apply"
+msgstr "Übernehmen"
+
+#: accounts/templates/accounts/_sheet.html
+#: accounts/templates/accounts/settings.html
+msgid "Close"
+msgstr "Schließen"
+
+#: accounts/templates/accounts/_verified_badge.html
+msgid "confirmed"
+msgstr "bestätigt"
+
+#: accounts/templates/accounts/_verified_badge.html
+msgid "unconfirmed"
+msgstr "unbestätigt"
+
+#: accounts/templates/accounts/settings.html
+#: templates/allauth/layouts/manage.html templates/ui/sidebar.html
+#: templates/ui/tab_bar.html
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: accounts/templates/accounts/settings.html
+msgid "Save"
+msgstr "Speichern"
+
+#: accounts/templates/accounts/settings.html
+msgid "Cooking"
+msgstr "Kochen"
+
+#: accounts/templates/accounts/settings.html
+msgid "App"
+msgstr "App"
+
+#: accounts/templates/accounts/settings.html
+msgid "Account"
+msgstr "Konto"
+
+#: accounts/templates/accounts/settings.html
+#: templates/account/email_change.html
+msgid "Change email"
+msgstr "E-Mail ändern"
+
+#: accounts/templates/accounts/settings.html
+msgid "Change password"
+msgstr "Passwort ändern"
+
+#: accounts/templates/accounts/settings.html
+msgid "Sign out"
+msgstr "Abmelden"
+
+#: accounts/templates/accounts/settings.html
+msgid "Delete account"
+msgstr "Konto löschen"
+
+#: accounts/templates/accounts/settings.html
+msgid "Permanently removes your pantry, recipes, and chats."
+msgstr "Entfernt Vorrat, Rezepte und Chats endgültig."
+
+#: accounts/templates/accounts/settings.html
+msgid "Email"
+msgstr "E-Mail"
+
+#: accounts/templates/accounts/settings.html
+msgid "Delete your account permanently?"
+msgstr "Konto endgültig löschen?"
+
+#: accounts/templates/accounts/settings.html
+msgid ""
+"Your pantry, recipes, chats, and settings will be deleted. This cannot be "
+"undone."
+msgstr ""
+"Vorrat, Rezepte, Chats und Einstellungen werden gelöscht. Das lässt sich "
+"nicht rückgängig machen."
+
+#: accounts/templates/accounts/settings.html
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: accounts/templates/accounts/widgets/stepper.html
+msgid "Fewer"
+msgstr "Weniger"
+
+#: accounts/templates/accounts/widgets/stepper.html
+msgid "More"
+msgstr "Mehr"
+
+#: accounts/views.py
+msgid "Your account and all of its data have been deleted."
+msgstr "Dein Konto und alle zugehörigen Daten wurden gelöscht."
+
+#: accounts/views.py
+#, python-format
+msgid "We sent a new confirmation link to %(email)s."
+msgstr "Wir haben einen neuen Bestätigungslink an %(email)s geschickt."
+
+#: config/settings.py
+msgid "German"
+msgstr "Deutsch"
+
+#: config/settings.py
+msgid "English"
+msgstr "Englisch"
+
+#: templates/404.html
+msgid "Not found"
+msgstr "Nicht gefunden"
+
+#: templates/404.html
+msgid "Page not found"
+msgstr "Seite nicht gefunden"
+
+#: templates/404.html
+msgid "This page does not exist or is no longer available."
+msgstr "Diese Seite gibt es nicht oder nicht mehr."
+
+#: templates/404.html
+msgid "Go to the app"
+msgstr "Zur App"
+
+#: templates/account/email_change.html
+msgid "Current address"
+msgstr "Aktuelle Adresse"
+
+#: templates/account/email_change.html
+msgid "Changing to"
+msgstr "Wird geändert zu"
+
+#: templates/account/email_change.html templates/account/verification_sent.html
+msgid "Send the link again"
+msgstr "Link erneut senden"
+
+#: templates/account/email_change.html
+msgid "Cancel change"
+msgstr "Änderung abbrechen"
+
+#: templates/account/email_change.html
+msgid ""
+"We send a confirmation link to the new address. The current address stays in "
+"use until you confirm."
+msgstr ""
+"Wir schicken einen Bestätigungslink an die neue Adresse. Bis zur Bestätigung "
+"bleibt die aktuelle Adresse aktiv."
+
+#: templates/account/login.html templates/account/signup.html
+msgid "Sign in"
+msgstr "Anmelden"
+
+#: templates/account/login.html
+msgid "No account yet?"
+msgstr "Noch kein Konto?"
+
+#: templates/account/login.html templates/account/signup.html
+msgid "Register"
+msgstr "Registrieren"
+
+#: templates/account/signup.html
+msgid "Create account"
+msgstr "Konto erstellen"
+
+#: templates/account/signup.html
+msgid "Your preferences"
+msgstr "Deine Vorlieben"
+
+#: templates/account/signup.html
+msgid "You can change them any time in the settings."
+msgstr "Du kannst sie jederzeit in den Einstellungen ändern."
+
+#: templates/account/signup.html
+msgid "Already registered?"
+msgstr "Schon dabei?"
+
+#: templates/account/verification_sent.html
+msgid "Check your inbox"
+msgstr "Prüfe dein Postfach"
+
+#: templates/account/verification_sent.html
+#, python-format
+msgid ""
+"We sent a confirmation link to <b class=\"text-base-content\">%(email)s</b>. "
+"You can already use your pantry and recipes – generating recipes works once "
+"you confirm."
+msgstr ""
+"Wir haben einen Bestätigungslink an <b class=\"text-base-"
+"content\">%(email)s</b> geschickt. Vorrat und Rezepte kannst du schon nutzen "
+"– Generieren geht nach der Bestätigung."
+
+#: templates/account/verification_sent.html
+msgid "We sent you a confirmation link. Open it to confirm your email address."
+msgstr ""
+"Wir haben dir einen Bestätigungslink geschickt. Öffne ihn, um deine E-Mail-"
+"Adresse zu bestätigen."
+
+#: templates/account/verification_sent.html
+msgid "Continue to the app"
+msgstr "Weiter zur App"
+
+#: templates/home.html templates/ui/sidebar.html templates/ui/tab_bar.html
+msgid "Cook"
+msgstr "Kochen"
+
+#: templates/ui/legal_links.html
+msgid "About"
+msgstr "Über"
+
+#: templates/ui/legal_links.html
+msgid "Imprint"
+msgstr "Impressum"
+
+#: templates/ui/legal_links.html
+msgid "Privacy"
+msgstr "Datenschutz"
+
+#: templates/ui/sidebar.html templates/ui/tab_bar.html
+msgid "Pantry"
+msgstr "Vorrat"
+
+#: templates/ui/sidebar.html templates/ui/tab_bar.html
+msgid "Recipes"
+msgstr "Rezepte"

@@ -1,0 +1,14 @@
+{% extends layout %}
+{# Legal prose (about, imprint, privacy): app shell when signed in, bare layout otherwise. #}
+{% block width %}max-w-2xl{% endblock width %}
+{% block title %}
+  {% block legal_title %}
+  {% endblock legal_title %}
+  · SchlemmerAI
+{% endblock title %}
+{% block content %}
+  <article class="max-w-2xl px-4 lg:px-8 py-6 lg:py-10 text-sm leading-relaxed [&_h1]:text-2xl [&_h1]:font-semibold [&_h1]:tracking-tight [&_h1]:mb-2 [&_h2]:text-base [&_h2]:font-semibold [&_h2]:mt-8 [&_h2]:mb-2 [&_p]:mt-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mt-2 [&_li]:mt-1 [&_a]:underline">
+    {% block legal %}
+    {% endblock legal %}
+  </article>
+{% endblock content %}

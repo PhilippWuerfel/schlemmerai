@@ -1,0 +1,29 @@
+{% extends "account/base_entrance.html" %}
+{# "Check your inbox" card from the #auth section of docs/design/mockup.html. #}
+{% load i18n %}
+{% block head_title %}
+  {% translate "Check your inbox" %}
+{% endblock head_title %}
+{% block content %}
+  <div class="flex flex-col items-center text-center gap-4">
+    <span class="grid place-items-center size-12 rounded-full bg-base-200">
+      {% include "ui/icon.html" with name="mail" class="size-5" %}
+    </span>
+    <h1 class="text-xl font-semibold tracking-tight">{% translate "Check your inbox" %}</h1>
+    <p class="text-sm text-muted">
+      {% if user.is_authenticated %}
+        {% blocktranslate with email=user.email %}We sent a confirmation link to <b class="text-base-content">{{ email }}</b>. You can already use your pantry and recipes – generating recipes works once you confirm.{% endblocktranslate %}
+      {% else %}
+        {% translate "We sent you a confirmation link. Open it to confirm your email address." %}
+      {% endif %}
+    </p>
+    {% if user.is_authenticated %}
+      <a href="{% url 'home' %}" class="btn btn-outline w-full">{% translate "Continue to the app" %}</a>
+      <form method="post" action="{% url 'resend_verification' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.path }}">
+        <button type="submit" class="btn btn-ghost btn-sm">{% translate "Send the link again" %}</button>
+      </form>
+    {% endif %}
+  </div>
+{% endblock content %}

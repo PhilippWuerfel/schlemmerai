@@ -1,0 +1,18 @@
+{# Django messages as daisyUI alerts. #}
+{% if messages %}
+  <div class="space-y-2 mb-6">
+    {% for message in messages %}
+      <div role="{% if message.level_tag == 'error' %}alert{% else %}status{% endif %}"
+           class="alert alert-soft text-sm {% if message.level_tag == 'error' %}alert-error{% elif message.level_tag == 'warning' %}alert-warning{% elif message.level_tag == 'success' %}alert-success{% else %}alert-info{% endif %}">
+        {% if message.level_tag == "error" or message.level_tag == "warning" %}
+          {% include "ui/icon.html" with name="alert" class="size-4" %}
+        {% elif message.level_tag == "success" %}
+          {% include "ui/icon.html" with name="check" class="size-4" %}
+        {% else %}
+          {% include "ui/icon.html" with name="info" class="size-4" %}
+        {% endif %}
+        <span>{{ message }}</span>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}

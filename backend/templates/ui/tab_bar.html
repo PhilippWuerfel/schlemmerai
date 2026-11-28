@@ -8,5 +8,6 @@
   {% translate "Recipes" as label %}
   {% include "ui/tab_bar_item.html" with key="recipes" icon="book" href="#" %}
   {% translate "Settings" as label %}
-  {% include "ui/tab_bar_item.html" with key="settings" icon="sliders" href="#" %}
+  {% url 'settings' as href %}
+  {% include "ui/tab_bar_item.html" with key="settings" icon="sliders" %}
 </nav>

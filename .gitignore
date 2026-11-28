@@ -20,3 +20,6 @@ backend/node_modules/
 backend/static/
 backend/staticfiles/
 test-results/
+
+# Compiled translation catalogs (built by compilemessages)
+*.mo

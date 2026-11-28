@@ -1,0 +1,34 @@
+{% extends "legal/base.html" %}
+{% block legal_title %}
+  Imprint
+{% endblock legal_title %}
+{% block legal %}
+  <h1>Imprint (Impressum)</h1>
+  <h2>Service provider (§ 5 DDG)</h2>
+  {% include "legal/_operator.html" with country="Germany" %}
+  <h2>Contact</h2>
+  <p>
+    Phone: +49 176 61335913
+    <br>
+    Email: <a href="mailto:schlemmerai@mailbox.org">schlemmerai@mailbox.org</a>
+  </p>
+  <p>
+    This address is also the single point of contact under Articles 11 and 12 of Regulation (EU) 2022/2065 (Digital Services Act) for authorities and users. Communication is possible in German and English.
+  </p>
+  <h2>Liability for content</h2>
+  <p>
+    The content of this site has been created with the utmost care. However, no guarantee can be given for the accuracy, completeness, or timeliness of the content. Recipes are generated with the help of an AI model and may contain errors.
+  </p>
+  <p>
+    As a service provider, we are responsible for our own content on these pages under the general laws (§ 7(1) DDG). Under §§ 8–10 DDG, however, we are not obliged to monitor transmitted or stored third-party information or to investigate circumstances that indicate illegal activity. Publicly shared recipes are their users’ content; illegal content can be reported with “Report recipe” on the respective page.
+  </p>
+  <h2>Liability for links</h2>
+  <p>
+    This site contains links to external third-party websites over whose content we have no influence. Therefore we cannot accept any liability for such third-party content. The respective provider or operator of the linked pages is always responsible for their content.
+  </p>
+  <h2>Copyright</h2>
+  <p>
+    The content and works created by the site operator on these pages are subject to German copyright law. Reproduction, editing, distribution, or any form of commercialisation beyond the limits of copyright law requires the written consent of the respective author or creator.
+  </p>
+  <p>This imprint applies to the private project “SchlemmerAI” by Philipp Würfel.</p>
+{% endblock legal %}

@@ -51,6 +51,10 @@ tooling, and delete a line once it no longer changes what an agent does.
   hooks once with `uv run pre-commit install`.
 - Host-side Python commands need the variables from `compose.yaml`; prefer
   `docker compose exec web python manage.py ...`.
+- Translations: after changing user-facing strings, run
+  `backend/scripts/check_translations.sh` (updates
+  `backend/locale/de/LC_MESSAGES/django.po`; needs gettext on the host), fill
+  in the German `msgstr` entries, and run it again until it passes.
 
 <!-- List the few entry-point commands: full check, single test, build, run.
 Point to the project tooling for the rest. -->

@@ -28,6 +28,10 @@ class UserAdmin(BaseUserAdmin):
     fieldsets = (
         (None, {"fields": ("email", "password")}),
         (
+            _("Preferences"),
+            {"fields": ("language", "default_servings", "default_time_budget", "diet")},
+        ),
+        (
             _("Permissions"),
             {"fields": ("is_active", "is_staff", "is_superuser", "groups", "user_permissions")},
         ),

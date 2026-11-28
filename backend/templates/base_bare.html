@@ -3,13 +3,18 @@
 {% load i18n %}
 {% block body %}
   <div class="min-h-dvh flex flex-col items-center justify-center px-4 py-10 bg-base-200/40">
-    <div class="w-full max-w-sm">
-      <div class="flex items-center justify-center gap-2 mb-8">
+    <div class="w-full {% block width %}max-w-sm{% endblock width %}">
+      <a href="{% url 'home' %}"
+         class="flex items-center justify-center gap-2 mb-8">
         {% include "ui/logo_mark.html" with size="size-8" %}
         <span class="font-semibold tracking-tight text-lg">SchlemmerAI</span>
-      </div>
-      {% block content %}
-      {% endblock content %}
+      </a>
+      {% include "ui/messages.html" %}
+      {% block frame %}
+        {% block content %}
+        {% endblock content %}
+      {% endblock frame %}
+      {% include "ui/legal_links.html" with class="mt-6" %}
     </div>
   </div>
 {% endblock body %}

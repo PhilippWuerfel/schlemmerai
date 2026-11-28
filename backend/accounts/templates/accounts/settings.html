@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+{# Settings: cards from lg (docs/design/mockup.html#settings), grouped list with bottom sheets below (mockup-mobile.html, sections 7 and 8). #}
+{% load i18n %}
+{% block title %}
+  {% translate "Settings" %} · SchlemmerAI
+{% endblock title %}
+{% block content %}
+  <section class="max-w-3xl px-4 lg:px-8 py-6 lg:py-10">
+    <h1 class="text-2xl font-semibold tracking-tight mb-6">{% translate "Settings" %}</h1>
+    {% partialdef preferences inline %}
+      <div id="preferences">
+        {# ---- From lg: cards; every change saves the form. ---- #}
+        <form method="post"
+              action="{% url 'settings' %}"
+              hx-post="{% url 'settings' %}"
+              hx-trigger="change"
+              hx-target="#preferences"
+              hx-swap="outerHTML"
+              class="hidden lg:block space-y-4 mb-4">
+          {% csrf_token %}
+          <div class="card card-border">
+            <div class="card-body p-5 gap-4">
+              <div class="flex items-center justify-between gap-3">
+                <label class="font-medium text-sm"
+                       for="{{ form.language.id_for_label }}">{{ form.language.label }}</label>
+                <div class="w-40">{{ form.language }}</div>
+              </div>
+              <div class="border-t border-base-300"></div>
+              <div class="flex items-center justify-between gap-3">
+                <label class="font-medium text-sm"
+                       for="{{ form.default_servings.id_for_label }}">{{ form.default_servings.label }}</label>
+                {{ form.default_servings }}
+              </div>
+              {% for error in form.default_servings.errors %}<p class="text-sm text-error"
+                                                                role="alert">{{ error }}</p>{% endfor %}
+              <div class="border-t border-base-300"></div>
+              <div class="flex items-center justify-between gap-3">
+                <label class="font-medium text-sm"
+                       for="{{ form.default_time_budget.id_for_label }}">{{ form.default_time_budget.label }}</label>
+                <div class="w-40">{{ form.default_time_budget }}</div>
+              </div>
+            </div>
+          </div>
+          <div class="card card-border">
+            <fieldset class="card-body p-5 gap-3">
+              <legend class="sr-only">{{ form.diet.label }}</legend>
+              <h2 class="font-medium text-sm" aria-hidden="true">{{ form.diet.label }}</h2>
+              {{ form.diet }}
+            </fieldset>
+          </div>
+          <noscript>
+            <button type="submit" class="btn btn-primary btn-sm">{% translate "Save" %}</button>
+          </noscript>
+        </form>
+        {# ---- Below lg: grouped list; choices open as bottom sheets. ---- #}
+        <div class="lg:hidden">
+          <h2 class="text-xs font-medium uppercase tracking-wide text-subtle px-1 mb-1.5">{% translate "Cooking" %}</h2>
+          <ul class="rounded-box border border-base-300 bg-base-100 divide-y divide-base-300 text-sm mb-6">
+            <li>
+              <button type="button"
+                      class="w-full min-h-11 flex items-center justify-between px-4 py-3 text-left"
+                      data-dialog-open="sheet-diet">
+                {{ sheet_form.diet.label }}<span class="flex items-center gap-1 text-muted">{{ summary.diet }}{% include "ui/icon.html" with name="chevron-right" class="size-4" %}</span>
+              </button>
+            </li>
+            <li>
+              <form method="post"
+                    action="{% url 'settings' %}"
+                    hx-post="{% url 'settings' %}"
+                    hx-trigger="change"
+                    hx-target="#preferences"
+                    hx-swap="outerHTML"
+                    class="min-h-11 flex items-center justify-between px-4 py-2">
+                {% csrf_token %}
+                <label for="{{ sheet_form.default_servings.id_for_label }}">{{ sheet_form.default_servings.label }}</label>
+                {{ sheet_form.default_servings }}
+              </form>
+            </li>
+            <li>
+              <button type="button"
+                      class="w-full min-h-11 flex items-center justify-between px-4 py-3 text-left"
+                      data-dialog-open="sheet-time">
+                {{ sheet_form.default_time_budget.label }}<span class="flex items-center gap-1 text-muted">{{ summary.default_time_budget }}{% include "ui/icon.html" with name="chevron-right" class="size-4" %}</span>
+              </button>
+            </li>
+          </ul>
+          <h2 class="text-xs font-medium uppercase tracking-wide text-subtle px-1 mb-1.5">{% translate "App" %}</h2>
+          <ul class="rounded-box border border-base-300 bg-base-100 divide-y divide-base-300 text-sm mb-6">
+            <li>
+              <button type="button"
+                      class="w-full min-h-11 flex items-center justify-between px-4 py-3 text-left"
+                      data-dialog-open="sheet-language">
+                {{ sheet_form.language.label }}<span class="flex items-center gap-1 text-muted">{{ summary.language }}{% include "ui/icon.html" with name="chevron-right" class="size-4" %}</span>
+              </button>
+            </li>
+          </ul>
+          {% include "accounts/_sheet.html" with id="sheet-diet" field=sheet_form.diet %}
+          {% include "accounts/_sheet.html" with id="sheet-time" field=sheet_form.default_time_budget %}
+          {% include "accounts/_sheet.html" with id="sheet-language" field=sheet_form.language %}
+        </div>
+      </div>
+    {% endpartialdef %}
+    {# ---- Account: card from lg, list below. ---- #}
+    <div class="hidden lg:block card card-border mb-4">
+      <div class="card-body p-5 gap-4">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <h2 class="font-medium text-sm">{% translate "Account" %}</h2>
+            <p class="text-xs text-muted flex items-center gap-2">
+              {{ user.email }} {% include "accounts/_verified_badge.html" %}
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <a href="{% url 'account_email' %}" class="btn btn-sm btn-outline">{% translate "Change email" %}</a>
+            <a href="{% url 'account_change_password' %}"
+               class="btn btn-sm btn-outline">{% translate "Change password" %}</a>
+            <form method="post" action="{% url 'account_logout' %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-sm btn-ghost">{% translate "Sign out" %}</button>
+            </form>
+          </div>
+        </div>
+        {% if not email_verified %}
+          {% include "accounts/_resend_form.html" %}
+        {% endif %}
+        <div class="border-t border-base-300"></div>
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <h2 class="font-medium text-sm text-error">{% translate "Delete account" %}</h2>
+            <p class="text-xs text-muted">{% translate "Permanently removes your pantry, recipes, and chats." %}</p>
+          </div>
+          <button type="button"
+                  class="btn btn-sm btn-error btn-outline"
+                  data-dialog-open="delete-account">{% translate "Delete account" %}</button>
+        </div>
+      </div>
+    </div>
+    <div class="lg:hidden">
+      <h2 class="text-xs font-medium uppercase tracking-wide text-subtle px-1 mb-1.5">{% translate "Account" %}</h2>
+      <ul class="rounded-box border border-base-300 bg-base-100 divide-y divide-base-300 text-sm mb-6">
+        <li class="min-h-11 flex items-center justify-between gap-4 px-4 py-3">
+          <span class="shrink-0">{% translate "Email" %}</span>
+          <span class="flex items-center gap-2 min-w-0 text-muted"><span class="truncate">{{ user.email }}</span>{% include "accounts/_verified_badge.html" %}</span>
+        </li>
+        {% if not email_verified %}
+          <li class="px-4 py-2">{% include "accounts/_resend_form.html" %}</li>
+        {% endif %}
+        <li>
+          <a href="{% url 'account_email' %}"
+             class="min-h-11 flex items-center justify-between px-4 py-3">{% translate "Change email" %}
+            {% include "ui/icon.html" with name="chevron-right" class="size-4 text-muted" %}
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'account_change_password' %}"
+             class="min-h-11 flex items-center justify-between px-4 py-3">{% translate "Change password" %}
+            {% include "ui/icon.html" with name="chevron-right" class="size-4 text-muted" %}
+          </a>
+        </li>
+        <li>
+          <form method="post" action="{% url 'account_logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="w-full min-h-11 px-4 py-3 text-left">{% translate "Sign out" %}</button>
+          </form>
+        </li>
+        <li>
+          <button type="button"
+                  class="w-full min-h-11 px-4 py-3 text-left text-error"
+                  data-dialog-open="delete-account">{% translate "Delete account" %}</button>
+        </li>
+      </ul>
+    </div>
+    <dialog id="delete-account"
+            class="modal modal-bottom sm:modal-middle"
+            {% if open_dialog == "delete-account" %}data-open-on-load{% endif %}>
+      <div class="modal-box max-w-sm">
+        <h3 class="font-semibold">{% translate "Delete your account permanently?" %}</h3>
+        <p class="text-sm text-muted mt-2">
+          {% translate "Your pantry, recipes, chats, and settings will be deleted. This cannot be undone." %}
+        </p>
+        <form method="post"
+              action="{% url 'delete_account' %}"
+              class="mt-3 flex flex-col gap-4">
+          {% csrf_token %}
+          {{ delete_form }}
+          <div class="modal-action mt-0">
+            <button type="submit"
+                    class="btn btn-sm btn-ghost"
+                    formmethod="dialog"
+                    formnovalidate>{% translate "Cancel" %}</button>
+            <button type="submit" class="btn btn-sm btn-error">{% translate "Delete account" %}</button>
+          </div>
+        </form>
+      </div>
+      <form method="dialog" class="modal-backdrop">
+        <button type="submit">{% translate "Close" %}</button>
+      </form>
+    </dialog>
+    {% include "ui/legal_links.html" with class="pt-4" %}
+  </section>
+{% endblock content %}
