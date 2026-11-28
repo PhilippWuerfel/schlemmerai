@@ -7,7 +7,7 @@
           aria-label="{% translate 'Fewer' %}">{% include "ui/icon.html" with name="minus" class="size-4" %}</button>
   <input type="number"
          name="{{ widget.name }}"
-         class="input input-sm join-item w-12 text-center"{% if widget.value != None %} value="{{ widget.value|stringformat:'s' }}"{% endif %}{% include "django/forms/widgets/attrs.html" %}>
+         class="input input-sm join-item w-12 text-center tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"{% if widget.value != None %} value="{{ widget.value|stringformat:'s' }}"{% endif %}{% include "django/forms/widgets/attrs.html" %}>
   <button type="button"
           class="btn btn-sm join-item btn-square"
           data-step="1"
