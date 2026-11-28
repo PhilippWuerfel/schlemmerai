@@ -1,0 +1,30 @@
+# Install once: `cd backend && uv run pre-commit install` (installs pre-commit and pre-push hooks).
+default_install_hook_types: [pre-commit, pre-push]
+
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+        files: ^backend/
+      - id: ruff-format
+        files: ^backend/
+
+  - repo: https://github.com/djlint/djLint
+    rev: v1.54.2
+    hooks:
+      - id: djlint-reformat-django
+        files: ^backend/.*templates/.*\.html$
+      - id: djlint-django
+        files: ^backend/.*templates/.*\.html$
+
+  - repo: local
+    hooks:
+      - id: tests
+        name: test suite (docker compose run --rm --build test)
+        entry: docker compose run --rm --build test
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]

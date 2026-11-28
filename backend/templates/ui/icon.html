@@ -1,0 +1,14 @@
+{# Lucide icon, paths in ui/icons/<name>.svg; license (ISC, partly MIT from Feather) in ui/icons/LICENSE. Usage: {% include "ui/icon.html" with name="chef-hat" class="size-4" %} #}
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 24 24"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="2"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     class="{{ class }} shrink-0"
+     aria-hidden="true">
+  {% with "ui/icons/"|add:name|add:".svg" as icon_path %}
+    {% include icon_path %}
+  {% endwith %}
+</svg>

@@ -11,3 +11,12 @@
 # Per-service env files (real secrets); keep only *.example tracked
 .envs/*
 !.envs/*.example
+# Python / build output
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+backend/node_modules/
+backend/static/
+backend/staticfiles/
+test-results/

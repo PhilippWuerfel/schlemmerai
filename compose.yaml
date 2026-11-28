@@ -1,0 +1,70 @@
+# Development stack: `docker compose up` serves http://localhost:8000.
+# Tests: `docker compose run --rm --build test`.
+name: schlemmerai
+
+x-app-env: &app-env
+  DJANGO_DEBUG: "true"
+  DJANGO_SECRET_KEY: dev-only-not-secret
+  DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,web
+  POSTGRES_HOST: db
+  POSTGRES_DB: schlemmerai
+  POSTGRES_USER: schlemmerai
+  POSTGRES_PASSWORD: schlemmerai
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: schlemmerai
+      POSTGRES_USER: schlemmerai
+      POSTGRES_PASSWORD: schlemmerai
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U schlemmerai -d schlemmerai"]
+      interval: 2s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build:
+      context: backend
+      target: dev
+    user: "${UID:-1000}:${GID:-1000}"
+    environment: *app-env
+    env_file:
+      - path: .envs/.app.dev
+        required: false
+    volumes:
+      - ./backend:/app
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  assets:
+    image: node:24-slim
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /app
+    environment:
+      HOME: /tmp
+    volumes:
+      - ./backend:/app
+    command: sh -c "npm ci && npm run watch"
+
+  test:
+    profiles: [test]
+    build:
+      context: backend
+      target: test
+    environment:
+      <<: *app-env
+      # Playwright's sync API runs an event loop in the test thread.
+      DJANGO_ALLOW_ASYNC_UNSAFE: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

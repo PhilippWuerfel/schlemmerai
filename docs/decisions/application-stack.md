@@ -1,6 +1,6 @@
 # Application Stack
 
-**Last reviewed:** 2026-11-26
+**Last reviewed:** 2026-11-27
 **Status:** Accepted
 
 ## Context
@@ -17,9 +17,11 @@ mobile app may be added later without replacing the backend.
 - **Django 6.x** with PostgreSQL, Python managed by **uv**. Upgrade to the next
   LTS release when it ships.
 - **Server-rendered UI** with Django templates, template partials, and
-  **htmx 4**, pinned to an exact 4.0.x release and served as a static file.
-  **django-htmx** provides the request details (`request.htmx`) and response
-  helpers; its `htmx_script` tag is not used while it bundles an htmx 4 beta.
+  **htmx 4**, pinned to an exact 4.0.x release in `backend/package.json` and
+  copied from npm into `static/` by the asset build, so it is served as a
+  local static file. **django-htmx** provides the request details
+  (`request.htmx`) and response helpers; its `htmx_script` tag is not used
+  while it bundles an htmx 4 beta.
 - **Layering:** views stay thin (authentication, validation, rendering).
   Domain logic lives in `services.py` modules that take and return Pydantic or
   model objects and never touch requests or responses. A later JSON API calls
@@ -40,13 +42,23 @@ mobile app may be added later without replacing the backend.
   reveal neither record counts nor neighboring records. Sequential ids stay
   limited to reference data such as ingredients.
 - **Content Security Policy:** Django's built-in CSP support with a strict
-  policy: no inline scripts, styles, or event handlers, and no `hx-on`.
+  policy: no inline scripts, styles, or event handlers, and no `hx-on`. Pages
+  show content the app did not write itself: LLM answers and recipes, some of
+  them public at `/r/<token>`. If the sanitizer misses something, the browser
+  still refuses to run injected code. This also covers htmx, which can run
+  JavaScript from attributes (`hx-on`, `js:` values, trigger filters) and does
+  not without `unsafe-eval`. The CSP does not stop injected `hx-get` or
+  `hx-post` attributes; removing them is the sanitizer's job.
 - **Testing:** pytest, pytest-django, pytest-playwright, factory_boy.
-- **Error monitoring:** Sentry reports unhandled Django and browser errors so
-  failures on either side can be diagnosed after deployment. `PUBLIC_SENTRY_DSN`
-  enables reporting; without it neither side sends events. `SENTRY_ENVIRONMENT`
-  labels events. Exclude credentials, share tokens, and user content (including
-  prompts and recipes) from reports.
+- **Error monitoring:** Sentry reports unhandled Django errors so failures can
+  be diagnosed after deployment. `SENTRY_DSN` enables reporting; without it no
+  events are sent. `SENTRY_ENVIRONMENT` labels events. Exclude credentials,
+  share tokens, and user content (including prompts and recipes) from reports,
+  and do not let Sentry infer user identity or IP addresses. Browser errors
+  are not reported: the UI is server-rendered with little own JavaScript, and
+  failed htmx requests already show up as server errors. A browser SDK would
+  add a bundler, a script on every page, and a direct connection from the
+  visitor's device to Sentry for little gain.
 - **Code checks:** ruff (lint and format) for Python and djLint for templates,
   run as pre-commit hooks; CI runs the same hooks.
 - **Deployment:** Docker Compose locally and in production; production joins
@@ -60,8 +72,11 @@ mobile app may be added later without replacing the backend.
 - npm's `latest` tag, unpinned CDN URLs, and most tutorials still mean htmx 2,
   and some htmx 2 attributes changed meaning in htmx 4 (`hx-disable` is now
   `hx-ignore`); use the htmx 4 documentation.
-- One language (Python) for all runtime code; Node runs only in the CSS build
-  stage and the development CSS watcher.
+- One language (Python) for all server code; Node runs only in the asset
+  build stage and the development asset watcher.
+- Browser libraries come from npm with exact versions and a lockfile, so
+  updates arrive as reviewable lockfile changes. npm's `latest` tag of
+  `htmx.org` still points to htmx 2, so never add it without a version.
 
 ## Alternatives
 
@@ -70,3 +85,5 @@ mobile app may be added later without replacing the backend.
 - **FastAPI with a separate frontend:** used in `planetary-health-diet`; two
   codebases and no built-in admin, auth, or templates.
 - **Microservices or a split repository:** no need at this size.
+- **Browser error reporting with `@sentry/browser`:** revisit once the browser
+  runs substantial own logic.

@@ -1,0 +1,17 @@
+{
+  "name": "schlemmerai-assets",
+  "private": true,
+  "description": "Build-only: CSS and browser scripts for the Django app. Node never runs in production.",
+  "scripts": {
+    "build": "npm run build:css && npm run vendor",
+    "build:css": "tailwindcss -i assets/app.css -o static/css/app.css --minify",
+    "vendor": "mkdir -p static/vendor && cp node_modules/htmx.org/dist/htmx.min.js static/vendor/htmx.min.js",
+    "watch": "npm run vendor && tailwindcss -i assets/app.css -o static/css/app.css --watch=always"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "daisyui": "5.8.3",
+    "htmx.org": "4.0.2",
+    "tailwindcss": "4.3.5"
+  }
+}

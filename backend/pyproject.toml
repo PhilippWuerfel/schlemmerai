@@ -1,0 +1,45 @@
+[project]
+name = "schlemmerai"
+version = "0.1.0"
+description = "SchlemmerAI cooking companion (Django)"
+requires-python = ">=3.14"
+dependencies = [
+    "django>=6.1.3",
+    "django-htmx>=1.29.0",
+    "psycopg[binary]>=3.3.9",
+    "sentry-sdk>=3.0.1",
+    "uvicorn[standard]>=0.54.0",
+    "whitenoise>=6.12.0",
+]
+
+[dependency-groups]
+dev = [
+    "djlint>=1.54.2",
+    "factory-boy>=3.3.3",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-django>=4.14.0",
+    "pytest-playwright>=0.10.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+addopts = "--strict-markers --browser chromium"
+python_files = ["test_*.py"]
+testpaths = ["."]
+norecursedirs = [".venv", "node_modules", "static", "staticfiles"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+extend-exclude = ["**/migrations/*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "DJ", "SIM"]
+
+[tool.djlint]
+profile = "django"
+indent = 2
+max_line_length = 120
+ignore = "H006,H030"

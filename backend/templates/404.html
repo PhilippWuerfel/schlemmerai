@@ -1,0 +1,14 @@
+{% extends "base_bare.html" %}
+{% load i18n %}
+{% block title %}
+  {% translate "Not found" %} · SchlemmerAI
+{% endblock title %}
+{% block content %}
+  <div class="card card-border bg-base-100 shadow-xs">
+    <div class="card-body p-6 gap-4 items-center text-center">
+      <h1 class="text-xl font-semibold tracking-tight">{% translate "Page not found" %}</h1>
+      <p class="text-sm text-muted">{% translate "This page does not exist or is no longer available." %}</p>
+      <a href="{% url 'home' %}" class="btn btn-outline w-full">{% translate "Go to the app" %}</a>
+    </div>
+  </div>
+{% endblock content %}

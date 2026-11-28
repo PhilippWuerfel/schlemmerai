@@ -1,6 +1,6 @@
 # UI Components
 
-**Last reviewed:** 2026-11-26
+**Last reviewed:** 2026-11-27
 **Status:** Accepted
 
 ## Context
@@ -39,10 +39,15 @@ survive a later move to another frontend framework.
   `{{ field.as_field_group }}`, never with hand-written field markup.
 - **Reuse** through Django template includes and partials under
   `templates/ui/` for repeated patterns (recipe card, chat message, tab bar).
-- **Build:** a minimal `package.json` with `tailwindcss` and `daisyui`, built in
-  a Node stage of the Docker image. In development, a Compose service runs the
-  Tailwind watcher, so the host needs no Node. Node does not run in
-  production.
+- **Build:** a minimal `backend/package.json` with exactly pinned build-time
+  packages: `tailwindcss` and `daisyui` for CSS and `htmx.org` as the browser
+  library. A Node stage of the Docker image builds them into `static/`. In
+  development, a Compose service runs the watcher, so the host needs no Node.
+  Node does not run in production.
+- **Icons:** Lucide icons as inline SVG through `templates/ui/icon.html`,
+  with one path file per icon in `templates/ui/icons/`; no icon font or
+  script. Lucide's license (ISC, partly MIT from Feather) is copied verbatim
+  to `templates/ui/icons/LICENSE`.
 
 ## Consequences
 

@@ -1,5 +1,18 @@
-# Server and browser error reporting. The DSN is a public routing key.
-# PUBLIC_SENTRY_DSN=https://PUBLIC_KEY@oORG_ID.ingest.sentry.io/PROJECT_ID
+# Copy to .envs/.app.dev for local secrets. compose.yaml already sets the
+# Django and PostgreSQL variables below for development; they are listed here
+# because every other environment must provide them.
+# DJANGO_SECRET_KEY=
+# DJANGO_DEBUG=false
+# DJANGO_ALLOWED_HOSTS=schlemmerai.de
+# DJANGO_CSRF_TRUSTED_ORIGINS=https://schlemmerai.de
+# POSTGRES_HOST=db
+# POSTGRES_PORT=5432
+# POSTGRES_DB=schlemmerai
+# POSTGRES_USER=schlemmerai
+# POSTGRES_PASSWORD=
+
+# Server error reporting (Sentry); unset sends no events.
+# SENTRY_DSN=https://PUBLIC_KEY@oORG_ID.ingest.sentry.io/PROJECT_ID
 # SENTRY_ENVIRONMENT=production
 
 # AI cooking companion (optional — mock fallback when unset)
