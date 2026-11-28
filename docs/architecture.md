@@ -4,26 +4,39 @@
 
 SchlemmerAI is a cooking companion web app for phones and desktops: people keep
 a pantry and recipes and generate recipes with an LLM. It is one Django
-monolith; neighboring systems are PostgreSQL, Sentry for error reports, and
-(in later steps) an SMTP provider and the LLM provider. The MVP scope is in
+monolith; neighboring systems are PostgreSQL, Sentry for error reports, an SMTP
+provider (Scaleway Transactional Email) for account mail, and (in a later
+step) the LLM provider. The MVP scope is in
 [the MVP plan](plans/2026-11-25-mvp.md).
 
 ## System Structure
 
 - **Django project** (`backend/config`): settings from the environment, URL
   routing, the ASGI entry point, the project-wide form renderer, Sentry setup,
-  and the app shell view.
+  the app shell view, and the legal pages (about, imprint, privacy).
 - **Apps** own their models, services, views, templates, and tests. Present:
-  `accounts` (custom user model). `pantry`, `recipes`, `cooking`, and `llm`
-  join with their plan steps.
+  `accounts` (custom user with the cooking preferences, django-allauth
+  adapter and forms, settings page, account deletion, language middleware).
+  `pantry`, `recipes`, `cooking`, and `llm` join with their plan steps.
+- **Authentication** is django-allauth (`allauth.account`, email only) under
+  `/accounts/`. Its pages render through project overrides in
+  `templates/allauth/` (layouts and elements) and `templates/account/`.
 - **Templates** (`backend/templates`): `base_document.html` (document head and
   scripts), `base.html` (app shell: sidebar from `lg`, mobile header and
   bottom dock below), `base_bare.html` (pages without app chrome), and shared
-  partials under `ui/`. The mockups in `docs/design/` are the reference for
-  every screen.
+  partials under `ui/`. `templates/django/forms/` overrides Django's widget and
+  error templates to add the daisyUI classes. The mockups in `docs/design/`
+  are the reference for every screen.
 - **Assets** (`backend/assets`, `backend/package.json`): Tailwind CSS v4 with
   daisyUI 5 and the SchlemmerAI themes, and htmx 4.
-  The build writes `backend/static/`, which is not committed.
+  The build writes `backend/static/`, which is not committed. Own scripts live
+  in `backend/assets/js/` and are served as `static/js/` directly
+  (`STATICFILES_DIRS`); `app.js` opens dialogs and steps number fields through
+  `data-` attributes, because the CSP forbids inline handlers.
+- **Translations** (`backend/locale/de/`): English source strings, one German
+  catalog. `.mo` files are compiled at image build and dev start, not
+  committed. Legal pages are one template per language
+  (`templates/legal/{de,en}/`).
 
 ## Code Map
 
@@ -32,7 +45,13 @@ monolith; neighboring systems are PostgreSQL, Sentry for error reports, and
 - `backend/config/sentry.py`: server Sentry options and scrubbing.
 - `backend/assets/app.css`: theme values mirrored from
   `docs/design/theme.css`.
-- `backend/accounts/models.py`: `accounts.User`.
+- `backend/accounts/models.py`: `accounts.User` with the preferences and
+  the `Diet` and `TimeBudget` choices.
+- `backend/accounts/services.py`: preference updates, verified-email check
+  (the later LLM gate), account deletion.
+- `backend/accounts/middleware.py`: the signed-in user's language.
+- `backend/scripts/check_translations.sh`: updates the German catalog and
+  fails on missing, untranslated, or fuzzy entries (pre-commit hook).
 - `backend/Dockerfile`: stages `assets`, `base`, `dev`, `test`, `prod`.
 - `compose.yaml`: development services `db`, `web`, `assets`, and `test`.
 
@@ -46,12 +65,22 @@ monolith; neighboring systems are PostgreSQL, Sentry for error reports, and
   handlers; runtime values reach scripts through `<meta>` tags.
 - Forms render through `config.forms.FormRenderer` and
   `templates/ui/forms/field.html`, never hand-written field markup.
+- `LoginRequiredMiddleware` makes every view require login. Public views are
+  marked `@login_not_required`: allauth's sign-in, registration, and reset
+  views, and the legal pages.
 
 ## Key Runtime Flows
 
 - **Page request:** uvicorn → Django ASGI handler → middleware (security, CSP,
   WhiteNoise for `/static/`, sessions, locale, CSRF, auth, htmx) → view →
   template extending `base.html`.
+- **Registration:** allauth signup (email, password, and the preferences,
+  with the language prefilled from the request) → user created with the
+  chosen preferences (`AccountAdapter.save_user`) → confirmation mail → signed in at once
+  → "check your inbox" page. The mailed link confirms the address
+  (`EmailAddress.verified`); until then the cook page shows a resend banner.
+- **Preferences:** the settings page posts each change with htmx and swaps
+  the preferences partial; a language change answers with `HX-Refresh`.
 - **Error report:** unhandled server exceptions go through the Sentry Django
   integration and `before_send` when `SENTRY_DSN` is set. Browser errors are
   not reported.
@@ -74,9 +103,14 @@ monolith; neighboring systems are PostgreSQL, Sentry for error reports, and
 
 - **Configuration:** environment variables only, listed in
   `.envs/.app.dev.example`. Without `DJANGO_DEBUG`, secure cookies, HSTS, SSL
-  redirect, and the Traefik `X-Forwarded-Proto` header apply.
+  redirect, and the Traefik `X-Forwarded-Proto` header apply, and startup
+  fails without `SMTP_HOST` and `EMAIL_FROM`.
+- **Email:** Django `MAILERS`: SMTP (STARTTLS) when `SMTP_HOST` is set,
+  otherwise the console backend (development, CI, agents); tests use locmem.
 - **Localization:** `LocaleMiddleware` with German and English and no URL
-  prefixes; templates mark text for translation.
+  prefixes chooses from Accept-Language; `UserLanguageMiddleware` then
+  activates a signed-in user's saved language. Templates mark text for
+  translation.
 - **Error reporting:** Sentry's `data_collection` turns off user identity, IP
   inference, cookies, headers (except an allowlist), bodies, query strings,
   and stack-frame variables; `before_send` replaces `/r/<token>` in URLs with
@@ -86,6 +120,8 @@ monolith; neighboring systems are PostgreSQL, Sentry for error reports, and
 
 - PostgreSQL 18.
 - Sentry (optional; enabled by `SENTRY_DSN`).
+- Scaleway Transactional Email over SMTP (production).
+- django-allauth (accounts).
 
 ## Current Decisions
 

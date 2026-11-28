@@ -1,4 +1,18 @@
+import re
+
 import pytest
+from playwright.sync_api import Page, expect
+
+from accounts.tests.factories import PASSWORD, UserFactory
+
+DESKTOP = {"width": 1280, "height": 800}
+PHONE = {"width": 390, "height": 844}
+
+
+@pytest.fixture
+def browser_context_args(browser_context_args):
+    # German is the default language; tests switch to English explicitly.
+    return {**browser_context_args, "locale": "de-DE"}
 
 
 @pytest.fixture
@@ -10,3 +24,26 @@ def csp_violations(page):
         lambda msg: violations.append(msg.text) if "Content Security Policy" in msg.text else None,
     )
     return violations
+
+
+def log_in(page: Page, base_url: str, email: str, password: str = PASSWORD) -> None:
+    page.goto(f"{base_url}/accounts/login/")
+    page.get_by_label("E-Mail").fill(email)
+    page.get_by_label("Passwort").fill(password)
+    page.get_by_role("button", name="Anmelden").click()
+
+
+@pytest.fixture
+def user(db):
+    return UserFactory()
+
+
+@pytest.fixture
+def logged_in_page(page: Page, live_server, user) -> Page:
+    log_in(page, live_server.url, user.email)
+    expect(page).to_have_url(re.compile(r"/$"))
+    return page
+
+
+def link_from_mail(message) -> str:
+    return re.search(r"https?://\S+", message.body).group(0)

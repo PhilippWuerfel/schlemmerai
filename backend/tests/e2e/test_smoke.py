@@ -1,11 +1,14 @@
 import pytest
 from playwright.sync_api import Page, expect
 
+from tests.e2e.conftest import DESKTOP, PHONE
+
 pytestmark = pytest.mark.django_db(transaction=True)
 
 
-def test_shell_shows_sidebar_on_desktop(page: Page, live_server, csp_violations):
-    page.set_viewport_size({"width": 1280, "height": 800})
+def test_shell_shows_sidebar_on_desktop(logged_in_page: Page, live_server, csp_violations):
+    page = logged_in_page
+    page.set_viewport_size(DESKTOP)
     page.goto(live_server.url)
 
     sidebar = page.locator("aside")
@@ -17,8 +20,9 @@ def test_shell_shows_sidebar_on_desktop(page: Page, live_server, csp_violations)
     assert csp_violations == []
 
 
-def test_shell_shows_tab_bar_on_phone(page: Page, live_server, csp_violations):
-    page.set_viewport_size({"width": 390, "height": 844})
+def test_shell_shows_tab_bar_on_phone(logged_in_page: Page, live_server, csp_violations):
+    page = logged_in_page
+    page.set_viewport_size(PHONE)
     page.goto(live_server.url)
 
     dock = page.locator("nav.dock")

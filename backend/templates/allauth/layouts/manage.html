@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{# Signed-in account pages (email, password) inside the app shell, under Settings. #}
+{% load i18n %}
+{% block title %}
+  {% block head_title %}
+  {% endblock head_title %}
+  · SchlemmerAI
+{% endblock title %}
+{% block sidebar %}
+  {% include "ui/sidebar.html" with nav="settings" %}
+{% endblock sidebar %}
+{% block tab_bar %}
+  {% include "ui/tab_bar.html" with nav="settings" %}
+{% endblock tab_bar %}
+{% block frame %}
+  <section class="max-w-xl px-4 lg:px-8 py-6 lg:py-10">
+    <a href="{% url 'settings' %}" class="btn btn-ghost btn-sm -ml-3 mb-4">
+      {% include "ui/icon.html" with name="chevron-left" class="size-4" %}
+    {% translate "Settings" %}</a>
+    <div class="card card-border bg-base-100">
+      <div class="card-body p-5 gap-4">
+        {% block content %}
+        {% endblock content %}
+      </div>
+    </div>
+  </section>
+{% endblock frame %}

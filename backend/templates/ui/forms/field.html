@@ -1,7 +1,17 @@
 {# Project-wide field group (FORM_RENDERER), daisyUI fieldset as in docs/design/mockup.html. #}
+{# A label (not a legend) names single inputs, so assistive tech and get_by_label find them. #}
 <fieldset class="fieldset p-0">
-  {% if field.label %}<legend class="fieldset-legend pt-0">{{ field.label }}</legend>{% endif %}
+  {% if field.label %}
+    {% if field.use_fieldset %}
+      <legend class="fieldset-legend pt-0">{{ field.label }}</legend>
+    {% else %}
+      <label class="fieldset-legend pt-0" for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {% endif %}
+  {% endif %}
   {{ field }}
-  {% if field.help_text %}<p class="label" id="{{ field.auto_id }}_helptext">{{ field.help_text|safe }}</p>{% endif %}
+  {% if field.help_text %}
+    <div class="label text-muted whitespace-normal [&_a]:underline [&_a]:text-base-content"
+         id="{{ field.auto_id }}_helptext">{{ field.help_text|safe }}</div>
+  {% endif %}
   {% for error in field.errors %}<p class="label text-error" role="alert">{{ error }}</p>{% endfor %}
 </fieldset>

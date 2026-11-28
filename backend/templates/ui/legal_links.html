@@ -1,0 +1,6 @@
+{% load i18n %}
+<p class="text-xs text-subtle text-center {{ class|default:'' }}">
+  <a class="link link-hover" href="{% url 'about' %}">{% translate "About" %}</a> ·
+  <a class="link link-hover" href="{% url 'imprint' %}">{% translate "Imprint" %}</a> ·
+  <a class="link link-hover" href="{% url 'privacy' %}">{% translate "Privacy" %}</a>
+</p>

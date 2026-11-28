@@ -14,7 +14,8 @@
     {% translate "Recipes" as label %}
     {% include "ui/sidebar_item.html" with key="recipes" icon="book" href="#" %}
     {% translate "Settings" as label %}
-    {% include "ui/sidebar_item.html" with key="settings" icon="sliders" href="#" %}
+    {% url 'settings' as href %}
+    {% include "ui/sidebar_item.html" with key="settings" icon="sliders" %}
   </ul>
   {% if user.is_authenticated %}
     <div class="mt-auto space-y-3">

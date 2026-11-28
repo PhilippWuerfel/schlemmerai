@@ -9,6 +9,7 @@ change. The complete boundary between document types is defined in the
 
 | Topic | Contract |
 |---|---|
+| [Accounts](accounts.md) | Registration, verification, access rules, preferences, language, deletion |
 
 ## Lifecycle
 

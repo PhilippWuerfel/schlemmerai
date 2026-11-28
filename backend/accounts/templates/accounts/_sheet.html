@@ -1,0 +1,22 @@
+{% load i18n %}
+{# Bottom sheet with one preference choice (mockup-mobile.html, section 8); saving swaps #preferences, which closes it. #}
+<dialog id="{{ id }}" class="modal modal-bottom">
+  <div class="modal-box px-4 pt-2 pb-8">
+    <div class="mx-auto w-10 h-1 rounded-full bg-base-300 mb-4"></div>
+    <form method="post"
+          action="{% url 'settings' %}"
+          hx-post="{% url 'settings' %}"
+          hx-target="#preferences"
+          hx-swap="outerHTML">
+      {% csrf_token %}
+      <fieldset>
+        <legend class="w-full font-semibold text-center mb-4">{{ field.label }}</legend>
+        {{ field }}
+      </fieldset>
+      <button type="submit" class="btn btn-primary w-full mt-4">{% translate "Apply" %}</button>
+    </form>
+  </div>
+  <form method="dialog" class="modal-backdrop">
+    <button type="submit">{% translate "Close" %}</button>
+  </form>
+</dialog>

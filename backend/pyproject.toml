@@ -5,6 +5,7 @@ description = "SchlemmerAI cooking companion (Django)"
 requires-python = ">=3.14"
 dependencies = [
     "django>=6.1.3",
+    "django-allauth>=65.23.0",
     "django-htmx>=1.29.0",
     "psycopg[binary]>=3.3.9",
     "sentry-sdk>=3.0.1",

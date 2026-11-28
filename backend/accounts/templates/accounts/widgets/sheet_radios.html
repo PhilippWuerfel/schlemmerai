@@ -1,0 +1,18 @@
+{# Choice list in a bottom sheet (mockup-mobile.html, section 8). #}
+<ul class="rounded-box border border-base-300 divide-y divide-base-300 text-sm"{% if widget.attrs.id %} id="{{ widget.attrs.id }}"{% endif %}>
+  {% for group, options, index in widget.optgroups %}
+    {% for option in options %}
+      <li>
+        <label class="flex items-center justify-between px-4 py-3.5 cursor-pointer">
+          {{ option.label }}
+          <input type="radio"
+                 name="{{ option.name }}"
+                 value="{{ option.value }}"
+                 class="radio radio-sm"
+                 {% if option.attrs.id %}id="{{ option.attrs.id }}"{% endif %}
+                 {% if option.selected %}checked{% endif %}>
+        </label>
+      </li>
+    {% endfor %}
+  {% endfor %}
+</ul>

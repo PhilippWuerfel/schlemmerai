@@ -1,0 +1,10 @@
+{% load i18n %}
+{% if email_verified %}
+  <span class="badge badge-xs badge-success badge-soft">
+    {% include "ui/icon.html" with name="check" class="size-3" %}
+  {% translate "confirmed" %}</span>
+{% else %}
+  <span class="badge badge-xs badge-warning badge-soft">
+    {% include "ui/icon.html" with name="alert" class="size-3" %}
+  {% translate "unconfirmed" %}</span>
+{% endif %}

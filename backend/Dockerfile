@@ -17,6 +17,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     UV_LINK_MODE=copy \
     UV_PROJECT_ENVIRONMENT=/opt/venv \
     PATH=/opt/venv/bin:$PATH
+# gettext: compilemessages for the translation catalogs.
+RUN apt-get update && apt-get install -y --no-install-recommends gettext \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
@@ -25,7 +28,7 @@ RUN uv sync --frozen --no-dev --no-install-project
 FROM base AS dev
 RUN uv sync --frozen --no-install-project
 EXPOSE 8000
-CMD ["sh", "-c", "python manage.py migrate && uvicorn config.asgi:application --host 0.0.0.0 --port 8000 --reload"]
+CMD ["sh", "-c", "python manage.py migrate && python manage.py compilemessages --ignore=.venv --ignore=node_modules && uvicorn config.asgi:application --host 0.0.0.0 --port 8000 --reload"]
 
 # ---- test: self-contained image with Chromium for pytest-playwright ----
 FROM base AS test
@@ -37,18 +40,20 @@ RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 \
     && playwright install --with-deps chromium
 COPY . .
 COPY --from=assets /app/static ./static
-RUN DJANGO_SECRET_KEY=collectstatic POSTGRES_HOST=unused POSTGRES_DB=unused \
-    POSTGRES_USER=unused POSTGRES_PASSWORD=unused \
-    python manage.py collectstatic --noinput
+RUN DJANGO_SECRET_KEY=build POSTGRES_HOST=unused POSTGRES_DB=unused \
+    POSTGRES_USER=unused POSTGRES_PASSWORD=unused SMTP_HOST=unused SMTP_USER=unused \
+    SMTP_PASS=unused EMAIL_FROM=unused \
+    sh -c "python manage.py collectstatic --noinput && python manage.py compilemessages --ignore=.venv --ignore=node_modules"
 CMD ["pytest"]
 
 # ---- prod ----
 FROM base AS prod
 COPY . .
 COPY --from=assets /app/static ./static
-RUN DJANGO_SECRET_KEY=collectstatic POSTGRES_HOST=unused POSTGRES_DB=unused \
-    POSTGRES_USER=unused POSTGRES_PASSWORD=unused \
-    python manage.py collectstatic --noinput
+RUN DJANGO_SECRET_KEY=build POSTGRES_HOST=unused POSTGRES_DB=unused \
+    POSTGRES_USER=unused POSTGRES_PASSWORD=unused SMTP_HOST=unused SMTP_USER=unused \
+    SMTP_PASS=unused EMAIL_FROM=unused \
+    sh -c "python manage.py collectstatic --noinput && python manage.py compilemessages --ignore=.venv --ignore=node_modules"
 RUN useradd --system --uid 10001 app
 USER app
 EXPOSE 8000

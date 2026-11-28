@@ -16,11 +16,21 @@ repos:
     hooks:
       - id: djlint-reformat-django
         files: ^backend/.*templates/.*\.html$
+        # Django widget overrides are whitespace-sensitive single-line templates.
+        exclude: ^backend/templates/django/
       - id: djlint-django
         files: ^backend/.*templates/.*\.html$
+        # Django widget overrides are whitespace-sensitive single-line templates.
+        exclude: ^backend/templates/django/
 
   - repo: local
     hooks:
+      - id: translations
+        name: German catalog complete (makemessages, no untranslated or fuzzy entries)
+        entry: backend/scripts/check_translations.sh
+        language: system
+        files: ^backend/.*\.(py|html|txt|po)$
+        pass_filenames: false
       - id: tests
         name: test suite (docker compose run --rm --build test)
         entry: docker compose run --rm --build test
