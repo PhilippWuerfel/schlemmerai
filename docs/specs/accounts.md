@@ -21,11 +21,14 @@ language of the UI, and account deletion.
   pages. Anonymous requests to other pages redirect to sign-in.
 - Registration also asks for the four preferences, prefilled with their
   defaults and the language the visitor sees; the chosen values are stored on
-  the new account.
+  the new account. It also copies the starter ingredients into the new
+  pantry (see [Pantry](pantry.md)).
 - Preferences and their defaults: language (`de`), default servings (2, range 1–12), default time
   budget (30 minutes; choices any, 15, 30, 45, 60), diet (omnivore; choices
   omnivore, pescetarian, vegetarian, vegan). Each change saves on its own; a
-  preference update never touches other fields or other users.
+  preference update never touches other fields or other users. Excluded
+  ingredients are a further preference, empty by default and managed like
+  the pantry (see [Pantry](pantry.md)).
 - Signed-in users see the UI in their saved language regardless of the
   browser. Signed-out visitors get the language from `Accept-Language`
   (German or English, German otherwise). Changing the language reloads the
@@ -33,7 +36,8 @@ language of the UI, and account deletion.
 - Users can change their password and their email address (the new address
   becomes active after confirmation) and reset a forgotten password by mail.
 - Deleting the account requires the current password. It signs the user out
-  and deletes the user and, through cascading foreign keys, all their data.
+  and deletes the user and, through cascading foreign keys, all their data,
+  including the pantry and the excluded ingredients.
 
 ## Evidence
 

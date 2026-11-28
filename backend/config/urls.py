@@ -6,6 +6,7 @@ from config import views
 urlpatterns = [
     path("", views.home, name="home"),
     path("", include("accounts.urls")),
+    path("", include("pantry.urls")),
     path("accounts/", include("allauth.urls")),
     path("about/", views.legal_page, {"page": "about"}, name="about"),
     path("imprint/", views.legal_page, {"page": "imprint"}, name="imprint"),

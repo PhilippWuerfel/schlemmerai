@@ -5,6 +5,7 @@ from django.urls import reverse
 from accounts.models import Diet, TimeBudget, User
 from accounts.services import PREFERENCE_FIELDS
 from accounts.tests.factories import PASSWORD, UserFactory
+from pantry.models import PantryItem
 
 pytestmark = pytest.mark.django_db
 
@@ -158,3 +159,20 @@ def test_unverified_banner_on_cook_page(client):
     assert b'action="/accounts/resend-verification/"' in client.get(reverse("home")).content
     client.force_login(UserFactory())
     assert b'action="/accounts/resend-verification/"' not in client.get(reverse("home")).content
+
+
+def test_signup_seeds_the_starter_pantry(client):
+    client.post(
+        reverse("account_signup"),
+        {
+            "email": "seeded@example.org",
+            "password1": "a-long-new-password",
+            "language": "de",
+            "default_servings": "2",
+            "default_time_budget": TimeBudget.MIN_30,
+            "diet": Diet.OMNIVORE,
+        },
+    )
+    user = User.objects.get(email="seeded@example.org")
+    names = PantryItem.objects.filter(user=user).values_list("name", flat=True)
+    assert list(names) == ["Salz", "Zucker", "Wasser", "Pflanzenöl"]

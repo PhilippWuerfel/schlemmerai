@@ -12,6 +12,7 @@ from django.views.decorators.http import require_http_methods, require_POST
 
 from accounts import services
 from accounts.forms import DeleteAccountForm, PreferencesForm
+from pantry.views import picker_context
 
 
 def _settings_context(request: HttpRequest, **overrides) -> dict:
@@ -27,6 +28,7 @@ def _settings_context(request: HttpRequest, **overrides) -> dict:
         },
         "delete_form": DeleteAccountForm(user),
         "email_verified": services.has_verified_email(user),
+        "exclusions": picker_context(request, "excluded", compact=True),
     }
     context.update(overrides)
     return context

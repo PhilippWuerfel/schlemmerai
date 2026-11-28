@@ -44,7 +44,8 @@ tooling, and delete a line once it no longer changes what an agent does.
 
 - Run the app: `docker compose up` (http://localhost:8000; the host needs no
   Python or Node). Create an admin with
-  `docker compose exec web python manage.py createsuperuser`.
+  `docker compose exec web python manage.py createsuperuser`; load the
+  ingredient suggestions with `... manage.py load_ingredients`.
 - Tests: `docker compose run --rm --build test` (pass pytest arguments after
   `test`, e.g. `... test pytest accounts`).
 - Code checks: `cd backend && uv run pre-commit run --all-files`; install the
