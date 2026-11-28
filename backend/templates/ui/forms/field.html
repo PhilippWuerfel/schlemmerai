@@ -1,0 +1,7 @@
+{# Project-wide field group (FORM_RENDERER), daisyUI fieldset as in docs/design/mockup.html. #}
+<fieldset class="fieldset p-0">
+  {% if field.label %}<legend class="fieldset-legend pt-0">{{ field.label }}</legend>{% endif %}
+  {{ field }}
+  {% if field.help_text %}<p class="label" id="{{ field.auto_id }}_helptext">{{ field.help_text|safe }}</p>{% endif %}
+  {% for error in field.errors %}<p class="label text-error" role="alert">{{ error }}</p>{% endfor %}
+</fieldset>

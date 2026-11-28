@@ -1,0 +1,12 @@
+{% load i18n %}
+<nav class="dock dock-md lg:hidden border-t border-base-300 bg-base-100 z-40">
+  {% translate "Cook" as label %}
+  {% url 'home' as href %}
+  {% include "ui/tab_bar_item.html" with key="cook" icon="sparkles" %}
+  {% translate "Pantry" as label %}
+  {% include "ui/tab_bar_item.html" with key="pantry" icon="package" href="#" %}
+  {% translate "Recipes" as label %}
+  {% include "ui/tab_bar_item.html" with key="recipes" icon="book" href="#" %}
+  {% translate "Settings" as label %}
+  {% include "ui/tab_bar_item.html" with key="settings" icon="sliders" href="#" %}
+</nav>

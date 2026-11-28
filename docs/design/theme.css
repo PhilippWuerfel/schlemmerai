@@ -4,7 +4,7 @@
    Status colors differ in lightness, not only hue, so they stay apart under
    color blindness; still pair them with an icon or text. Comparison and
    contrast figures: palette/index.html. */
-html[data-theme="schlemmer"] {
+html[data-theme="schlemmerai"] {
   color-scheme: light;
   --color-base-100: oklch(100% 0 0);
   --color-base-200: oklch(97% 0 0);
@@ -37,7 +37,7 @@ html[data-theme="schlemmer"] {
   --depth: 0;
   --noise: 0;
 }
-html[data-theme="schlemmer-dark"] {
+html[data-theme="schlemmerai-dark"] {
   color-scheme: dark;
   --color-base-100: oklch(20% 0 0);
   --color-base-200: oklch(24% 0 0);

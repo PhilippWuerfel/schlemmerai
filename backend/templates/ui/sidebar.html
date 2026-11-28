@@ -1,0 +1,33 @@
+{% load i18n %}
+<aside class="hidden lg:flex lg:flex-col w-64 shrink-0 h-dvh sticky top-0 border-r border-base-300 bg-base-200/40 p-3">
+  <a href="{% url 'home' %}"
+     class="flex items-center gap-2 px-2 py-2 mb-4">
+    {% include "ui/logo_mark.html" with size="size-8" %}
+    <span class="font-semibold tracking-tight">SchlemmerAI</span>
+  </a>
+  <ul class="menu w-full gap-0.5 p-0 text-sm">
+    {% translate "Cook" as label %}
+    {% url 'home' as href %}
+    {% include "ui/sidebar_item.html" with key="cook" icon="sparkles" %}
+    {% translate "Pantry" as label %}
+    {% include "ui/sidebar_item.html" with key="pantry" icon="package" href="#" %}
+    {% translate "Recipes" as label %}
+    {% include "ui/sidebar_item.html" with key="recipes" icon="book" href="#" %}
+    {% translate "Settings" as label %}
+    {% include "ui/sidebar_item.html" with key="settings" icon="sliders" href="#" %}
+  </ul>
+  {% if user.is_authenticated %}
+    <div class="mt-auto space-y-3">
+      <div class="flex items-center gap-2 px-2">
+        <div class="avatar avatar-placeholder">
+          <div class="bg-base-300 text-base-content w-8 rounded-full">
+            <span class="text-xs">{{ user.email|first|upper }}</span>
+          </div>
+        </div>
+        <div class="min-w-0 flex-1 text-xs">
+          <div class="text-muted truncate">{{ user.email }}</div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</aside>

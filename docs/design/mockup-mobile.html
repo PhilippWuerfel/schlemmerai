@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de" data-theme="schlemmer">
+<html lang="de" data-theme="schlemmerai">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -617,7 +617,7 @@
   $$("figcaption").forEach(c => c.className = "text-sm text-muted mt-3 text-center");
 
   const dark = document.getElementById("darkToggle");
-  const setTheme = on => { document.documentElement.dataset.theme = on ? "schlemmer-dark" : "schlemmer"; dark.checked = on; };
+  const setTheme = on => { document.documentElement.dataset.theme = on ? "schlemmerai-dark" : "schlemmerai"; dark.checked = on; };
   setTheme(matchMedia("(prefers-color-scheme: dark)").matches);
   dark.addEventListener("change", () => setTheme(dark.checked));
 </script>
