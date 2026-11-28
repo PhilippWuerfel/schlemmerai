@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: schlemmerai\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 19:00+0100\n"
+"POT-Creation-Date: 2026-11-28 19:18+0100\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -169,8 +169,8 @@ msgid "unconfirmed"
 msgstr "unbestätigt"
 
 #: accounts/templates/accounts/settings.html
-#: pantry/templates/pantry/excluded.html templates/allauth/layouts/manage.html
-#: templates/ui/sidebar.html templates/ui/tab_bar.html
+#: templates/allauth/layouts/manage.html templates/ui/sidebar.html
+#: templates/ui/tab_bar.html
 msgid "Settings"
 msgstr "Einstellungen"
 
@@ -352,34 +352,6 @@ msgstr "Suppen und Soßen"
 #: pantry/models.py
 msgid "Prepared foods"
 msgstr "Fertiggerichte"
-
-#: pantry/models.py
-msgid "BLS code"
-msgstr "BLS-Code"
-
-#: pantry/models.py
-msgid "German name"
-msgstr "Deutscher Name"
-
-#: pantry/models.py
-msgid "English name"
-msgstr "Englischer Name"
-
-#: pantry/models.py
-msgid "raw"
-msgstr "roh"
-
-#: pantry/models.py
-msgid "group"
-msgstr "Gruppe"
-
-#: pantry/models.py
-msgid "ingredient"
-msgstr "Zutat"
-
-#: pantry/models.py
-msgid "ingredients"
-msgstr "Zutaten"
 
 #: pantry/models.py
 msgid "name"

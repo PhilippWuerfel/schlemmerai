@@ -1,7 +1,0 @@
-{# Ingredient search field (pantry/forms.py IngredientSearchInput). #}
-<label class="input w-full{% if widget.compact %} input-sm sm:w-72{% else %} max-lg:rounded-full{% endif %}">
-  {% include "ui/icon.html" with name=widget.icon class="size-4 text-subtle" %}
-  <input type="{{ widget.type }}"
-         class="[&::-webkit-search-cancel-button]:appearance-none"
-         name="{{ widget.name }}"{% if widget.value %} value="{{ widget.value|stringformat:'s' }}"{% endif %}{% include "django/forms/widgets/attrs.html" %}>
-</label>

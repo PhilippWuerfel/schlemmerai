@@ -41,18 +41,17 @@ def name_field(language: str | None) -> str:
 class Ingredient(models.Model):
     """A suggestion for the ingredient picker (pantry/data/ingredients.json).
 
-    Filled by data migrations; nothing refers to these rows.
+    Filled by the `load_ingredients` management command; nothing refers to
+    these rows.
     """
 
-    bls_code = models.CharField(_("BLS code"), max_length=16, unique=True)
-    name_de = models.CharField(_("German name"), max_length=200)
-    name_en = models.CharField(_("English name"), max_length=200)
-    is_raw = models.BooleanField(_("raw"), default=False)
-    group = models.CharField(_("group"), max_length=8)
+    bls_code = models.CharField(max_length=16, unique=True)
+    name_de = models.CharField(max_length=200)
+    name_en = models.CharField(max_length=200)
+    is_raw = models.BooleanField(default=False)
+    group = models.CharField(max_length=8)
 
     class Meta:
-        verbose_name = _("ingredient")
-        verbose_name_plural = _("ingredients")
         indexes = [
             GinIndex(
                 fields=["name_de"], name="pantry_ingr_name_de_trgm", opclasses=["gin_trgm_ops"]

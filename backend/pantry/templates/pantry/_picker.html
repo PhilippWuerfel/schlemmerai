@@ -48,7 +48,22 @@
         data-picker-add
         class="group {% if picker.compact %}relative{% else %}fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 px-3 py-2 border-t border-base-300 bg-base-100 lg:relative lg:inset-auto lg:bottom-auto lg:z-auto lg:p-0 lg:border-0 lg:bg-transparent{% endif %}">
     {% csrf_token %}
-    {{ picker.form.name }}
+    <label class="input w-full{% if picker.compact %} input-sm sm:w-72{% else %} max-lg:rounded-full{% endif %}">
+      {% include "ui/icon.html" with name=picker.icon class="size-4 text-subtle" %}
+      <input type="search"
+             name="name"
+             maxlength="200"
+             required
+             autocomplete="off"
+             placeholder="{{ picker.placeholder }}"
+             aria-label="{{ picker.placeholder }}"
+             aria-controls="{{ picker.results_id }}"
+             hx-get="{{ picker.search_url }}"
+             hx-trigger="input changed delay:200ms"
+             hx-target="#{{ picker.results_id }}"
+             hx-swap="innerHTML"
+             class="[&::-webkit-search-cancel-button]:appearance-none">
+    </label>
     <ul id="{{ picker.results_id }}"
         aria-live="polite"
         class="menu w-auto hidden group-focus-within:has-[li]:flex absolute z-20 rounded-box border border-base-300 bg-base-100 shadow-lg p-1 text-sm {% if picker.compact %}inset-x-0 top-full mt-1 sm:right-auto sm:w-72{% else %}inset-x-3 bottom-full mb-1 max-lg:flex-col-reverse lg:inset-x-0 lg:bottom-auto lg:top-full lg:mb-0 lg:mt-1{% endif %}">

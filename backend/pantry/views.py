@@ -54,23 +54,18 @@ def picker_context(request: HttpRequest, kind: str, *, compact: bool = False) ->
     """
     picker = PICKERS[kind]
     items = list(services.list_items(picker.model, request.user))
-    results_id = f"{kind}-results"
     return {
         "kind": kind,
         "items": items,
         "count": len(items),
         "empty_text": picker.empty_text,
+        "placeholder": picker.placeholder,
+        "icon": picker.icon,
         "compact": compact,
+        "search_url": reverse(f"{kind}_search"),
         "add_url": reverse(f"{kind}_add"),
         "remove_url": f"{kind}_remove",
-        "results_id": results_id,
-        "form": IngredientPickerForm(
-            search_url=reverse(f"{kind}_search"),
-            results_id=results_id,
-            placeholder=picker.placeholder,
-            icon=picker.icon,
-            compact=compact,
-        ),
+        "results_id": f"{kind}-results",
     }
 
 
