@@ -1,4 +1,4 @@
-# Code checks and test suite on every push and pull request.
+# Code checks and test suite on pushes to main and on pull requests.
 # Actions are SHA-pinned (tags are mutable); verify and bump on upgrade.
 name: CI
 
