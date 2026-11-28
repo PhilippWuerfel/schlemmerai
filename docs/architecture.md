@@ -16,8 +16,11 @@ step) the LLM provider. The MVP scope is in
   the app shell view, and the legal pages (about, imprint, privacy).
 - **Apps** own their models, services, views, templates, and tests. Present:
   `accounts` (custom user with the cooking preferences, django-allauth
-  adapter and forms, settings page, account deletion, language middleware).
-  `pantry`, `recipes`, `cooking`, and `llm` join with their plan steps.
+  adapter and forms, settings page, account deletion, language middleware);
+  `pantry` (the pantry and excluded-ingredient lists of free-text names, and
+  the ingredient picker with its suggestions that the settings page also
+  embeds).
+  `recipes`, `cooking`, and `llm` join with their plan steps.
 - **Authentication** is django-allauth (`allauth.account`, email only) under
   `/accounts/`. Its pages render through project overrides in
   `templates/allauth/` (layouts and elements) and `templates/account/`.
@@ -50,6 +53,14 @@ step) the LLM provider. The MVP scope is in
 - `backend/accounts/services.py`: preference updates, verified-email check
   (the later LLM gate), account deletion.
 - `backend/accounts/middleware.py`: the signed-in user's language.
+- `backend/pantry/data/ingredients.json`: committed ingredient snapshot from
+  `tools/ingredients-ingest`; the `load_ingredients` management command
+  (run by hand) loads it into `pantry.Ingredient` with `pantry/catalog.py`,
+  which also runs the picker's trigram search.
+- `backend/pantry/services.py`: the per-user lists and the starter pantry
+  (`pantry/basics.py`).
+- `backend/pantry/templates/pantry/_picker.html`: the ingredient picker
+  partials (list, count, search field, suggestions).
 - `backend/scripts/check_translations.sh`: updates the German catalog and
   fails on missing, untranslated, or fuzzy entries (pre-commit hook).
 - `backend/Dockerfile`: stages `assets`, `base`, `dev`, `test`, `prod`.
@@ -59,7 +70,11 @@ step) the LLM provider. The MVP scope is in
 
 - `accounts.User` has a UUID primary key and no username; email is the login
   and is unique regardless of case (database constraint on `Lower(email)`).
-- User-owned models use random UUID primary keys.
+- User-owned models use random UUID primary keys; remove URLs address the
+  user's row. Pantry and excluded-ingredient names are unique per user
+  regardless of case (database constraint on `Lower(name)`).
+- Code under `tools/` never runs in the app; its output reaches the app only
+  as committed files such as the ingredient snapshot.
 - The Content Security Policy allows only same-origin scripts, styles, images,
   fonts, and connections. Templates therefore contain no inline scripts, styles, or event
   handlers; runtime values reach scripts through `<meta>` tags.
@@ -81,6 +96,14 @@ step) the LLM provider. The MVP scope is in
   (`EmailAddress.verified`); until then the cook page shows a resend banner.
 - **Preferences:** the settings page posts each change with htmx and swaps
   the preferences partial; a language change answers with `HX-Refresh`.
+- **Ingredient picker:** typing in the search field sends an htmx GET after
+  200 ms and swaps the options. The search field is the name to add; the
+  first option is a nameless submit button, so it and Enter submit the typed
+  text, while each suggestion is a submit button carrying its name. `app.js`
+  moves focus between field and options with the arrow keys. Add and remove
+  answer with the list plus an out-of-band count; `app.js` then empties the
+  field. Adding a name already in the list answers 204, which htmx does not
+  swap, and `app.js` empties the field only after a 200.
 - **Error report:** unhandled server exceptions go through the Sentry Django
   integration and `before_send` when `SENTRY_DSN` is set. Browser errors are
   not reported.
@@ -97,7 +120,7 @@ step) the LLM provider. The MVP scope is in
   also runs the pre-commit hooks.
 - Production image: the `prod` stage collects static files at build time and
   runs uvicorn as a non-root user behind Traefik. Production Compose and the
-  deploy workflow follow in MVP step 7.
+  deploy workflow follow in MVP step 7; a deploy runs `migrate`.
 
 ## Cross-Cutting Concerns
 
@@ -118,7 +141,9 @@ step) the LLM provider. The MVP scope is in
 
 ## External Dependencies
 
-- PostgreSQL 18.
+- PostgreSQL 18 with the `pg_trgm` extension (created by the first `pantry`
+  migration) for the ingredient suggestions; `django.contrib.postgres`
+  provides the lookups and indexes.
 - Sentry (optional; enabled by `SENTRY_DSN`).
 - Scaleway Transactional Email over SMTP (production).
 - django-allauth (accounts).

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: schlemmerai\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 13:09+0100\n"
+"POT-Creation-Date: 2026-11-28 19:18+0100\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -175,12 +175,13 @@ msgid "Settings"
 msgstr "Einstellungen"
 
 #: accounts/templates/accounts/settings.html
-msgid "Save"
-msgstr "Speichern"
-
-#: accounts/templates/accounts/settings.html
 msgid "Cooking"
 msgstr "Kochen"
+
+#: accounts/templates/accounts/settings.html
+#: pantry/templates/pantry/excluded.html
+msgid "Excluded ingredients"
+msgstr "Ausgeschlossene Zutaten"
 
 #: accounts/templates/accounts/settings.html
 msgid "App"
@@ -255,6 +256,178 @@ msgstr "Deutsch"
 #: config/settings.py
 msgid "English"
 msgstr "Englisch"
+
+#: pantry/basics.py
+msgid "Salt"
+msgstr "Salz"
+
+#: pantry/basics.py
+msgid "Sugar"
+msgstr "Zucker"
+
+#: pantry/basics.py
+msgid "Water"
+msgstr "Wasser"
+
+#: pantry/basics.py
+msgid "Vegetable oil"
+msgstr "Pflanzenöl"
+
+#: pantry/models.py
+msgid "Bread"
+msgstr "Brot"
+
+#: pantry/models.py
+msgid "Cereals and grains"
+msgstr "Getreide"
+
+#: pantry/models.py
+msgid "Cakes and pastries"
+msgstr "Kuchen und Gebäck"
+
+#: pantry/models.py
+msgid "Eggs and pasta"
+msgstr "Eier und Teigwaren"
+
+#: pantry/models.py
+msgid "Fruit"
+msgstr "Obst"
+
+#: pantry/models.py
+msgid "Vegetables"
+msgstr "Gemüse"
+
+#: pantry/models.py
+msgid "Nuts, seeds, and legumes"
+msgstr "Nüsse, Samen und Hülsenfrüchte"
+
+#: pantry/models.py
+msgid "Potatoes and mushrooms"
+msgstr "Kartoffeln und Pilze"
+
+#: pantry/models.py
+msgid "Dairy"
+msgstr "Milchprodukte"
+
+#: pantry/models.py
+msgid "Drinks"
+msgstr "Getränke"
+
+#: pantry/models.py
+msgid "Alcoholic drinks"
+msgstr "Alkoholische Getränke"
+
+#: pantry/models.py
+msgid "Fats and oils"
+msgstr "Fette und Öle"
+
+#: pantry/models.py
+msgid "Spices and condiments"
+msgstr "Gewürze und Würzmittel"
+
+#: pantry/models.py
+msgid "Sweets and sugar"
+msgstr "Süßes und Zucker"
+
+#: pantry/models.py
+msgid "Fish and seafood"
+msgstr "Fisch und Meeresfrüchte"
+
+#: pantry/models.py
+msgid "Meat"
+msgstr "Fleisch"
+
+#: pantry/models.py
+msgid "Poultry, game, and offal"
+msgstr "Geflügel, Wild und Innereien"
+
+#: pantry/models.py
+msgid "Sausages and cold cuts"
+msgstr "Wurst und Aufschnitt"
+
+#: pantry/models.py
+msgid "Soups and sauces"
+msgstr "Suppen und Soßen"
+
+#: pantry/models.py
+msgid "Prepared foods"
+msgstr "Fertiggerichte"
+
+#: pantry/models.py
+msgid "name"
+msgstr "Name"
+
+#: pantry/models.py
+msgid "pantry item"
+msgstr "Vorratseintrag"
+
+#: pantry/models.py
+msgid "pantry items"
+msgstr "Vorratseinträge"
+
+#: pantry/models.py
+msgid "excluded ingredient"
+msgstr "ausgeschlossene Zutat"
+
+#: pantry/models.py
+msgid "excluded ingredients"
+msgstr "ausgeschlossene Zutaten"
+
+#: pantry/templates/pantry/_picker.html
+#, python-format
+msgid "%(n)s ingredient"
+msgid_plural "%(n)s ingredients"
+msgstr[0] "%(n)s Zutat"
+msgstr[1] "%(n)s Zutaten"
+
+#: pantry/templates/pantry/_picker.html
+#, python-format
+msgid "Remove %(name)s"
+msgstr "%(name)s entfernen"
+
+#: pantry/templates/pantry/_picker.html
+#, python-format
+msgid "Add “%(name)s”"
+msgstr "„%(name)s“ hinzufügen"
+
+#: pantry/templates/pantry/excluded.html
+msgid "Back to settings"
+msgstr "Zurück zu den Einstellungen"
+
+#: pantry/templates/pantry/excluded.html
+msgid "These ingredients never appear in suggestions."
+msgstr "Diese Zutaten kommen in Vorschlägen nicht vor."
+
+#: pantry/templates/pantry/pantry.html templates/ui/sidebar.html
+#: templates/ui/tab_bar.html
+msgid "Pantry"
+msgstr "Vorrat"
+
+#: pantry/views.py
+msgid "Add ingredient…"
+msgstr "Zutat hinzufügen…"
+
+#: pantry/views.py
+msgid "Your pantry is empty. Add what you have at home."
+msgstr "Dein Vorrat ist leer. Füge hinzu, was du zu Hause hast."
+
+#: pantry/views.py
+#, python-format
+msgid "“%(name)s” is already in your pantry."
+msgstr "„%(name)s“ ist schon im Vorrat."
+
+#: pantry/views.py
+msgid "Exclude ingredient…"
+msgstr "Zutat ausschließen…"
+
+#: pantry/views.py
+msgid "No excluded ingredients."
+msgstr "Keine ausgeschlossenen Zutaten."
+
+#: pantry/views.py
+#, python-format
+msgid "“%(name)s” is already excluded."
+msgstr "„%(name)s“ ist schon ausgeschlossen."
 
 #: templates/404.html
 msgid "Not found"
@@ -364,10 +537,6 @@ msgstr "Impressum"
 #: templates/ui/legal_links.html
 msgid "Privacy"
 msgstr "Datenschutz"
-
-#: templates/ui/sidebar.html templates/ui/tab_bar.html
-msgid "Pantry"
-msgstr "Vorrat"
 
 #: templates/ui/sidebar.html templates/ui/tab_bar.html
 msgid "Recipes"

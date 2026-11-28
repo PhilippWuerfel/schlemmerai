@@ -10,9 +10,7 @@
     {% partialdef preferences inline %}
       <div id="preferences">
         {# ---- From lg: cards; every change saves the form. ---- #}
-        <form method="post"
-              action="{% url 'settings' %}"
-              hx-post="{% url 'settings' %}"
+        <form hx-post="{% url 'settings' %}"
               hx-trigger="change"
               hx-target="#preferences"
               hx-swap="outerHTML"
@@ -48,9 +46,6 @@
               {{ form.diet }}
             </fieldset>
           </div>
-          <noscript>
-            <button type="submit" class="btn btn-primary btn-sm">{% translate "Save" %}</button>
-          </noscript>
         </form>
         {# ---- Below lg: grouped list; choices open as bottom sheets. ---- #}
         <div class="lg:hidden">
@@ -64,9 +59,13 @@
               </button>
             </li>
             <li>
-              <form method="post"
-                    action="{% url 'settings' %}"
-                    hx-post="{% url 'settings' %}"
+              <a href="{% url 'excluded' %}"
+                 class="min-h-11 flex items-center justify-between px-4 py-3">
+                {% translate "Excluded ingredients" %}<span class="flex items-center gap-1 text-muted">{{ exclusions.count }}{% include "ui/icon.html" with name="chevron-right" class="size-4" %}</span>
+              </a>
+            </li>
+            <li>
+              <form hx-post="{% url 'settings' %}"
                     hx-trigger="change"
                     hx-target="#preferences"
                     hx-swap="outerHTML"
@@ -100,6 +99,19 @@
         </div>
       </div>
     {% endpartialdef %}
+    {# ---- Excluded ingredients: card from lg; below lg its own screen (pantry/excluded.html). ---- #}
+    {% with picker=exclusions %}
+      <div class="hidden lg:block card card-border mb-4">
+        <div class="card-body p-5 gap-3">
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="font-medium text-sm">{% translate "Excluded ingredients" %}</h2>
+            {% include "pantry/_picker.html#count" %}
+          </div>
+          {% include "pantry/_picker.html#items" %}
+          {% include "pantry/_picker.html#form" %}
+        </div>
+      </div>
+    {% endwith %}
     {# ---- Account: card from lg, list below. ---- #}
     <div class="hidden lg:block card card-border mb-4">
       <div class="card-body p-5 gap-4">

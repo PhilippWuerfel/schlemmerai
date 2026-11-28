@@ -12,6 +12,7 @@ from django.views.decorators.http import require_http_methods, require_POST
 
 from accounts import services
 from accounts.forms import DeleteAccountForm, PreferencesForm
+from pantry.views import picker_context
 
 
 def _settings_context(request: HttpRequest, **overrides) -> dict:
@@ -27,6 +28,7 @@ def _settings_context(request: HttpRequest, **overrides) -> dict:
         },
         "delete_form": DeleteAccountForm(user),
         "email_verified": services.has_verified_email(user),
+        "exclusions": picker_context(request, "excluded", compact=True),
     }
     context.update(overrides)
     return context
@@ -44,13 +46,9 @@ def settings_view(request: HttpRequest) -> HttpResponse:
         services.update_preferences(request.user, **changed)
         if request.user.language != language_before:
             # The whole page, including the navigation, changes language.
-            if request.htmx:
-                response = HttpResponse(status=204)
-                response["HX-Refresh"] = "true"
-                return response
-            return redirect("settings")
-        if not request.htmx:
-            return redirect("settings")
+            response = HttpResponse(status=204)
+            response["HX-Refresh"] = "true"
+            return response
         context = _settings_context(request)
     else:
         context = _settings_context(request, form=form)

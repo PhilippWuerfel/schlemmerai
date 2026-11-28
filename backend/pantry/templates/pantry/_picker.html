@@ -1,0 +1,98 @@
+{% load i18n %}
+{# Ingredient picker shared by the pantry and the excluded ingredients (pantry/views.py picker_context). #}
+{# Pages render the partials where their layout needs them; add and remove answer with "update". #}
+{% partialdef count %}
+  <span id="{{ picker.kind }}-count"
+        class="text-sm text-muted shrink-0"
+        {% if oob %}hx-swap-oob="true"{% endif %}>
+    {% blocktranslate count n=picker.count trimmed %}
+      {{ n }} ingredient
+    {% plural %}
+      {{ n }} ingredients
+    {% endblocktranslate %}
+  </span>
+{% endpartialdef %}
+{% partialdef items %}
+  <ul id="{{ picker.kind }}-items" class="flex flex-wrap gap-2">
+    {% for item in picker.items %}
+      <li class="badge badge-lg badge-outline gap-1 pr-1 font-normal">
+        {{ item.name }}
+        <form hx-post="{% url picker.remove_url item.id %}"
+              hx-target="#{{ picker.kind }}-items"
+              hx-swap="outerHTML"
+              class="contents">
+          {% csrf_token %}
+          <button type="submit"
+                  class="btn btn-ghost btn-xs btn-circle size-5 min-h-0"
+                  aria-label="{% blocktranslate with name=item.name %}Remove {{ name }}{% endblocktranslate %}">
+            {% include "ui/icon.html" with name="x" class="size-3" %}
+          </button>
+        </form>
+      </li>
+    {% empty %}
+      <li class="text-sm text-muted">{{ picker.empty_text }}</li>
+    {% endfor %}
+  </ul>
+{% endpartialdef %}
+{% partialdef update %}
+  {% partial items %}
+  {% with oob=True %}
+    {% partial count %}
+  {% endwith %}
+{% endpartialdef %}
+{% partialdef form %}
+  {# Phones: pinned above the tab bar, suggestions open upward with the typed text next to the field. #}
+  <form hx-post="{{ picker.add_url }}"
+        hx-target="#{{ picker.kind }}-items"
+        hx-swap="outerHTML"
+        data-picker-add
+        class="group {% if picker.compact %}relative{% else %}fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 px-3 py-2 border-t border-base-300 bg-base-100 lg:relative lg:inset-auto lg:bottom-auto lg:z-auto lg:p-0 lg:border-0 lg:bg-transparent{% endif %}">
+    {% csrf_token %}
+    <label class="input w-full{% if picker.compact %} input-sm sm:w-72{% else %} max-lg:rounded-full{% endif %}">
+      {% include "ui/icon.html" with name=picker.icon class="size-4 text-subtle" %}
+      <input type="search"
+             name="name"
+             maxlength="200"
+             required
+             autocomplete="off"
+             placeholder="{{ picker.placeholder }}"
+             aria-label="{{ picker.placeholder }}"
+             aria-controls="{{ picker.results_id }}"
+             hx-get="{{ picker.search_url }}"
+             hx-trigger="input changed delay:200ms"
+             hx-target="#{{ picker.results_id }}"
+             hx-swap="innerHTML"
+             class="[&::-webkit-search-cancel-button]:appearance-none">
+    </label>
+    <ul id="{{ picker.results_id }}"
+        aria-live="polite"
+        class="menu w-auto hidden group-focus-within:has-[li]:flex absolute z-20 rounded-box border border-base-300 bg-base-100 shadow-lg p-1 text-sm {% if picker.compact %}inset-x-0 top-full mt-1 sm:right-auto sm:w-72{% else %}inset-x-3 bottom-full mb-1 max-lg:flex-col-reverse lg:inset-x-0 lg:bottom-auto lg:top-full lg:mb-0 lg:mt-1{% endif %}">
+    </ul>
+  </form>
+{% endpartialdef %}
+{% partialdef results %}
+  {% if duplicate %}
+    {# Already in the list: no button; Enter adds nothing (the add view answers 204). #}
+    <li class="px-3 py-1.5 max-lg:py-3 text-muted">{{ duplicate }}</li>
+  {% elif query %}
+    {# No name: submits the field as typed. As the form's default button, Enter does the same. #}
+    <li>
+      <button type="submit" class="justify-between max-lg:py-3 bg-base-200">
+        <span>{% blocktranslate with name=query %}Add “{{ name }}”{% endblocktranslate %}</span>
+        {% include "ui/icon.html" with name="plus" class="size-4 text-subtle" %}
+      </button>
+    </li>
+  {% endif %}
+  {% for suggestion in results %}
+    <li>
+      <button type="submit"
+              name="suggestion"
+              value="{{ suggestion.display_name }}"
+              class="justify-between max-lg:py-3">
+        <span>{{ suggestion.display_name }}</span>
+        <span class="hidden lg:inline text-xs text-subtle">{{ suggestion.group_label }}</span>
+        {% include "ui/icon.html" with name="plus" class="size-4 text-subtle lg:hidden" %}
+      </button>
+    </li>
+  {% endfor %}
+{% endpartialdef %}

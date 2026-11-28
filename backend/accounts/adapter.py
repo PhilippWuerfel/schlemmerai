@@ -1,6 +1,7 @@
 from allauth.account.adapter import DefaultAccountAdapter
 
 from accounts.services import PREFERENCE_FIELDS
+from pantry.services import seed_starter_pantry
 
 # Status messages the page itself already makes obvious.
 SILENT_MESSAGES = {
@@ -20,4 +21,7 @@ class AccountAdapter(DefaultAccountAdapter):
         for name in PREFERENCE_FIELDS:
             if form.cleaned_data.get(name) not in (None, ""):
                 setattr(user, name, form.cleaned_data[name])
-        return super().save_user(request, user, form, commit=commit)
+        user = super().save_user(request, user, form, commit=commit)
+        if commit:
+            seed_starter_pantry(user)
+        return user

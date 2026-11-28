@@ -44,11 +44,13 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.postgres",
     "django.forms",
     "django_htmx",
     "allauth",
     "allauth.account",
     "accounts",
+    "pantry",
 ]
 
 MIDDLEWARE = [

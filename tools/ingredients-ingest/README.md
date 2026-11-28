@@ -3,8 +3,8 @@
 Non-runtime ETL that produces the committed bilingual ingredient seed the app loads.
 Combines the **Bundeslebensmittelschlüssel (BLS) 4.0** (~2,500 base ingredients)
 with **manually curated custom entries** (everyday terms the BLS doesn't cover
-under common names). The application never runs this tool — it only reads the
-committed `out/ingredients.json`.
+under common names). The application never runs this tool — it reads a committed
+copy of `out/ingredients.json` (see step 5 below).
 
 ## Structure
 
@@ -99,8 +99,9 @@ Custom entries use the `CUSTOM-NNNNNN` code namespace (6 digits, starting from
    `out/ingredients-custom.json` into `out/ingredients.json`. A collision fails
    rather than producing a seed with redundant entries.
 
-5. **Load** — the `pantry` app loads `out/ingredients.json` into the database,
-   upserting by `blsCode` (MVP plan, step 3; the loader does not exist yet).
+5. **Load** — copy `out/ingredients.json` to `backend/pantry/data/ingredients.json`
+   and commit it, then run `python manage.py load_ingredients` in each
+   environment (see `docs/specs/pantry.md`).
 
 ### Adding new custom entries
 

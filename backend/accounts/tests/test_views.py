@@ -5,6 +5,7 @@ from django.urls import reverse
 from accounts.models import Diet, TimeBudget, User
 from accounts.services import PREFERENCE_FIELDS
 from accounts.tests.factories import PASSWORD, UserFactory
+from pantry.models import PantryItem
 
 pytestmark = pytest.mark.django_db
 
@@ -75,8 +76,10 @@ def test_signup_rejects_invalid_preferences(client, field, value):
 def test_preference_update_changes_only_own_user(client):
     user, other = UserFactory(), UserFactory()
     client.force_login(user)
-    response = client.post(reverse("settings"), {"diet": Diet.VEGAN, "default_servings": "5"})
-    assert response.status_code == 302
+    response = client.post(
+        reverse("settings"), {"diet": Diet.VEGAN, "default_servings": "5"}, HTTP_HX_REQUEST="true"
+    )
+    assert response.status_code == 200
     user.refresh_from_db()
     other.refresh_from_db()
     assert (user.diet, user.default_servings) == (Diet.VEGAN, 5)
@@ -158,3 +161,20 @@ def test_unverified_banner_on_cook_page(client):
     assert b'action="/accounts/resend-verification/"' in client.get(reverse("home")).content
     client.force_login(UserFactory())
     assert b'action="/accounts/resend-verification/"' not in client.get(reverse("home")).content
+
+
+def test_signup_seeds_the_starter_pantry(client):
+    client.post(
+        reverse("account_signup"),
+        {
+            "email": "seeded@example.org",
+            "password1": "a-long-new-password",
+            "language": "de",
+            "default_servings": "2",
+            "default_time_budget": TimeBudget.MIN_30,
+            "diet": Diet.OMNIVORE,
+        },
+    )
+    user = User.objects.get(email="seeded@example.org")
+    names = PantryItem.objects.filter(user=user).values_list("name", flat=True)
+    assert list(names) == ["Salz", "Zucker", "Wasser", "Pflanzenöl"]

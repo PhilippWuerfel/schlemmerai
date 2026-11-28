@@ -1,0 +1,50 @@
+"""The user's ingredient lists: the pantry and the excluded ingredients.
+
+Both are per-user lists of names (`PantryItem`, `ExcludedIngredient`) and
+share one set of functions; callers pass the model. Every query filters by
+the owner in the query itself.
+"""
+
+import uuid
+
+from django.db import IntegrityError, transaction
+from django.db.models import QuerySet
+from django.utils import translation
+
+from accounts.models import User
+from pantry.basics import STARTERS
+from pantry.models import ExcludedIngredient, PantryItem
+
+IngredientList = type[PantryItem] | type[ExcludedIngredient]
+
+
+def list_items(model: IngredientList, user: User) -> QuerySet:
+    """The user's list in the order added."""
+    return model.objects.filter(user=user)
+
+
+def item_names(model: IngredientList, user: User) -> set[str]:
+    """The lowercase names in the user's list (to leave out of suggestions)."""
+    return {name.lower() for name in list_items(model, user).values_list("name", flat=True)}
+
+
+def add_item(model: IngredientList, user: User, name: str) -> bool:
+    """Add the name; False if it is already in the list, in any case (no change)."""
+    try:
+        with transaction.atomic():
+            model.objects.create(user=user, name=name)
+    except IntegrityError:
+        return False
+    return True
+
+
+def remove_item(model: IngredientList, user: User, item_id: uuid.UUID) -> None:
+    """Idempotent; touches only the given user's list."""
+    model.objects.filter(user=user, id=item_id).delete()
+
+
+def seed_starter_pantry(user: User) -> None:
+    """Add the starter ingredients in the user's language (at registration)."""
+    with translation.override(user.language):
+        for name in STARTERS:
+            add_item(PantryItem, user, str(name))

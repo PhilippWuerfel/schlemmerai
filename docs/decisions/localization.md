@@ -13,8 +13,9 @@ and LLM output.
 - **Django i18n** (gettext catalogs, `LocaleMiddleware`) for UI text.
 - **Language source:** the saved preference for signed-in users, otherwise the
   browser's `Accept-Language`. No language prefixes in URLs.
-- **Ingredients:** the BLS reference data carries German and English names;
-  autocomplete searches in the user's language.
+- **Ingredients:** the BLS suggestion data carries German and English names;
+  autocomplete searches in the user's language. The names in a user's lists
+  are free text and keep the language they were entered in.
 - **LLM output** is generated in the user's language. Saved recipes keep the
   language they were created in; there is no automatic translation.
 
