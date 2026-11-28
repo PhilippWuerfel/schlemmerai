@@ -3,9 +3,7 @@
 <dialog id="{{ id }}" class="modal modal-bottom">
   <div class="modal-box px-4 pt-2 pb-8">
     <div class="mx-auto w-10 h-1 rounded-full bg-base-300 mb-4"></div>
-    <form method="post"
-          action="{% url 'settings' %}"
-          hx-post="{% url 'settings' %}"
+    <form hx-post="{% url 'settings' %}"
           hx-target="#preferences"
           hx-swap="outerHTML">
       {% csrf_token %}

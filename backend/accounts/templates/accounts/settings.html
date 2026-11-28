@@ -10,9 +10,7 @@
     {% partialdef preferences inline %}
       <div id="preferences">
         {# ---- From lg: cards; every change saves the form. ---- #}
-        <form method="post"
-              action="{% url 'settings' %}"
-              hx-post="{% url 'settings' %}"
+        <form hx-post="{% url 'settings' %}"
               hx-trigger="change"
               hx-target="#preferences"
               hx-swap="outerHTML"
@@ -48,9 +46,6 @@
               {{ form.diet }}
             </fieldset>
           </div>
-          <noscript>
-            <button type="submit" class="btn btn-primary btn-sm">{% translate "Save" %}</button>
-          </noscript>
         </form>
         {# ---- Below lg: grouped list; choices open as bottom sheets. ---- #}
         <div class="lg:hidden">
@@ -70,9 +65,7 @@
               </a>
             </li>
             <li>
-              <form method="post"
-                    action="{% url 'settings' %}"
-                    hx-post="{% url 'settings' %}"
+              <form hx-post="{% url 'settings' %}"
                     hx-trigger="change"
                     hx-target="#preferences"
                     hx-swap="outerHTML"

@@ -46,13 +46,9 @@ def settings_view(request: HttpRequest) -> HttpResponse:
         services.update_preferences(request.user, **changed)
         if request.user.language != language_before:
             # The whole page, including the navigation, changes language.
-            if request.htmx:
-                response = HttpResponse(status=204)
-                response["HX-Refresh"] = "true"
-                return response
-            return redirect("settings")
-        if not request.htmx:
-            return redirect("settings")
+            response = HttpResponse(status=204)
+            response["HX-Refresh"] = "true"
+            return response
         context = _settings_context(request)
     else:
         context = _settings_context(request, form=form)

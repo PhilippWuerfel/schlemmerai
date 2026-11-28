@@ -112,4 +112,15 @@ def test_preferences_on_phone_use_sheets(page: Page, live_server, user, csp_viol
     user.refresh_from_db()
     assert (user.diet, user.default_servings) == (Diet.VEGETARIAN, 1)
 
+    # Switching the language in its sheet re-renders the whole app.
+    page.get_by_role("button", name="Sprache").click()
+    sheet = page.locator("dialog#sheet-language")
+    sheet.get_by_label("English").check()
+    sheet.get_by_role("button", name="Übernehmen").click()
+    expect(page.get_by_role("heading", name="Settings", level=1)).to_be_visible()
+    expect(page.locator("nav").last).to_contain_text("Recipes")
+    expect(page.get_by_role("button", name="Language")).to_contain_text("English")
+    user.refresh_from_db()
+    assert user.language == "en"
+
     assert csp_violations == []

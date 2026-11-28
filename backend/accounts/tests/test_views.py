@@ -76,8 +76,10 @@ def test_signup_rejects_invalid_preferences(client, field, value):
 def test_preference_update_changes_only_own_user(client):
     user, other = UserFactory(), UserFactory()
     client.force_login(user)
-    response = client.post(reverse("settings"), {"diet": Diet.VEGAN, "default_servings": "5"})
-    assert response.status_code == 302
+    response = client.post(
+        reverse("settings"), {"diet": Diet.VEGAN, "default_servings": "5"}, HTTP_HX_REQUEST="true"
+    )
+    assert response.status_code == 200
     user.refresh_from_db()
     other.refresh_from_db()
     assert (user.diet, user.default_servings) == (Diet.VEGAN, 5)
