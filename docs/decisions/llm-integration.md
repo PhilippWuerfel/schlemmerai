@@ -32,11 +32,19 @@ without network access or cost. LLM output is untrusted input.
 - **Structured output:** generation returns Pydantic models that are validated
   before anything is shown as final or saved. The edit schema for stored
   recipes is looser than the generation schema.
-- **Prompt assembly:** a stable system prompt (role, rules, PHD reference
-  values) followed by composable per-request context blocks (preferences,
-  pantry, mode, request). Later retrieved knowledge is one more block.
+- **Prompt assembly:** a stable system prompt (role, rules, the style
+  module's guidance) followed by composable per-request context blocks
+  (preferences, pantry, mode, request). Later retrieved knowledge is one more
+  block.
+- **Style modules:** the cooking style the recipes lean towards is a
+  self-contained, replaceable module. The Planetary Health Diet (PHD) is the
+  first one and the default. A module is one package under `llm/styles/` that
+  owns its guidance text and reference values and exposes them as one prompt
+  block; nothing outside the package knows its content. The MVP has only this
+  module and no user choice; choosing between modules, and retrieval (RAG)
+  inside a module, come later.
 - **Constraint order:** diet and excluded ingredients are hard constraints,
-  then the explicit request, then the PHD default. Generated ingredients are
+  then the explicit request, then the style module's default. Generated ingredients are
   also checked against hard constraints in code.
 - **Modes:** Free mode marks ingredients missing from the user's pantry as
   extras. Strict mode uses only the current pantry, including in recipe steps:
