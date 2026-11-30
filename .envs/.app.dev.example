@@ -15,10 +15,11 @@
 # SENTRY_DSN=https://PUBLIC_KEY@oORG_ID.ingest.sentry.io/PROJECT_ID
 # SENTRY_ENVIRONMENT=production
 
-# AI cooking companion (optional — mock fallback when unset)
+# AI cooking companion (optional — fake model when the key is unset)
 # ANTHROPIC_API_KEY=sk-ant-...
-# AI_RECIPE_MODEL=claude-sonnet-4-6
-# AI_CHAT_MODEL=claude-haiku-5-5
+# AI_RECIPE_MODEL=anthropic:claude-sonnet-4-6
+# AI_CHAT_MODEL=anthropic:claude-haiku-5-5
+# AI_DAILY_LIMIT=30
 
 # Active provider: Scaleway Transactional Email (EU/France, no link wrapping/tracking).
 # SMTP_USER = your Scaleway Project ID; SMTP_PASS = an IAM API *secret* key whose principal

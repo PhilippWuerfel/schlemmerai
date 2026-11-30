@@ -5,8 +5,8 @@
 SchlemmerAI is a cooking companion web app for phones and desktops: people keep
 a pantry and recipes and generate recipes with an LLM. It is one Django
 monolith; neighboring systems are PostgreSQL, Sentry for error reports, an SMTP
-provider (Scaleway Transactional Email) for account mail, and (in a later
-step) the LLM provider. The MVP scope is in
+provider (Scaleway Transactional Email) for account mail, and the LLM
+provider (Anthropic). The MVP scope is in
 [the MVP plan](plans/2026-11-25-mvp.md).
 
 ## System Structure
@@ -19,8 +19,10 @@ step) the LLM provider. The MVP scope is in
   adapter and forms, settings page, account deletion, language middleware);
   `pantry` (the pantry and excluded-ingredient lists of free-text names, and
   the ingredient picker with its suggestions that the settings page also
-  embeds).
-  `recipes`, `cooking`, and `llm` join with their plan steps.
+  embeds); `llm` (recipe generation and the recipe chat through Pydantic AI,
+  the hard-constraint checks, the daily limit, and the cooking style
+  modules; the only app that imports `pydantic_ai`).
+  `recipes` and `cooking` join with their plan steps.
 - **Authentication** is django-allauth (`allauth.account`, email only) under
   `/accounts/`. Its pages render through project overrides in
   `templates/allauth/` (layouts and elements) and `templates/account/`.
@@ -51,7 +53,9 @@ step) the LLM provider. The MVP scope is in
 - `backend/accounts/models.py`: `accounts.User` with the preferences and
   the `Diet` and `TimeBudget` choices.
 - `backend/accounts/services.py`: preference updates, verified-email check
-  (the later LLM gate), account deletion.
+  (the LLM gate), account deletion.
+- `backend/accounts/demo.py`: the demo users that `manage.py seed_demo`
+  resets (development only).
 - `backend/accounts/middleware.py`: the signed-in user's language.
 - `backend/pantry/data/ingredients.json`: committed ingredient snapshot from
   `tools/ingredients-ingest`; the `load_ingredients` management command
@@ -61,6 +65,18 @@ step) the LLM provider. The MVP scope is in
   (`pantry/basics.py`).
 - `backend/pantry/templates/pantry/_picker.html`: the ingredient picker
   partials (list, count, search field, suggestions).
+- `backend/llm/services.py`: the entry points other apps use
+  (`stream_generation`, `stream_answer`), the gate and the daily limit
+  (`LlmCall` rows), and the per-request prompt.
+- `backend/llm/agents.py`: the recipe and chat agents, their stable
+  instructions, and the model choice (configured model, or the fake models in
+  `llm/fake.py` without an API key).
+- `backend/llm/constraints.py`: the hard constraints checked on every
+  generated recipe.
+- `backend/llm/styles/`: cooking style modules; `planetary_health/` holds the
+  EAT-Lancet reference values (`reference.json`) and its prompt block.
+- `backend/llm/management/commands/try_generation.py`: runs one batch (and
+  optionally one chat question) for a user from the terminal.
 - `backend/scripts/check_translations.sh`: updates the German catalog and
   fails on missing, untranslated, or fuzzy entries (pre-commit hook).
 - `backend/Dockerfile`: stages `assets`, `base`, `dev`, `test`, `prod`.
@@ -104,6 +120,12 @@ step) the LLM provider. The MVP scope is in
   answer with the list plus an out-of-band count; `app.js` then empties the
   field. Adding a name already in the list answers 204, which htmx does not
   swap, and `app.js` empties the field only after a 200.
+- **Recipe generation:** caller builds a `GenerationRequest` →
+  `stream_generation` checks the gate and counts the call → the recipe agent
+  streams Pydantic AI native structured output → each recipe is checked
+  against the hard constraints and yielded once the next one starts (the
+  last when the output is validated) → the batch ends with the insufficient
+  pantry message or the token usage, which is stored on the `LlmCall`.
 - **Error report:** unhandled server exceptions go through the Sentry Django
   integration and `before_send` when `SENTRY_DSN` is set. Browser errors are
   not reported.
@@ -125,7 +147,10 @@ step) the LLM provider. The MVP scope is in
 ## Cross-Cutting Concerns
 
 - **Configuration:** environment variables only, listed in
-  `.envs/.app.dev.example`. Without `DJANGO_DEBUG`, secure cookies, HSTS, SSL
+  `.envs/.app.dev.example`. `AI_RECIPE_MODEL` and `AI_CHAT_MODEL` are
+  Pydantic AI model strings (`anthropic:…`); without `ANTHROPIC_API_KEY`
+  the fake models answer; `AI_DAILY_LIMIT` caps LLM calls per user and day.
+  Without `DJANGO_DEBUG`, secure cookies, HSTS, SSL
   redirect, and the Traefik `X-Forwarded-Proto` header apply, and startup
   fails without `SMTP_HOST` and `EMAIL_FROM`.
 - **Email:** Django `MAILERS`: SMTP (STARTTLS) when `SMTP_HOST` is set,
@@ -147,6 +172,8 @@ step) the LLM provider. The MVP scope is in
 - Sentry (optional; enabled by `SENTRY_DSN`).
 - Scaleway Transactional Email over SMTP (production).
 - django-allauth (accounts).
+- Anthropic API (recipe generation with Claude Sonnet 4.6, chat with Claude
+  Haiku 5.5) through `pydantic-ai-slim[anthropic]`.
 
 ## Current Decisions
 

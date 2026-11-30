@@ -8,6 +8,7 @@ dependencies = [
     "django-allauth>=65.23.0",
     "django-htmx>=1.29.0",
     "psycopg[binary]>=3.3.9",
+    "pydantic-ai-slim[anthropic]>=2.77.0",
     "sentry-sdk>=3.0.1",
     "uvicorn[standard]>=0.54.0",
     "whitenoise>=6.12.0",

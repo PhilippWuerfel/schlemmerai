@@ -1,0 +1,158 @@
+{
+  "source": "EAT-Lancet Commission 2025",
+  "citation": "Rockstrom et al. (2025). The EAT-Lancet Commission on healthy, sustainable, and just food systems. Lancet 406: 1625-700. Table 1, p. 1632.",
+  "energy_target_kcal": 2400,
+  "notes": {
+    "energy_basis": "Doubly labelled water method, BMI 22 kg/m2, active physical activity level",
+    "animal_sourced_cap": "Max ~2 servings/day: one dairy + one non-dairy",
+    "substitution_rules": "Red meat, poultry, eggs, fish interchangeable; dairy interchangeable with ~30g poultry/fish/pork if calcium satisfied elsewhere",
+    "consumption_pattern": "Daily or weekly amounts can be consumed at once or spread out",
+    "nutrients_attention": [
+      "calcium",
+      "vitamin_b12",
+      "iron",
+      "iodine"
+    ]
+  },
+  "food_groups": [
+    {
+      "name": "Whole grains",
+      "reference_g_per_day": 210,
+      "range_min_g": null,
+      "range_max_g": null,
+      "range_note": "20-50% of energy",
+      "kcal_per_day": 735,
+      "category": "plant"
+    },
+    {
+      "name": "Tubers and starchy roots",
+      "reference_g_per_day": 50,
+      "range_min_g": 0,
+      "range_max_g": 100,
+      "range_note": null,
+      "kcal_per_day": 50,
+      "category": "plant"
+    },
+    {
+      "name": "Vegetables",
+      "reference_g_per_day": 300,
+      "range_min_g": 200,
+      "range_max_g": 600,
+      "range_note": null,
+      "kcal_per_day": 95,
+      "category": "plant"
+    },
+    {
+      "name": "Fruits",
+      "reference_g_per_day": 200,
+      "range_min_g": 100,
+      "range_max_g": 300,
+      "range_note": null,
+      "kcal_per_day": 145,
+      "category": "plant"
+    },
+    {
+      "name": "Tree nuts and peanuts",
+      "reference_g_per_day": 50,
+      "range_min_g": 0,
+      "range_max_g": 75,
+      "range_note": null,
+      "kcal_per_day": 275,
+      "category": "plant"
+    },
+    {
+      "name": "Legumes",
+      "reference_g_per_day": 75,
+      "range_min_g": 0,
+      "range_max_g": 150,
+      "range_note": null,
+      "kcal_per_day": 275,
+      "category": "plant"
+    },
+    {
+      "name": "Milk or equivalents",
+      "reference_g_per_day": 250,
+      "range_min_g": 0,
+      "range_max_g": 500,
+      "range_note": null,
+      "kcal_per_day": 145,
+      "category": "animal"
+    },
+    {
+      "name": "Poultry",
+      "reference_g_per_day": 30,
+      "range_min_g": 0,
+      "range_max_g": 60,
+      "range_note": null,
+      "kcal_per_day": 60,
+      "category": "animal"
+    },
+    {
+      "name": "Fish and shellfish",
+      "reference_g_per_day": 30,
+      "range_min_g": 0,
+      "range_max_g": 100,
+      "range_note": null,
+      "kcal_per_day": 25,
+      "category": "animal"
+    },
+    {
+      "name": "Eggs",
+      "reference_g_per_day": 15,
+      "range_min_g": 0,
+      "range_max_g": 25,
+      "range_note": null,
+      "kcal_per_day": 20,
+      "category": "animal"
+    },
+    {
+      "name": "Red meat (beef, pork, lamb)",
+      "reference_g_per_day": 15,
+      "range_min_g": 0,
+      "range_max_g": 30,
+      "range_note": "~1 serving/week (80-100g)",
+      "kcal_per_day": 45,
+      "category": "animal"
+    },
+    {
+      "name": "Unsaturated plant oils",
+      "reference_g_per_day": 40,
+      "range_min_g": 20,
+      "range_max_g": 80,
+      "range_note": null,
+      "kcal_per_day": 355,
+      "category": "plant"
+    },
+    {
+      "name": "Palm and coconut oil",
+      "reference_g_per_day": 6,
+      "range_min_g": 0,
+      "range_max_g": 8,
+      "range_note": null,
+      "kcal_per_day": 55,
+      "category": "plant"
+    },
+    {
+      "name": "Lard, tallow, butter",
+      "reference_g_per_day": 5,
+      "range_min_g": 0,
+      "range_max_g": 10,
+      "range_note": null,
+      "kcal_per_day": null,
+      "category": "animal"
+    },
+    {
+      "name": "Added/free sugar",
+      "reference_g_per_day": 30,
+      "range_min_g": 0,
+      "range_max_g": 30,
+      "range_note": null,
+      "kcal_per_day": 115,
+      "category": "other"
+    }
+  ],
+  "sodium": {
+    "max_g_per_day": 2,
+    "note": "Applies to total dietary sodium"
+  }
+}

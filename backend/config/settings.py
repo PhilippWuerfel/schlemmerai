@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     "allauth.account",
     "accounts",
     "pantry",
+    "llm",
 ]
 
 MIDDLEWARE = [
@@ -192,6 +193,14 @@ STORAGES = {
         )
     },
 }
+
+# LLM (docs/decisions/llm-integration.md). Model values are Pydantic AI model
+# strings with a provider prefix; without an API key a fake model answers.
+ANTHROPIC_API_KEY = env("ANTHROPIC_API_KEY", "")
+AI_RECIPE_MODEL = env("AI_RECIPE_MODEL", "anthropic:claude-sonnet-4-6")
+AI_CHAT_MODEL = env("AI_CHAT_MODEL", "anthropic:claude-haiku-5-5")
+AI_DAILY_LIMIT = int(env("AI_DAILY_LIMIT", "30"))  # LLM calls per user and day
+os.environ.setdefault("PYDANTIC_AI_NO_BANNER", "1")  # its console banner advertises Logfire
 
 # Server error monitoring: without a DSN no events are sent.
 SENTRY_DSN = env("SENTRY_DSN", "")
