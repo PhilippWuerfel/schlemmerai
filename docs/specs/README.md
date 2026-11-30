@@ -11,6 +11,7 @@ change. The complete boundary between document types is defined in the
 |---|---|
 | [Accounts](accounts.md) | Registration, verification, access rules, preferences, language, deletion |
 | [Pantry](pantry.md) | Pantry, excluded ingredients, ingredient suggestions |
+| [Recipe generation and chat](recipe-generation.md) | LLM access, daily limit, generation results, hard constraints, chat |
 
 ## Lifecycle
 

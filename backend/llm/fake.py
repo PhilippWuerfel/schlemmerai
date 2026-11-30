@@ -1,26 +1,25 @@
-"""The fake recipe model used without an API key: a fixed, schema-valid batch."""
+"""Fake models used without an API key: schema-valid answers built from the request.
+
+They obey the hard constraints, so the app behaves as with a real model:
+pantry-only mode with fewer than MIN_PANTRY items answers "insufficient", as a
+fresh pantry (the four starter basics) does.
+"""
 
 import json
 
-from llm.schemas import BATCH_SIZE, Ingredient, Recipe, RecipeBatch
+from llm.schemas import (
+    BATCH_SIZE,
+    ChatRequest,
+    GenerationRequest,
+    Ingredient,
+    InsufficientPantry,
+    Origin,
+    Recipe,
+    RecipeBatch,
+)
 
 CHUNK = 40
-
-FAKE_BATCH = RecipeBatch(
-    recipes=[
-        Recipe(
-            title=f"Test recipe {n}",
-            minutes=20,
-            servings=2,
-            ingredients=[
-                Ingredient(name="Salt", amount="1 pinch", extra=False),
-                Ingredient(name="Pasta", amount="200 g", extra=True),
-            ],
-            steps=["Bring water to a boil.", "Cook the pasta and salt it."],
-        )
-        for n in range(1, BATCH_SIZE + 1)
-    ]
-)
+MIN_PANTRY = 5
 
 
 def native_output_json(kind: str, data: dict) -> str:
@@ -33,6 +32,49 @@ async def stream_chunks(text: str):
         yield text[start : start + CHUNK]
 
 
-async def stream_batch(messages, info):
-    async for chunk in stream_chunks(native_output_json("RecipeBatch", FAKE_BATCH.model_dump())):
-        yield chunk
+def fake_recipe(request: GenerationRequest, number: int) -> Recipe:
+    usable = [name for name in request.pantry if name not in request.excluded][:2]
+    ingredients = [
+        Ingredient(name=name, amount="1 handful", pantry_item=name, origin=Origin.PLANT)
+        for name in usable
+    ]
+    if not request.pantry_only:
+        ingredients.append(
+            Ingredient(name="Fresh herbs", amount="1 bunch", pantry_item=None, origin=Origin.PLANT)
+        )
+    return Recipe(
+        title=f"Fake recipe {number}",
+        minutes=min(20, request.max_minutes or 20),
+        servings=request.servings,
+        ingredients=ingredients,
+        steps=["Prepare the ingredients.", "Cook everything together."],
+    )
+
+
+def fake_answer(request: GenerationRequest) -> str:
+    if request.pantry_only and len(request.pantry) < MIN_PANTRY:
+        insufficient = InsufficientPantry(message="Fake answer: add a few more ingredients.")
+        return native_output_json("InsufficientPantry", insufficient.model_dump())
+    # Numbered after the titles already shown, so follow-ups get new ones.
+    first = len(request.shown_titles) + 1
+    batch = RecipeBatch(
+        recipes=[fake_recipe(request, first + n) for n in range(BATCH_SIZE)],
+    )
+    return native_output_json("RecipeBatch", batch.model_dump())
+
+
+def recipe_streamer(request: GenerationRequest):
+    async def stream(messages, info):
+        async for chunk in stream_chunks(fake_answer(request)):
+            yield chunk
+
+    return stream
+
+
+def chat_streamer(request: ChatRequest):
+    async def stream(messages, info):
+        answer = f"A fake answer about **{request.recipe.title}**.\n\n- No model was asked."
+        async for chunk in stream_chunks(answer):
+            yield chunk
+
+    return stream

@@ -45,7 +45,11 @@ without network access or cost. LLM output is untrusted input.
   inside a module, come later.
 - **Constraint order:** diet and excluded ingredients are hard constraints,
   then the explicit request, then the style module's default. Generated ingredients are
-  also checked against hard constraints in code.
+  also checked against hard constraints in code. For that the model names,
+  per ingredient, the exact pantry entry it is (or none) and its origin
+  (plant, meat, fish, dairy, egg, honey): the code checks that the named
+  entries exist and that no origin breaks the diet, instead of guessing from
+  ingredient words, which would misread "eggplant" or "coconut milk".
 - **Modes:** Free mode marks ingredients missing from the user's pantry as
   extras. Strict mode uses only the current pantry, including in recipe steps:
   “cooking oil” does not imply “sesame oil”. If three distinct recipes are not
@@ -64,10 +68,12 @@ without network access or cost. LLM output is untrusted input.
 
 ## Consequences
 
-- Anthropic prompt caching is available through Pydantic AI's Anthropic model
-  settings (system prompt, tool definitions, conversation). It only takes
-  effect when the stable prefix exceeds the model's minimum cacheable length,
-  and anything per-request in the system prompt breaks it.
+- Prompt caching is available through Pydantic AI's `cache` model setting.
+  It only takes effect when the stable prefix exceeds the model's minimum
+  cacheable length, anything per-request in the system prompt breaks it, and
+  each cache write costs more than uncached input while entries expire after
+  minutes. It stays off until traffic makes repeated prefixes within that
+  window likely.
 - Swapping or adding a provider is a configuration change plus, if needed, an
   optional dependency extra.
 - Pydantic AI's default output mode calls an output tool. Newer Claude models

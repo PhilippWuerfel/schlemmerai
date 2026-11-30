@@ -199,6 +199,7 @@ STORAGES = {
 ANTHROPIC_API_KEY = env("ANTHROPIC_API_KEY", "")
 AI_RECIPE_MODEL = env("AI_RECIPE_MODEL", "anthropic:claude-sonnet-4-6")
 AI_CHAT_MODEL = env("AI_CHAT_MODEL", "anthropic:claude-haiku-5-5")
+AI_DAILY_LIMIT = int(env("AI_DAILY_LIMIT", "30"))  # LLM calls per user and day
 os.environ.setdefault("PYDANTIC_AI_NO_BANNER", "1")  # its console banner advertises Logfire
 
 # Server error monitoring: without a DSN no events are sent.
