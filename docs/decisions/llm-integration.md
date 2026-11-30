@@ -1,6 +1,6 @@
 # LLM Integration
 
-**Last reviewed:** 2026-11-26
+**Last reviewed:** 2026-11-30
 **Status:** Accepted
 
 ## Context
@@ -13,7 +13,18 @@ without network access or cost. LLM output is untrusted input.
 ## Decision
 
 - **Pydantic AI** is the only LLM abstraction. Provider and model come from
-  configuration; application code never imports a provider SDK.
+  configuration; application code never imports a provider SDK. It is
+  installed as `pydantic-ai-slim` with only the extras of the configured
+  providers (`anthropic` first).
+- **Replaceable library:** only the `llm` app imports `pydantic_ai`. Other
+  apps call `llm` services that take and return plain Pydantic models,
+  strings, or async iterators of them. Output schemas and prompt blocks are
+  plain Pydantic and text with no Pydantic AI types. Chat history is stored
+  in an own model (role and text), never as serialized Pydantic AI messages.
+  Tests outside `llm` fake the `llm` services, not the library; `llm`'s own
+  tests use Pydantic AI's test and function models. Replacing the library
+  then rewrites the `llm` adapter and its tests, not the callers, stored
+  data, or other tests.
 - **Two model slots:** one for generation, one for chat, each set by an
   environment variable. Recipe generation starts with Claude Sonnet 4.6
   (`AI_RECIPE_MODEL`); per-recipe chat starts with Claude Haiku 5.5
@@ -51,13 +62,24 @@ without network access or cost. LLM output is untrusted input.
   and anything per-request in the system prompt breaks it.
 - Swapping or adding a provider is a configuration change plus, if needed, an
   optional dependency extra.
+- Pydantic AI's default output mode calls an output tool. Newer Claude models
+  (Sonnet 5.5, Opus 5.5) reject forced tool choice, so a model upgrade must
+  confirm the output mode works, or use native structured output.
+- Streaming one structured output with partial validation (cards appear
+  while the batch streams) is the least proven part; step 4 of the MVP plan
+  prototypes it first.
 
 ## Alternatives
 
 - **LiteLLM:** broad provider coverage, but compromised PyPI releases in March
   2026 conflict with the dependency rule.
 - **Provider SDKs directly:** best access to provider features, but every
-  provider switch touches call sites.
+  provider switch touches the adapter, and the fake model and partial
+  streaming of structured output must be built by hand. The fallback, behind
+  the same `llm` services, if Pydantic AI fails the streaming prototype.
+- **Instructor:** structured output with partial streaming across providers
+  and lighter than Pydantic AI, but no built-in test or function model. The
+  other fallback.
 - **LangChain:** large dependency surface for what is single calls and short
   chats.
 - **AI-driven recipe editing from chat:** built and removed in `schlemmbot`; it
