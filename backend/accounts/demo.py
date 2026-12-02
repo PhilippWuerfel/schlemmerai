@@ -1,6 +1,7 @@
-"""Demo users for development: fixed inputs for manual and real-model runs.
+"""Demo users for development: fixed inputs for manual and real-model runs,
+and an admin for the Django admin.
 
-Change the data here; `manage.py seed_demo` resets both users to it.
+Change the data here; `manage.py seed_demo` resets the users to it.
 """
 
 from allauth.account.models import EmailAddress
@@ -15,7 +16,7 @@ PASSWORD = "demo-password-dev-only"
 
 # A typical stocked kitchen, on top of the starter basics.
 DEMO = {
-    "email": "demo@schlemmbot.test",
+    "email": "demo@schlemmerai.test",
     "preferences": {
         "language": "en",
         "default_servings": 2,
@@ -46,20 +47,30 @@ DEMO = {
 
 # Only what registration gives every new user.
 BASICS = {
-    "email": "basics@schlemmbot.test",
+    "email": "basics@schlemmerai.test",
     "preferences": {"language": "en"},
     "pantry": [],
     "excluded": [],
 }
 
-USERS = (DEMO, BASICS)
+# The Django admin; otherwise a freshly registered user.
+ADMIN = {
+    "email": "admin@schlemmerai.test",
+    "preferences": {"language": "en"},
+    "pantry": [],
+    "excluded": [],
+    "superuser": True,
+}
+
+USERS = (DEMO, BASICS, ADMIN)
 
 
 @transaction.atomic
 def reset_user(data: dict) -> User:
     """Delete and recreate the user, as if freshly registered and set up."""
     User.objects.filter(email__iexact=data["email"]).delete()
-    user = User.objects.create_user(data["email"], PASSWORD)
+    create = User.objects.create_superuser if data.get("superuser") else User.objects.create_user
+    user = create(data["email"], PASSWORD)
     EmailAddress.objects.create(user=user, email=user.email, primary=True, verified=True)
     update_preferences(user, **data["preferences"])
     seed_starter_pantry(user)

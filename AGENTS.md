@@ -36,27 +36,28 @@ tooling, and delete a line once it no longer changes what an agent does.
   `.worktrees/<task>/` branched from the task branch; bring finished subtasks
   in uncommitted with `git merge --squash`, then remove the worktree. Worktrees
   isolate checkout and branch state. Where the project runs its services per
-  worktree (see Commands), run checks in the worktree, and run the project's
-  worktree teardown (see Commands) to remove its services and data before
-  removing it; otherwise run only checks there that need neither, and run app
-  and UI checks in the primary checkout.
+  worktree (see Commands), start them with the project's worktree setup, run
+  checks in the worktree, and remove its services and data with the project's
+  worktree teardown before removing it; otherwise run only checks there that
+  need neither, and run app and UI checks in the primary checkout.
 
 <!-- Add owner preferences only after a real correction made them necessary. -->
 
 ## Commands
 
 - Run the app: `docker compose up` (http://localhost:8000; the host needs no
-  Python or Node). Create an admin with
-  `docker compose exec web python manage.py createsuperuser`; load the
-  ingredient suggestions with `... manage.py load_ingredients`.
+  Python or Node). `scripts/worktree-setup.sh` starts it in the background,
+  loads the ingredient suggestions, and resets the demo users and the admin
+  from `backend/accounts/demo.py`; log in as `demo@schlemmerai.test` or, for
+  `/admin/`, `admin@schlemmerai.test`, password `demo-password-dev-only`.
 - Tests: `docker compose run --rm --build test` (pass pytest arguments after
   `test`, e.g. `... test pytest accounts`).
 - Each checkout is its own Compose project, named after its directory, with
   its own database, data, and images (the primary checkout's is
   `schlemmerai`). Run a second app with `WEB_PORT=8001 docker compose up`.
-  Before removing a worktree, run `scripts/worktree-teardown.sh` in it: it
-  removes the worktree's containers, database, and images, and refuses the
-  primary checkout.
+  Worktree setup is `scripts/worktree-setup.sh`. Before removing a worktree,
+  run `scripts/worktree-teardown.sh` in it: it removes the worktree's
+  containers, database, and images, and refuses the primary checkout.
 - Code checks: `cd backend && uv run pre-commit run --all-files`; install the
   hooks once with `uv run pre-commit install`.
 - Host-side Python commands need the variables from `compose.yaml`; prefer
