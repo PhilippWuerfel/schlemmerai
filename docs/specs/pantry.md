@@ -20,8 +20,10 @@ picker with its suggestions that both lists use.
   the user adds them again.
 - The pantry and the excluded ingredients are separate per-user lists. Each
   name appears at most once per list, ignoring case; adding it again changes
-  nothing. Items are shown in the order they were added, with a count.
-  Removing an item touches only the signed-in user's list.
+  nothing. Items are shown in alphabetical order, ignoring case, and the
+  number of items is shown with the list. Each item stays on one line; a
+  name too long for it is cut off with "…", and the full name shows on
+  hover. Removing an item touches only the signed-in user's list.
 - Excluded ingredients are a cooking preference: a card in the settings from
   the `lg` breakpoint, and a screen of their own below it (the settings row
   shows the count).

@@ -10,7 +10,7 @@ from tests.e2e.conftest import DESKTOP, PHONE, log_in
 
 pytestmark = pytest.mark.django_db(transaction=True)
 
-STARTERS = ["Salz", "Zucker", "Wasser", "Pflanzenöl"]
+STARTERS = ["Pflanzenöl", "Salz", "Wasser", "Zucker"]  # alphabetical
 
 
 @pytest.fixture(autouse=True)
@@ -43,7 +43,7 @@ def test_pantry_starts_with_the_basics(page: Page, live_server, csp_violations, 
     items.get_by_role("button", name="Pflanzenöl entfernen").click()
     expect(count).to_have_text("3 Zutaten")
     page.reload()
-    expect(items.get_by_role("listitem")).to_have_text(STARTERS[:3])
+    expect(items.get_by_role("listitem")).to_have_text(STARTERS[1:])
 
     # Added back through the autocomplete; the field empties for the next one.
     search = page.get_by_role("searchbox", name="Zutat hinzufügen…")
@@ -59,7 +59,7 @@ def test_pantry_starts_with_the_basics(page: Page, live_server, csp_violations, 
     expect(page.locator("#pantry-results")).to_contain_text("Käsekuchen")
     search.press("Enter")
     expect(count).to_have_text("5 Zutaten")
-    expect(items.get_by_role("listitem").last).to_have_text("Käse")
+    expect(items.get_by_role("listitem")).to_have_text(["Käse", *STARTERS])
 
     # The arrow keys pick a suggestion; Enter adds it.
     search.fill("tomatenm")
@@ -68,7 +68,9 @@ def test_pantry_starts_with_the_basics(page: Page, live_server, csp_violations, 
     page.keyboard.press("ArrowDown")  # the best suggestion
     page.keyboard.press("Enter")
     expect(count).to_have_text("6 Zutaten")
-    expect(items.get_by_role("listitem").last).to_have_text("Tomatenmark")
+    expect(items.get_by_role("listitem")).to_have_text(
+        ["Käse", "Pflanzenöl", "Salz", "Tomatenmark", "Wasser", "Zucker"]
+    )
 
     # A name already in the list is pointed out; Enter keeps the field as typed.
     search.fill("salz")
@@ -122,3 +124,26 @@ def test_excluded_ingredients_on_phone_have_their_own_screen(
     )
     assert ExcludedIngredient.objects.filter(user=user).count() == 1
     assert csp_violations == []
+
+
+@pytest.mark.parametrize("viewport", [DESKTOP, PHONE], ids=["desktop", "phone"])
+def test_long_names_stay_on_one_line(page: Page, live_server, viewport):
+    page.set_viewport_size(viewport)
+    register(page, live_server.url, "long@example.org")
+    user = User.objects.get(email="long@example.org")
+    long_name = ("Sehr langer Name " * 12)[:200].strip()
+    PantryItem.objects.create(user=user, name=long_name)
+    PantryItem.objects.create(user=user, name="Rinderhackfleischbällchen" * 8)
+    page.goto(f"{live_server.url}/pantry/")
+
+    item = page.locator("#pantry-items").get_by_role("listitem").filter(has_text="Sehr langer")
+    expect(item).to_have_attribute("title", long_name)
+    layout = page.evaluate(
+        """() => ({
+          page: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          heights: [...document.querySelectorAll('#pantry-items li')]
+            .map(li => li.getBoundingClientRect().height),
+        })"""
+    )
+    assert layout["page"] == 0  # no sideways scrolling
+    assert len(set(layout["heights"])) == 1  # long names are as tall as short ones

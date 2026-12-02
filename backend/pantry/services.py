@@ -9,6 +9,7 @@ import uuid
 
 from django.db import IntegrityError, transaction
 from django.db.models import QuerySet
+from django.db.models.functions import Lower
 from django.utils import translation
 
 from accounts.models import User
@@ -19,8 +20,8 @@ IngredientList = type[PantryItem] | type[ExcludedIngredient]
 
 
 def list_items(model: IngredientList, user: User) -> QuerySet:
-    """The user's list in the order added."""
-    return model.objects.filter(user=user)
+    """The user's list in alphabetical order, ignoring case."""
+    return model.objects.filter(user=user).order_by(Lower("name"))
 
 
 def item_names(model: IngredientList, user: User) -> set[str]:
