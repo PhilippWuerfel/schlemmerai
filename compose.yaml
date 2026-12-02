@@ -1,6 +1,7 @@
-# Development stack: `docker compose up` serves http://localhost:8000.
-# Tests: `docker compose run --rm --build test`.
-name: schlemmerai
+# Development stack: `docker compose up` serves http://localhost:8000
+# (another port with WEB_PORT). Tests: `docker compose run --rm --build test`.
+# No project name: Compose takes the checkout's directory name, so each Git
+# worktree gets its own containers, database, and images.
 
 x-app-env: &app-env
   DJANGO_DEBUG: "true"
@@ -38,7 +39,7 @@ services:
     volumes:
       - ./backend:/app
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:${WEB_PORT:-8000}:8000"
     depends_on:
       db:
         condition: service_healthy
