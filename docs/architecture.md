@@ -52,6 +52,8 @@ step) the LLM provider. The MVP scope is in
   the `Diet` and `TimeBudget` choices.
 - `backend/accounts/services.py`: preference updates, verified-email check
   (the later LLM gate), account deletion.
+- `backend/accounts/demo.py`: the demo users that `manage.py seed_demo`
+  resets (development only).
 - `backend/accounts/middleware.py`: the signed-in user's language.
 - `backend/pantry/data/ingredients.json`: committed ingredient snapshot from
   `tools/ingredients-ingest`; the `load_ingredients` management command
