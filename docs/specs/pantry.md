@@ -60,7 +60,8 @@ picker with its suggestions that both lists use.
 ## Evidence
 
 - `backend/pantry/tests/test_catalog.py`, `test_services.py`, `test_views.py`,
-  `test_properties.py` (property-based: a name appears once ignoring case).
+  `test_properties.py` (property-based: a name appears once ignoring case;
+  the picker says "already in the list" exactly when adding changes nothing).
 - `backend/accounts/tests/test_views.py`: signup seeds the starters.
 - `backend/tests/e2e/test_pantry.py`: pantry on desktop and phone (typed
   text, suggestion by click and by arrow keys), excluded ingredients in the
