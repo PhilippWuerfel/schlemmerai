@@ -126,16 +126,22 @@ provider (Anthropic). The MVP scope is in
   against the hard constraints and yielded once the next one starts (the
   last when the output is validated) → the batch ends with the insufficient
   pantry message or the token usage, which is stored on the `LlmCall`.
-- **Error report:** unhandled server exceptions go through the Sentry Django
-  integration and `before_send` when `SENTRY_DSN` is set. Browser errors are
-  not reported.
+- **Error report and LLM tracing:** unhandled server exceptions go through the
+  Sentry Django integration and `before_send` when `SENTRY_DSN` is set. When
+  `SENTRY_LLM_TRACES_SAMPLE_RATE` is above `0`, `stream_generation` and
+  `stream_answer` also emit independent LLM root spans (`llm.generation`,
+  `llm.chat`) with Pydantic AI `gen_ai` child spans scrubbed by
+  `before_send_span`; ordinary HTTP requests are not sampled. Browser errors
+  are not reported.
 
 ## Deployment and Operations
 
 - Development: `docker compose up` runs PostgreSQL 18, the app with uvicorn
   `--reload` on `127.0.0.1:8000` (migrations run on start), and the asset
   watcher. Local secrets go in `.envs/.app.dev` (see
-  `.envs/.app.dev.example`).
+  `.envs/.app.dev.example`). Each checkout, Git worktrees included, is its
+  own Compose project named after its directory, so parallel checkouts share
+  no containers, data, or image tags; `WEB_PORT` moves the app's host port.
 - Tests: `docker compose run --rm --build test` builds a self-contained image
   with Chromium and runs pytest against the Compose database. The same command
   runs in the `pre-push` hook and in CI (`.github/workflows/ci.yml`), which
@@ -159,10 +165,13 @@ provider (Anthropic). The MVP scope is in
   prefixes chooses from Accept-Language; `UserLanguageMiddleware` then
   activates a signed-in user's saved language. Templates mark text for
   translation.
-- **Error reporting:** Sentry's `data_collection` turns off user identity, IP
-  inference, cookies, headers (except an allowlist), bodies, query strings,
-  and stack-frame variables; `before_send` replaces `/r/<token>` in URLs with
-  `/r/[token]`.
+- **Error and LLM monitoring:** Sentry's `data_collection` turns off user
+  identity, IP inference, cookies, headers (except an allowlist), bodies, query
+  strings, stack-frame variables, and `gen_ai` inputs and outputs;
+  `before_send` and `before_send_span` replace `/r/<token>` in URLs with
+  `/r/[token]` and drop raw query strings and CLI arguments. `AnthropicIntegration`
+  is disabled so `PydanticAIIntegration` is the single provider-agnostic source
+  of `gen_ai` spans.
 
 ## External Dependencies
 

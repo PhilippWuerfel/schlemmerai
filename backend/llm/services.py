@@ -7,6 +7,7 @@ Every call needs a verified email and counts against the user's daily limit
 from collections.abc import AsyncIterator
 from datetime import datetime, time
 
+import sentry_sdk
 from asgiref.sync import sync_to_async
 from django.conf import settings
 from django.db import transaction
@@ -106,26 +107,54 @@ async def stream_generation(
     """
     call = await sync_to_async(reserve_call)(user, LlmCall.Kind.GENERATION)
     sent = 0
-    async with recipe_agent.run_stream(recipe_prompt(request), model=recipe_model(request)) as run:
-        async for partial in run.stream_output(debounce_by=None):
-            if isinstance(partial, RecipeBatch):
-                for recipe in partial.recipes[sent:-1]:
-                    constraints.check(recipe, request)
-                    yield RecipeReady(index=sent, recipe=recipe)
-                    sent += 1
-        output = await run.get_output()
-        done = Done(input_tokens=run.usage.input_tokens, output_tokens=run.usage.output_tokens)
-    await sync_to_async(record_usage)(call, done)
-    if isinstance(output, InsufficientPantry):
-        if not request.pantry_only:
-            raise constraints.ConstraintViolation("insufficient pantry outside pantry-only mode")
-        yield Insufficient(message=output.message)
-    else:
-        for recipe in output.recipes[sent:]:
-            constraints.check(recipe, request)
-            yield RecipeReady(index=sent, recipe=recipe)
-            sent += 1
-    yield done
+    with sentry_sdk.isolation_scope():
+        sentry_sdk.new_trace()
+        with sentry_sdk.start_span(
+            name="llm.generation",
+            attributes={
+                "sentry.op": "llm.generation",
+                "llm.kind": LlmCall.Kind.GENERATION,
+                "llm.pantry_only": request.pantry_only,
+                "llm.language": request.language,
+            },
+            parent_span=None,
+        ) as span:
+            outcome = "error"
+            try:
+                async with recipe_agent.run_stream(
+                    recipe_prompt(request), model=recipe_model(request)
+                ) as run:
+                    async for partial in run.stream_output(debounce_by=None):
+                        if isinstance(partial, RecipeBatch):
+                            for recipe in partial.recipes[sent:-1]:
+                                constraints.check(recipe, request)
+                                yield RecipeReady(index=sent, recipe=recipe)
+                                sent += 1
+                    output = await run.get_output()
+                    done = Done(
+                        input_tokens=run.usage.input_tokens,
+                        output_tokens=run.usage.output_tokens,
+                    )
+                await sync_to_async(record_usage)(call, done)
+                if isinstance(output, InsufficientPantry):
+                    if not request.pantry_only:
+                        raise constraints.ConstraintViolation(
+                            "insufficient pantry outside pantry-only mode"
+                        )
+                    outcome = "insufficient_pantry"
+                    yield Insufficient(message=output.message)
+                else:
+                    for recipe in output.recipes[sent:]:
+                        constraints.check(recipe, request)
+                        yield RecipeReady(index=sent, recipe=recipe)
+                        sent += 1
+                    outcome = "recipes"
+                yield done
+            except constraints.ConstraintViolation:
+                outcome = "constraint_violation"
+                raise
+            finally:
+                span.set_attribute("llm.outcome", outcome)
 
 
 def chat_history(request: ChatRequest) -> list[ModelMessage]:
@@ -141,14 +170,33 @@ def chat_history(request: ChatRequest) -> list[ModelMessage]:
 async def stream_answer(user: User, request: ChatRequest) -> AsyncIterator[str | Done]:
     """Yield the answer as Markdown text pieces, then the token usage."""
     call = await sync_to_async(reserve_call)(user, LlmCall.Kind.CHAT)
-    async with chat_agent.run_stream(
-        request.question,
-        message_history=chat_history(request),
-        instructions=chat_instructions(request),
-        model=chat_model(request),
-    ) as run:
-        async for piece in run.stream_text(delta=True, debounce_by=None):
-            yield piece
-        done = Done(input_tokens=run.usage.input_tokens, output_tokens=run.usage.output_tokens)
-    await sync_to_async(record_usage)(call, done)
-    yield done
+    with sentry_sdk.isolation_scope():
+        sentry_sdk.new_trace()
+        with sentry_sdk.start_span(
+            name="llm.chat",
+            attributes={
+                "sentry.op": "llm.chat",
+                "llm.kind": LlmCall.Kind.CHAT,
+                "llm.language": request.language,
+            },
+            parent_span=None,
+        ) as span:
+            outcome = "error"
+            try:
+                async with chat_agent.run_stream(
+                    request.question,
+                    message_history=chat_history(request),
+                    instructions=chat_instructions(request),
+                    model=chat_model(request),
+                ) as run:
+                    async for piece in run.stream_text(delta=True, debounce_by=None):
+                        yield piece
+                    done = Done(
+                        input_tokens=run.usage.input_tokens,
+                        output_tokens=run.usage.output_tokens,
+                    )
+                await sync_to_async(record_usage)(call, done)
+                outcome = "answer"
+                yield done
+            finally:
+                span.set_attribute("llm.outcome", outcome)

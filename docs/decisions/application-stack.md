@@ -50,15 +50,19 @@ mobile app may be added later without replacing the backend.
   not without `unsafe-eval`. The CSP does not stop injected `hx-get` or
   `hx-post` attributes; removing them is the sanitizer's job.
 - **Testing:** pytest, pytest-django, pytest-playwright, factory_boy.
-- **Error monitoring:** Sentry reports unhandled Django errors so failures can
+- **Error and LLM monitoring:** Sentry reports unhandled Django errors and,
+  when `SENTRY_LLM_TRACES_SAMPLE_RATE` is above `0`, traces LLM calls
+  (`llm.generation` and `llm.chat`) so failures, latency, and token usage can
   be diagnosed after deployment. `SENTRY_DSN` enables reporting; without it no
-  events are sent. `SENTRY_ENVIRONMENT` labels events. Exclude credentials,
-  share tokens, and user content (including prompts and recipes) from reports,
-  and do not let Sentry infer user identity or IP addresses. Browser errors
-  are not reported: the UI is server-rendered with little own JavaScript, and
-  failed htmx requests already show up as server errors. A browser SDK would
-  add a bundler, a script on every page, and a direct connection from the
-  visitor's device to Sentry for little gain.
+  events or traces are sent. `SENTRY_ENVIRONMENT` labels events. Regular HTTP
+  requests are not traced so Sentry quota stays focused on LLM calls. Exclude
+  credentials, share tokens, CLI arguments, and user content (including prompts
+  and recipes, with `gen_ai` inputs and outputs off) from both errors and
+  spans, and do not let Sentry infer user identity or IP addresses. Browser
+  errors are not reported: the UI is server-rendered with little own
+  JavaScript, and failed htmx requests already show up as server errors. A
+  browser SDK would add a bundler, a script on every page, and a direct
+  connection from the visitor's device to Sentry for little gain.
 - **Code checks:** ruff (lint and format) for Python and djLint for templates,
   run as pre-commit hooks; CI runs the same hooks.
 - **Deployment:** Docker Compose locally and in production; production joins
