@@ -13,7 +13,7 @@ from pathlib import Path
 
 from django.contrib.postgres.search import TrigramWordSimilarity
 from django.db import transaction
-from django.db.models import BooleanField, ExpressionWrapper, F, Q
+from django.db.models import BooleanField, ExpressionWrapper, F, Q, Value
 from django.db.models.functions import Length, Lower
 
 from pantry.models import Ingredient, name_field
@@ -57,8 +57,9 @@ def search(query: str, language: str | None, exclude: Collection[str] = ()) -> l
     Matches contain the query; from MIN_FUZZY_LENGTH characters, trigram word
     similarity also matches typos. Ranking: name starts with the query, then
     a word in it does, then similarity, then raw foods, then shorter names.
-    `exclude` holds lowercase names to leave out (already in the list); the
-    query itself is left out too, because the picker offers it as typed.
+    `exclude` holds names lowercased by the database (`services.item_names`)
+    to leave out (already in the list); the query itself is left out too,
+    because the picker offers it as typed.
     Each result carries `display_name`.
     """
     query = normalize(query)
@@ -71,7 +72,8 @@ def search(query: str, language: str | None, exclude: Collection[str] = ()) -> l
         match |= Q(**{f"{field}__trigram_word_similar": query})
     return list(
         Ingredient.objects.annotate(lower_name=Lower(field))
-        .exclude(lower_name__in=[*exclude, query.lower()])
+        .exclude(lower_name__in=exclude)
+        .exclude(lower_name=Lower(Value(query)))
         .filter(match)
         .annotate(
             display_name=F(field),

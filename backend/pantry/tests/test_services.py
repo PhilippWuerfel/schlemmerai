@@ -30,6 +30,14 @@ def test_lists_are_owner_scoped_and_ignore_case(model):
     assert names(model, other) == ["Käse"]
 
 
+@pytest.mark.parametrize("model", [PantryItem, ExcludedIngredient])
+def test_lists_are_alphabetical_ignoring_case(model):
+    user = UserFactory()
+    for name in ["zwiebel", "Butter", "Äpfel", "apfelsaft"]:
+        services.add_item(model, user, name)
+    assert names(model, user) == ["Äpfel", "apfelsaft", "Butter", "zwiebel"]
+
+
 def test_pantry_and_exclusions_are_separate():
     user = UserFactory()
     services.add_item(PantryItem, user, "Käse")
@@ -39,8 +47,8 @@ def test_pantry_and_exclusions_are_separate():
 @pytest.mark.parametrize(
     "language, starters",
     [
-        ("de", ["Salz", "Zucker", "Wasser", "Pflanzenöl"]),
-        ("en", ["Salt", "Sugar", "Water", "Vegetable oil"]),
+        ("de", ["Pflanzenöl", "Salz", "Wasser", "Zucker"]),
+        ("en", ["Salt", "Sugar", "Vegetable oil", "Water"]),
     ],
 )
 def test_seed_starter_pantry_uses_the_users_language_once(language, starters):

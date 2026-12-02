@@ -19,9 +19,13 @@ picker with its suggestions that both lists use.
   items: they count toward the total, can be removed, and stay absent until
   the user adds them again.
 - The pantry and the excluded ingredients are separate per-user lists. Each
-  name appears at most once per list, ignoring case; adding it again changes
-  nothing. Items are shown in the order they were added, with a count.
-  Removing an item touches only the signed-in user's list.
+  name appears at most once per list, ignoring case: two names are the same
+  when they are equal once lowercased ("Salz" and "SALZ", but not "Maß" and
+  "MASS"); adding it again changes nothing. Items are shown in alphabetical
+  order, ignoring case, and the number of items is shown with the list.
+  Each item stays on one line; a name too long for it is cut off with "…",
+  and the full name shows on hover. Removing an item touches only the
+  signed-in user's list.
 - Excluded ingredients are a cooking preference: a card in the settings from
   the `lg` breakpoint, and a screen of their own below it (the settings row
   shows the count).
@@ -55,7 +59,9 @@ picker with its suggestions that both lists use.
 
 ## Evidence
 
-- `backend/pantry/tests/test_catalog.py`, `test_services.py`, `test_views.py`.
+- `backend/pantry/tests/test_catalog.py`, `test_services.py`, `test_views.py`,
+  `test_properties.py` (property-based: a name appears once ignoring case;
+  the picker says "already in the list" exactly when adding changes nothing).
 - `backend/accounts/tests/test_views.py`: signup seeds the starters.
 - `backend/tests/e2e/test_pantry.py`: pantry on desktop and phone (typed
   text, suggestion by click and by arrow keys), excluded ingredients in the

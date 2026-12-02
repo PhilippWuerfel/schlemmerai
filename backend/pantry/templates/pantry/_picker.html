@@ -15,15 +15,16 @@
 {% partialdef items %}
   <ul id="{{ picker.kind }}-items" class="flex flex-wrap gap-2">
     {% for item in picker.items %}
-      <li class="badge badge-lg badge-outline gap-1 pr-1 font-normal">
-        {{ item.name }}
+      <li class="badge badge-lg badge-outline gap-1 pr-1 font-normal max-w-full"
+          title="{{ item.name }}">
+        <span class="truncate">{{ item.name }}</span>
         <form hx-post="{% url picker.remove_url item.id %}"
               hx-target="#{{ picker.kind }}-items"
               hx-swap="outerHTML"
               class="contents">
           {% csrf_token %}
           <button type="submit"
-                  class="btn btn-ghost btn-xs btn-circle size-5 min-h-0"
+                  class="btn btn-ghost btn-xs btn-circle size-5 min-h-0 shrink-0"
                   aria-label="{% blocktranslate with name=item.name %}Remove {{ name }}{% endblocktranslate %}">
             {% include "ui/icon.html" with name="x" class="size-3" %}
           </button>
