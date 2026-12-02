@@ -84,6 +84,12 @@ def stored_and_typed(draw):
 
 
 @db_settings
+# Python and Postgres lowercase these differently; random search rarely
+# finds them. "İ" is "i̇" (i + combining dot) in Python, "i" in Postgres;
+# Python lowercases a word-final "Σ" to "ς", Postgres to "σ".
+@example(pair=("İ", "i̇"), kind="pantry")
+@example(pair=("İ", "i"), kind="pantry")
+@example(pair=("ΑΣ", "ασ"), kind="pantry")
 @given(pair=stored_and_typed(), kind=st.sampled_from(["pantry", "excluded"]))
 def test_the_picker_says_already_in_the_list_exactly_when_adding_changes_nothing(pair, kind):
     # Two parts answer "is this name already in the list?": the search view

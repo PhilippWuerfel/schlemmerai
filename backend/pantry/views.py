@@ -85,12 +85,13 @@ def excluded_view(request: HttpRequest) -> HttpResponse:
 def search_view(request: HttpRequest, kind: str) -> HttpResponse:
     picker = PICKERS[kind]
     query = catalog.normalize(request.GET.get("name", ""))
-    exclude = services.item_names(picker.model, request.user)
-    duplicate = picker.duplicate_text % {"name": query} if query.lower() in exclude else None
+    is_duplicate = services.contains(picker.model, request.user, query)
     context = {
         "query": query,
-        "duplicate": duplicate,
-        "results": catalog.search(query, get_language(), exclude),
+        "duplicate": picker.duplicate_text % {"name": query} if is_duplicate else None,
+        "results": catalog.search(
+            query, get_language(), services.item_names(picker.model, request.user)
+        ),
     }
     return render(request, "pantry/_picker.html#results", context)
 

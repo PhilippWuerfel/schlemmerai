@@ -8,7 +8,7 @@ the owner in the query itself.
 import uuid
 
 from django.db import IntegrityError, transaction
-from django.db.models import QuerySet
+from django.db.models import QuerySet, Value
 from django.db.models.functions import Lower
 from django.utils import translation
 
@@ -27,6 +27,21 @@ def list_items(model: IngredientList, user: User) -> QuerySet:
 def item_names(model: IngredientList, user: User) -> set[str]:
     """The lowercase names in the user's list (to leave out of suggestions)."""
     return {name.lower() for name in list_items(model, user).values_list("name", flat=True)}
+
+
+def contains(model: IngredientList, user: User, name: str) -> bool:
+    """Whether adding the name would change nothing.
+
+    Asks the database with the unique constraint's own expression: Python's
+    lower() differs on a few characters ("İ", a word-final "Σ"), and Django's
+    iexact compares uppercase, which differs too ("ı" and "i").
+    """
+    return (
+        model.objects.filter(user=user)
+        .alias(lower_name=Lower("name"))
+        .filter(lower_name=Lower(Value(name)))
+        .exists()
+    )
 
 
 def add_item(model: IngredientList, user: User, name: str) -> bool:
