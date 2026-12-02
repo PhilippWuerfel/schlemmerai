@@ -34,12 +34,11 @@ tooling, and delete a line once it no longer changes what an agent does.
 - Work in the primary checkout on a new branch from freshly fetched
   `origin/main`. For larger tasks, propose isolated subtasks in
   `.worktrees/<task>/` branched from the task branch; bring finished subtasks
-  in uncommitted with `git merge --squash`, then remove the worktree. Worktrees
-  isolate checkout and branch state. Where the project runs its services per
-  worktree (see Commands), start them with the project's worktree setup, run
-  checks in the worktree, and remove its services and data with the project's
-  worktree teardown before removing it; otherwise run only checks there that
-  need neither, and run app and UI checks in the primary checkout.
+  in uncommitted with `git merge --squash`, then remove the worktree. Each
+  worktree has its own services and data: start them with the project's
+  worktree setup, run all checks in the worktree, and remove them with the
+  project's worktree teardown before removing the worktree. Read-only reference
+  data stays in the primary checkout and is shared, not copied.
 
 <!-- Add owner preferences only after a real correction made them necessary. -->
 
