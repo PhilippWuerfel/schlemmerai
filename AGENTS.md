@@ -35,8 +35,10 @@ tooling, and delete a line once it no longer changes what an agent does.
   `origin/main`. For larger tasks, propose isolated subtasks in
   `.worktrees/<task>/` branched from the task branch; bring finished subtasks
   in uncommitted with `git merge --squash`, then remove the worktree. Worktrees
-  isolate checkout and branch state, not services or data: run only checks
-  there that need neither, and run app and UI checks in the primary checkout.
+  isolate checkout and branch state. Where the project runs its services per
+  worktree (see Commands), run checks in the worktree and remove its services
+  and data before removing it; otherwise run only checks there that need
+  neither, and run app and UI checks in the primary checkout.
 
 <!-- Add owner preferences only after a real correction made them necessary. -->
 
@@ -48,6 +50,12 @@ tooling, and delete a line once it no longer changes what an agent does.
   ingredient suggestions with `... manage.py load_ingredients`.
 - Tests: `docker compose run --rm --build test` (pass pytest arguments after
   `test`, e.g. `... test pytest accounts`).
+- Each checkout is its own Compose project, named after its directory, with
+  its own database, data, and images (the primary checkout's is
+  `schlemmerai`). Run a second app with `WEB_PORT=8001 docker compose up`.
+  Before removing a worktree, run
+  `docker compose --profile test down --volumes --rmi local` in it; never in
+  the primary checkout, where it deletes the dev database.
 - Code checks: `cd backend && uv run pre-commit run --all-files`; install the
   hooks once with `uv run pre-commit install`.
 - Host-side Python commands need the variables from `compose.yaml`; prefer
