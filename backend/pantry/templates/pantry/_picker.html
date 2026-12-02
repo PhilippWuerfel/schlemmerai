@@ -48,6 +48,8 @@
         data-picker-add
         class="group {% if picker.compact %}relative{% else %}fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 px-3 py-2 border-t border-base-300 bg-base-100 lg:relative lg:inset-auto lg:bottom-auto lg:z-auto lg:p-0 lg:border-0 lg:bg-transparent{% endif %}">
     {% csrf_token %}
+    {# The form's default button: Enter submits the field as typed, never a suggestion. #}
+    <button type="submit" hidden></button>
     <label class="input w-full{% if picker.compact %} input-sm sm:w-72{% else %} max-lg:rounded-full{% endif %}">
       {% include "ui/icon.html" with name=picker.icon class="size-4 text-subtle" %}
       <input type="search"
@@ -72,10 +74,10 @@
 {% endpartialdef %}
 {% partialdef results %}
   {% if duplicate %}
-    {# Already in the list: no button; Enter adds nothing (the add view answers 204). #}
+    {# Already in the list: no button; Enter submits it anyway and the add view answers 204. #}
     <li class="px-3 py-1.5 max-lg:py-3 text-muted">{{ duplicate }}</li>
   {% elif query %}
-    {# No name: submits the field as typed. As the form's default button, Enter does the same. #}
+    {# No name: submits the field as typed, like Enter does. #}
     <li>
       <button type="submit" class="justify-between max-lg:py-3 bg-base-200">
         <span>{% blocktranslate with name=query %}Add “{{ name }}”{% endblocktranslate %}</span>
