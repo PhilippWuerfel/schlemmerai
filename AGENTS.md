@@ -36,8 +36,8 @@ tooling, and delete a line once it no longer changes what an agent does.
   `.worktrees/<task>/` branched from the task branch; bring finished subtasks
   in uncommitted with `git merge --squash`, then remove the worktree. Worktrees
   isolate checkout and branch state. Where the project runs its services per
-  worktree (see Commands), run checks in the worktree, and run
-  `scripts/worktree-teardown.sh` there to remove its services and data before
+  worktree (see Commands), run checks in the worktree, and run the project's
+  worktree teardown (see Commands) to remove its services and data before
   removing it; otherwise run only checks there that need neither, and run app
   and UI checks in the primary checkout.
 
