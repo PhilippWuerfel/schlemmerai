@@ -1,8 +1,5 @@
 # AGENTS.md
 
-<!-- Replace this comment with one short paragraph: what the project is, who
-maintains it, and the constraints that shape every change. -->
-
 This file holds only what the code does not show; prefer enforcing a rule with
 tooling, and delete a line once it no longer changes what an agent does.
 
@@ -15,8 +12,6 @@ tooling, and delete a line once it no longer changes what an agent does.
 - Change behavior or boundaries in a way that conflicts with a specification,
   `docs/architecture.md`, or an accepted decision.
 - Depart from an approved active plan.
-
-<!-- Add project-specific approval boundaries here. -->
 
 ## Working Preferences
 
@@ -39,8 +34,6 @@ tooling, and delete a line once it no longer changes what an agent does.
   worktree setup, run all checks in the worktree, and remove them with the
   project's worktree teardown before removing the worktree. Read-only reference
   data stays in the primary checkout and is shared, not copied.
-
-<!-- Add owner preferences only after a real correction made them necessary. -->
 
 ## Commands
 
@@ -65,15 +58,6 @@ tooling, and delete a line once it no longer changes what an agent does.
   `backend/scripts/check_translations.sh` (updates
   `backend/locale/de/LC_MESSAGES/django.po`; needs gettext on the host), fill
   in the German `msgstr` entries, and run it again until it passes.
-
-<!-- List the few entry-point commands: full check, single test, build, run.
-Point to the project tooling for the rest. -->
-
-## Invariants The Code Does Not Show
-
-<!-- List constraints an agent cannot derive from the code: data conventions,
-generated or vendored paths that must not be edited, intent where two patterns
-coexist, and security boundaries that must hold. -->
 
 ## Read When Relevant
 
