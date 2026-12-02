@@ -25,8 +25,11 @@ def list_items(model: IngredientList, user: User) -> QuerySet:
 
 
 def item_names(model: IngredientList, user: User) -> set[str]:
-    """The lowercase names in the user's list (to leave out of suggestions)."""
-    return {name.lower() for name in list_items(model, user).values_list("name", flat=True)}
+    """The lowercase names in the user's list (to leave out of suggestions).
+
+    Lowercased by the database, as the unique constraint does (see contains).
+    """
+    return set(model.objects.filter(user=user).values_list(Lower("name"), flat=True))
 
 
 def contains(model: IngredientList, user: User, name: str) -> bool:
