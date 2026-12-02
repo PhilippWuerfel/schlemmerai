@@ -75,7 +75,9 @@ def test_pantry_starts_with_the_basics(page: Page, live_server, csp_violations, 
     # A name already in the list is pointed out; Enter keeps the field as typed.
     search.fill("salz")
     expect(page.locator("#pantry-results")).to_contain_text("„salz“ ist schon im Vorrat.")
-    search.press("Enter")
+    with page.expect_response(lambda r: r.url.endswith("/add/")) as response:
+        search.press("Enter")
+    assert response.value.status == 204
     expect(search).to_have_value("salz")
     expect(count).to_have_text("6 Zutaten")
 
