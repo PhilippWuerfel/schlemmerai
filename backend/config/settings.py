@@ -202,10 +202,11 @@ AI_CHAT_MODEL = env("AI_CHAT_MODEL", "anthropic:claude-haiku-5-5")
 AI_DAILY_LIMIT = int(env("AI_DAILY_LIMIT", "30"))  # LLM calls per user and day
 os.environ.setdefault("PYDANTIC_AI_NO_BANNER", "1")  # its console banner advertises Logfire
 
-# Server error monitoring: without a DSN no events are sent.
+# Server error monitoring and LLM-only tracing: without a DSN no events are sent.
 SENTRY_DSN = env("SENTRY_DSN", "")
 SENTRY_ENVIRONMENT = env("SENTRY_ENVIRONMENT", "development")
-init_sentry(SENTRY_DSN, SENTRY_ENVIRONMENT)
+SENTRY_LLM_TRACES_SAMPLE_RATE = float(env("SENTRY_LLM_TRACES_SAMPLE_RATE", "0"))
+init_sentry(SENTRY_DSN, SENTRY_ENVIRONMENT, SENTRY_LLM_TRACES_SAMPLE_RATE)
 
 
 # Strict CSP: no inline scripts, styles, or event handlers (and so no hx-on).

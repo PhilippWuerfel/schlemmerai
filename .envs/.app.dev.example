@@ -11,9 +11,10 @@
 # POSTGRES_USER=schlemmerai
 # POSTGRES_PASSWORD=
 
-# Server error reporting (Sentry); unset sends no events.
+# Server error reporting and optional LLM-only tracing (Sentry); unset sends no events.
 # SENTRY_DSN=https://PUBLIC_KEY@oORG_ID.ingest.sentry.io/PROJECT_ID
 # SENTRY_ENVIRONMENT=production
+# SENTRY_LLM_TRACES_SAMPLE_RATE=0.0
 
 # AI cooking companion (optional — fake model when the key is unset)
 # ANTHROPIC_API_KEY=sk-ant-...

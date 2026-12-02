@@ -52,9 +52,9 @@
     Anthropic privacy policy: <a href="https://www.anthropic.com/legal/privacy"
                                  rel="noopener">anthropic.com/legal/privacy</a>
   </p>
-  <h2>10. Error reports (Sentry)</h2>
+  <h2>10. Error reports and AI telemetry (Sentry)</h2>
   <p>
-    If an unexpected error occurs on the server, we send an error report to Sentry (Functional Software, Inc., USA) so we can find and fix it. The report contains the error message, the stack trace, the requested address without query parameters (share links masked), the request method, a few technical headers, and the environment. It contains no cookies, no form or chat content, no IP address, and no account identifier. Sentry processes the data on our behalf (Art. 28 GDPR) and stores it in the EU (Germany). Because Sentry is a US company, access from the USA cannot be ruled out; for this, the EU standard contractual clauses apply. Legal basis: Art. 6(1)(f) GDPR (legitimate interest in error-free operation).
+    If an unexpected error occurs on the server, we send an error report to Sentry (Functional Software, Inc., USA) so we can find and fix it. The report contains the error message, the stack trace, the requested address without query parameters (share links masked), the request method, a few technical headers, and the environment. When AI performance monitoring is enabled, we also send technical metadata for AI requests (model name, duration, token counts, language, mode, and outcome status). Neither error reports nor AI telemetry contain cookies, prompts, pantry items, recipes, form or chat content, IP addresses, or account identifiers. Sentry processes the data on our behalf (Art. 28 GDPR) and stores it in the EU (Germany). Because Sentry is a US company, access from the USA cannot be ruled out; for this, the EU standard contractual clauses apply. Legal basis: Art. 6(1)(f) GDPR (legitimate interest in error-free, reliable operation).
   </p>
   <p>
     More information: <a href="https://sentry.io/privacy/" rel="noopener">sentry.io/privacy</a>

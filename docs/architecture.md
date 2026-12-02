@@ -126,9 +126,13 @@ provider (Anthropic). The MVP scope is in
   against the hard constraints and yielded once the next one starts (the
   last when the output is validated) → the batch ends with the insufficient
   pantry message or the token usage, which is stored on the `LlmCall`.
-- **Error report:** unhandled server exceptions go through the Sentry Django
-  integration and `before_send` when `SENTRY_DSN` is set. Browser errors are
-  not reported.
+- **Error report and LLM tracing:** unhandled server exceptions go through the
+  Sentry Django integration and `before_send` when `SENTRY_DSN` is set. When
+  `SENTRY_LLM_TRACES_SAMPLE_RATE` is above `0`, `stream_generation` and
+  `stream_answer` also emit independent LLM root spans (`llm.generation`,
+  `llm.chat`) with Pydantic AI `gen_ai` child spans scrubbed by
+  `before_send_span`; ordinary HTTP requests are not sampled. Browser errors
+  are not reported.
 
 ## Deployment and Operations
 
@@ -161,10 +165,13 @@ provider (Anthropic). The MVP scope is in
   prefixes chooses from Accept-Language; `UserLanguageMiddleware` then
   activates a signed-in user's saved language. Templates mark text for
   translation.
-- **Error reporting:** Sentry's `data_collection` turns off user identity, IP
-  inference, cookies, headers (except an allowlist), bodies, query strings,
-  and stack-frame variables; `before_send` replaces `/r/<token>` in URLs with
-  `/r/[token]`.
+- **Error and LLM monitoring:** Sentry's `data_collection` turns off user
+  identity, IP inference, cookies, headers (except an allowlist), bodies, query
+  strings, stack-frame variables, and `gen_ai` inputs and outputs;
+  `before_send` and `before_send_span` replace `/r/<token>` in URLs with
+  `/r/[token]` and drop raw query strings and CLI arguments. `AnthropicIntegration`
+  is disabled so `PydanticAIIntegration` is the single provider-agnostic source
+  of `gen_ai` spans.
 
 ## External Dependencies
 
