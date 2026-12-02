@@ -135,7 +135,9 @@ provider (Anthropic). The MVP scope is in
 - Development: `docker compose up` runs PostgreSQL 18, the app with uvicorn
   `--reload` on `127.0.0.1:8000` (migrations run on start), and the asset
   watcher. Local secrets go in `.envs/.app.dev` (see
-  `.envs/.app.dev.example`).
+  `.envs/.app.dev.example`). Each checkout, Git worktrees included, is its
+  own Compose project named after its directory, so parallel checkouts share
+  no containers, data, or image tags; `WEB_PORT` moves the app's host port.
 - Tests: `docker compose run --rm --build test` builds a self-contained image
   with Chromium and runs pytest against the Compose database. The same command
   runs in the `pre-push` hook and in CI (`.github/workflows/ci.yml`), which
