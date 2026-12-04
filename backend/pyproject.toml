@@ -30,7 +30,7 @@ DJANGO_SETTINGS_MODULE = "config.settings"
 addopts = "--strict-markers --browser chromium"
 python_files = ["test_*.py"]
 testpaths = ["."]
-norecursedirs = [".venv", "node_modules", "static", "staticfiles"]
+norecursedirs = [".venv", "node_modules", "static", "staticfiles", ".hypothesis"]
 
 [tool.ruff]
 line-length = 100

@@ -76,6 +76,10 @@ Plus a plain unit test: the number shown with a list matches its items.
    warning) and the command to `AGENTS.md`.
    Verification: the deep run reports the larger example count in
    `--hypothesis-show-statistics`.
+   Done: the state machine takes a quarter of the profile's examples and the
+   profile's step count. The deep run of `pantry` reports 1000 examples for
+   both `@given` tests and runs the state machine 250 times: 41 passed in
+   4 min 17 s. The full suite on `ci`: 99 passed in 46 s.
 
 ## Risks And Open Questions
 
@@ -86,8 +90,8 @@ Plus a plain unit test: the number shown with a list matches its items.
 
 ## Completion Criteria
 
-- [ ] Properties 1-5 hold in a deep run, and the count test passes.
-- [ ] A deliberately broken remove is caught by the stateful test.
-- [ ] The full suite is faster than before step 1, measured.
-- [ ] `docs/specs/pantry.md` Evidence and `AGENTS.md` Commands are updated.
-- [ ] Required verification passes.
+- [x] Properties 1-5 hold in a deep run, and the count test passes.
+- [x] A deliberately broken remove is caught by the stateful test.
+- [x] The full suite is faster than before step 1, measured.
+- [x] `docs/specs/pantry.md` Evidence and `AGENTS.md` Commands are updated.
+- [x] Required verification passes.

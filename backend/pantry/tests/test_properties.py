@@ -203,5 +203,7 @@ class ListsMachine(RuleBasedStateMachine):
 def test_adding_and_removing_leaves_each_list_as_the_model_says():
     run_state_machine_as_test(
         ListsMachine,
-        settings=settings(deadline=None, max_examples=25, stateful_step_count=30),
+        # Each example is a whole sequence of requests: a quarter of the
+        # profile's examples; the profile sets the steps (backend/conftest.py).
+        settings=settings(deadline=None, max_examples=settings.default.max_examples // 4),
     )
