@@ -89,6 +89,19 @@ def test_add_with_htmx_returns_the_list_and_the_count(client, user, kind, model)
     assert list(model.objects.filter(user=user).values_list("name", flat=True)) == ["Käse"]
 
 
+@pytest.mark.parametrize("kind, model", KINDS)
+def test_the_count_shown_matches_the_items(client, user, kind, model):
+    services.add_item(model, UserFactory(), "Paprika")  # another user's item
+    client.force_login(user)
+    for name in ["Salz", "Pfeffer", "Käse", "SALZ"]:
+        client.post(reverse(f"{kind}_add"), {"name": name}, **HTMX)
+    pepper = model.objects.get(user=user, name="Pfeffer")
+    response = client.post(reverse(f"{kind}_remove", args=[pepper.id]), **HTMX)
+
+    assert [i.name for i in response.context["picker"]["items"]] == ["Käse", "Salz"]
+    assert "2 Zutaten" in response.content.decode()
+
+
 @pytest.mark.parametrize(
     "kind, model, hint",
     [

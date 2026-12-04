@@ -59,7 +59,8 @@ picker with its suggestions that both lists use.
 
 ## Evidence
 
-- `backend/pantry/tests/test_catalog.py`, `test_services.py`, `test_views.py`,
+- `backend/pantry/tests/test_catalog.py`, `test_services.py`, `test_views.py`
+  (the number shown matches the items after adding and removing),
   `test_properties.py` (property-based: a name appears once ignoring case;
   the picker says "already in the list" exactly when adding changes nothing).
 - `backend/accounts/tests/test_views.py`: signup seeds the starters.
