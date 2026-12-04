@@ -10,7 +10,6 @@ in the [knowledge ownership section](../../AGENTS.md#knowledge-ownership).
 | Plan | Date | Status |
 |---|---|---|
 | [MVP](2026-11-25-mvp.md) | 2026-11-25 | In progress |
-| [Property tests for adding and removing](2026-12-02-property-tests.md) | 2026-12-02 | In progress |
 
 ## Lifecycle
 

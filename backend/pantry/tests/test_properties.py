@@ -44,12 +44,15 @@ db_settings = settings(deadline=None)
 
 @db_settings
 @example(name="Maß", variant=str.upper)  # the spec's own counterexample
+# Python lowercases "İ" to "i̇" (i + combining dot), the database to "i".
+@example(name="İ", variant=str.lower)
 @given(name=names, variant=st.sampled_from([str.lower, str.upper, str.swapcase]))
 def test_a_name_appears_once_ignoring_case(name, variant):
-    # The oracle: names are the same when equal once lowercased (the spec). A
-    # few characters do not survive a case round trip ("ß".upper() is "SS",
-    # "µ".upper() is Greek "Μ", which lowercases to "μ"); those names differ.
-    same = variant(name).lower() == name.lower()
+    # The oracle: names are the same when equal once lowercased (the spec), by
+    # the database, whose unique constraint decides. A few characters do not
+    # survive a case round trip ("ß".upper() is "SS", "µ".upper() is Greek
+    # "Μ", which lowercases to "μ"); those names differ.
+    same = db_lower(variant(name)) == db_lower(name)
     # A fresh user per example: the test's database transaction spans all
     # examples, so a shared user would carry items from one to the next.
     user = UserFactory()
