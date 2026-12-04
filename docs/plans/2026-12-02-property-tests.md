@@ -64,6 +64,10 @@ Plus a plain unit test: the number shown with a list matches its items.
    Verification: a deliberately broken view (e.g. removing without the user
    filter) is found and shrunk; then the real code passes. Add the property to
    the Evidence in `docs/specs/pantry.md`.
+   Done: with `remove_item` unfiltered by user, it fails and shrinks to one
+   add and one remove by the other user. 25 examples of up to 30 steps take
+   11.5 s; one run exercised every kind of removal (own, other user, other
+   list, again) and 150 duplicate adds.
 4. Hypothesis profiles in `backend/conftest.py`: `ci` (default, today's
    settings) and `deep` (more examples and steps), chosen with
    `HYPOTHESIS_PROFILE`, e.g.

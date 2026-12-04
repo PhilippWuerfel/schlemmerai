@@ -62,7 +62,10 @@ picker with its suggestions that both lists use.
 - `backend/pantry/tests/test_catalog.py`, `test_services.py`, `test_views.py`
   (the number shown matches the items after adding and removing),
   `test_properties.py` (property-based: a name appears once ignoring case;
-  the picker says "already in the list" exactly when adding changes nothing).
+  the picker says "already in the list" exactly when adding changes nothing;
+  after any sequence of adding and removing by two users, each list holds
+  exactly what a model says, so removing touches only the signed-in user's
+  list of that kind, and only once).
 - `backend/accounts/tests/test_views.py`: signup seeds the starters.
 - `backend/tests/e2e/test_pantry.py`: pantry on desktop and phone (typed
   text, suggestion by click and by arrow keys), excluded ingredients in the

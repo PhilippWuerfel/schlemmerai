@@ -7,15 +7,25 @@ input that breaks it.
 import sys
 
 import pytest
+from django.db import connection
 from django.test import Client
 from django.urls import reverse
 from hypothesis import example, given, settings
 from hypothesis import strategies as st
+from hypothesis.stateful import (
+    Bundle,
+    RuleBasedStateMachine,
+    invariant,
+    multiple,
+    precondition,
+    rule,
+    run_state_machine_as_test,
+)
 
 from accounts.tests.factories import UserFactory
 from pantry import services
 from pantry.catalog import normalize
-from pantry.models import PantryItem
+from pantry.models import ExcludedIngredient, PantryItem
 
 pytestmark = pytest.mark.django_db
 
@@ -105,3 +115,93 @@ def test_the_picker_says_already_in_the_list_exactly_when_adding_changes_nothing
     add = client.post(reverse(f"{kind}_add"), {"name": typed}, HTTP_HX_REQUEST="true")
 
     assert says_duplicate == (add.status_code == 204)
+
+
+MODELS = {"pantry": PantryItem, "excluded": ExcludedIngredient}
+users = st.sampled_from([0, 1])
+kinds = st.sampled_from(list(MODELS))
+
+
+def db_lower(name):
+    """The name lowercased by the database: the unique constraint's judge."""
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT lower(%s)", [name])
+        return cursor.fetchone()[0]
+
+
+def case_variants(name):
+    """The name with each character as is, lowercased, or uppercased."""
+    return (
+        st.tuples(*(st.sampled_from([c, c.lower(), c.upper()]) for c in name))
+        .map(lambda chars: normalize("".join(chars)))
+        .filter(lambda variant: 0 < len(variant) <= 200)  # "ß" -> "SS" lengthens
+    )
+
+
+class ListsMachine(RuleBasedStateMachine):
+    """Two users add and remove through the views; a model says what each list holds.
+
+    The model maps each list, (user, kind), to {item id: name}.
+    """
+
+    items = Bundle("items")  # (owner, kind, id); kept after removal, to remove again
+
+    def __init__(self):
+        super().__init__()
+        # Fresh users per run: all runs share the test's database transaction.
+        self.users = [UserFactory(), UserFactory()]
+        self.clients = []
+        for user in self.users:
+            client = Client()
+            client.force_login(user)
+            self.clients.append(client)
+        self.lists = {(user, kind): {} for user in range(2) for kind in MODELS}
+        self.used = []
+
+    def add(self, user, kind, name):
+        response = self.clients[user].post(
+            reverse(f"{kind}_add"), {"name": name}, HTTP_HX_REQUEST="true"
+        )
+        held = self.lists[user, kind]
+        if db_lower(name) in {db_lower(n) for n in held.values()}:
+            assert response.status_code == 204  # already in the list: no change
+            return multiple()
+        assert response.status_code == 200
+        item = MODELS[kind].objects.get(user=self.users[user], name=name)
+        held[item.id] = name
+        self.used.append(name)
+        return (user, kind, item.id)
+
+    @rule(target=items, user=users, kind=kinds, name=st.one_of(names, tricky_names))
+    def add_fresh(self, user, kind, name):
+        return self.add(user, kind, name)
+
+    @precondition(lambda self: self.used)
+    @rule(target=items, user=users, kind=kinds, data=st.data())
+    def add_case_variant(self, user, kind, data):
+        name = data.draw(st.sampled_from(self.used).flatmap(case_variants), label="name")
+        return self.add(user, kind, name)
+
+    @rule(actor=users, kind=kinds, item=items)
+    def remove(self, actor, kind, item):
+        owner, item_kind, item_id = item
+        response = self.clients[actor].post(
+            reverse(f"{kind}_remove", args=[item_id]), HTTP_HX_REQUEST="true"
+        )
+        assert response.status_code == 200
+        # Only the signed-in user's own list of that kind changes, and only once.
+        if (actor, kind) == (owner, item_kind):
+            self.lists[owner, kind].pop(item_id, None)
+
+    @invariant()
+    def each_list_holds_what_the_model_says(self):
+        for (user, kind), held in self.lists.items():
+            stored = MODELS[kind].objects.filter(user=self.users[user]).values_list("name")
+            assert sorted(name for (name,) in stored) == sorted(held.values()), (user, kind)
+
+
+def test_adding_and_removing_leaves_each_list_as_the_model_says():
+    run_state_machine_as_test(
+        ListsMachine,
+        settings=settings(deadline=None, max_examples=25, stateful_step_count=30),
+    )
