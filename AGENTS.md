@@ -43,7 +43,8 @@ tooling, and delete a line once it no longer changes what an agent does.
   from `backend/accounts/demo.py`; log in as `demo@schlemmerai.test` or, for
   `/admin/`, `admin@schlemmerai.test`, password `demo-password-dev-only`.
 - Tests: `docker compose run --rm --build test` (pass pytest arguments after
-  `test`, e.g. `... test pytest accounts`).
+  `test`, e.g. `... test pytest accounts`). Deeper property tests:
+  `docker compose run --rm --build -e HYPOTHESIS_PROFILE=deep test pytest pantry`.
 - Each checkout is its own Compose project, named after its directory, with
   its own database, data, and images (the primary checkout's is
   `schlemmerai`). Run a second app with `WEB_PORT=8001 docker compose up`.
