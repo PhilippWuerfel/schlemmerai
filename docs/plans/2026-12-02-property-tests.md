@@ -50,6 +50,8 @@ Plus a plain unit test: the number shown with a list matches its items.
    fixture would trip Hypothesis' health check). Production is unaffected.
    Verification: time the full suite before and after;
    `docker compose run --rm --build test` passes.
+   Done: 96 tests pass; pytest 122 s before, 35 s after (wall clock 126 s,
+   39 s; second of two runs each, `--durations=15`).
 2. Unit test for the count: after adding names (one of them twice, in another
    case) and removing one, the number shown matches the items.
    Verification: the test fails against a deliberately wrong count.
