@@ -1,3 +1,5 @@
+import re
+
 import pytest
 from django.urls import reverse
 
@@ -20,6 +22,15 @@ def user():
 def item(model, user, name):
     services.add_item(model, user, name)
     return model.objects.get(user=user, name=name)
+
+
+def count_text(response, kind):
+    """The text of the list's count element, whitespace collapsed."""
+    match = re.search(
+        rf'<span id="{kind}-count"[^>]*>(.*?)</span>', response.content.decode(), re.DOTALL
+    )
+    assert match, f"no {kind}-count element"
+    return " ".join(match.group(1).split())
 
 
 @pytest.mark.parametrize(
@@ -87,6 +98,22 @@ def test_add_with_htmx_returns_the_list_and_the_count(client, user, kind, model)
     assert f'id="{kind}-items"' in content and "Käse" in content
     assert f'id="{kind}-count"' in content and 'hx-swap-oob="true"' in content
     assert list(model.objects.filter(user=user).values_list("name", flat=True)) == ["Käse"]
+
+
+@pytest.mark.parametrize("kind, model", KINDS)
+def test_the_count_shown_matches_the_items(client, user, kind, model):
+    services.add_item(model, UserFactory(), "Paprika")  # another user's item
+    client.force_login(user)
+    for name in ["Salz", "Pfeffer", "SALZ"]:
+        client.post(reverse(f"{kind}_add"), {"name": name}, **HTMX)
+    added = client.post(reverse(f"{kind}_add"), {"name": "Käse"}, **HTMX)
+    assert count_text(added, kind) == "3 Zutaten"
+
+    pepper = model.objects.get(user=user, name="Pfeffer")
+    removed = client.post(reverse(f"{kind}_remove", args=[pepper.id]), **HTMX)
+
+    assert [i.name for i in removed.context["picker"]["items"]] == ["Käse", "Salz"]
+    assert count_text(removed, kind) == "2 Zutaten"
 
 
 @pytest.mark.parametrize(
