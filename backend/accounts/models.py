@@ -43,7 +43,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     date_joined = models.DateTimeField(_("date joined"), default=timezone.now)
 
     language = models.CharField(
-        _("language"), max_length=8, choices=settings.LANGUAGES, default="de"
+        _("language"), max_length=8, choices=settings.LANGUAGES, default="en"
     )
     default_servings = models.PositiveSmallIntegerField(
         _("default servings"),

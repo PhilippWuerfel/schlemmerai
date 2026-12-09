@@ -140,7 +140,7 @@ def test_invalid_preferences_are_not_saved(client, data):
 
 
 def test_language_change_refreshes_page_for_htmx(client):
-    client.force_login(UserFactory())
+    client.force_login(UserFactory(language="de"))
     response = client.post(reverse("settings"), {"language": "en"}, HTTP_HX_REQUEST="true")
     assert response["HX-Refresh"] == "true"
 
@@ -158,7 +158,7 @@ def test_anonymous_visitors_follow_accept_language(client):
     other = client.get(reverse("account_login"), HTTP_ACCEPT_LANGUAGE="fr")
     assert b'<html lang="de">' in german.content
     assert b'<html lang="en">' in english.content
-    assert b'<html lang="de">' in other.content
+    assert b'<html lang="en">' in other.content
 
 
 def test_delete_account_needs_correct_password(client):
