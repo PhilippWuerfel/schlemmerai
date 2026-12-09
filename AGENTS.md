@@ -25,6 +25,9 @@ tooling, and delete a line once it no longer changes what an agent does.
   alone does not justify work. Avoid broad audits without a concrete reason.
 - Match test scope to risk. Never weaken or skip checks, or rerun them until
   they pass; an unrun required check is missing evidence, not a pass.
+- Consider property-based tests when a rule must hold across many inputs or
+  operation sequences and violations can be checked reliably. Use example-based
+  tests for specific scenarios and known regressions.
 - Update the governing specification, architecture section, or decision in the
   same pull request as the behavior.
 - Give each pull request its own branch from freshly fetched `origin/main`, or
