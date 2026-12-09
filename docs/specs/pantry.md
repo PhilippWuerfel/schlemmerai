@@ -13,11 +13,13 @@ Tests are named relative to `backend/`.
 
 - Both lists hold free-text names: what the user typed, or a suggestion they
   picked. Names are stored as entered (whitespace collapsed, up to 200
-  characters). The pantry holds names only, no quantities. Test:
+  characters) and are not translated when the language changes. The pantry
+  holds names only, no quantities. Test:
   `pantry/tests/test_views.py::test_add_with_htmx_returns_the_list_and_the_count`,
   `::test_add_prefers_the_clicked_suggestion`,
-  `::test_add_ignores_empty_and_too_long_names`
-- Names are not translated when the language changes.
+  `::test_add_collapses_whitespace_and_keeps_up_to_200_characters`,
+  `::test_add_ignores_empty_and_too_long_names`,
+  `::test_names_keep_their_language_when_the_language_changes`
 - Every new account starts with four pantry items, added once at
   registration in the chosen language: salt, sugar, water, and vegetable oil
   (`pantry/basics.py`). They are ordinary
@@ -49,21 +51,22 @@ Tests are named relative to `backend/`.
   `tests/e2e/test_pantry.py::test_excluded_ingredients_in_the_settings_card`,
   `::test_excluded_ingredients_on_phone_have_their_own_screen`
 - The picker first offers the typed text ("Add “…”"), then from 2
-  characters suggestions in the UI language (German or English) that
+  characters up to 8 suggestions in the UI language (German or English) that
   are not already in the list and differ from the typed text. Matches contain
   the query; from 4 characters, trigram word similarity also matches typos.
-  Order: name starts with the query, then a word in it does, then
-  similarity. Test:
+  Order: name starts with the query, a word in it does, similarity, raw foods
+  first, shorter names first. Desktop shows the food group next to each
+  suggestion. Test:
   `pantry/tests/test_catalog.py::test_search_ranks_prefix_then_word_start_then_infix`,
   `::test_search_uses_the_ui_language`,
   `::test_search_tolerates_typos_from_four_characters`,
   `::test_search_needs_two_characters`,
   `::test_search_leaves_out_excluded_names_and_the_query_itself`,
   `::test_search_treats_the_query_as_text_not_a_pattern`,
-  `pantry/tests/test_views.py::test_search_offers_the_typed_text_then_suggestions_in_the_ui_language`
-- The picker shows up to 8 suggestions; after similarity, raw foods come
-  first, then shorter names. Desktop shows the food group next to each
-  suggestion.
+  `::test_search_offers_at_most_eight_suggestions`,
+  `::test_search_puts_raw_foods_then_shorter_names_first_when_otherwise_equal`,
+  `pantry/tests/test_views.py::test_search_offers_the_typed_text_then_suggestions_in_the_ui_language`,
+  `tests/e2e/test_pantry.py::test_picker_shows_the_food_group_on_desktop_only`
 - Enter adds the text as typed. A click on a suggestion, or the arrow keys
   and Enter, adds that suggestion. The field then empties for the next
   ingredient. Test:
@@ -76,7 +79,8 @@ Tests are named relative to `backend/`.
   `::test_add_of_a_name_already_in_the_list_changes_nothing`,
   `tests/e2e/test_pantry.py::test_pantry_starts_with_the_basics`
 - On phones the search field sits above the tab bar and the options open
-  upward with the typed text next to the field.
+  upward with the typed text next to the field. Test:
+  `tests/e2e/test_pantry.py::test_picker_on_phone_sits_above_the_tab_bar_and_opens_upward`
 - Deleting the account deletes both lists. Test:
   `pantry/tests/test_services.py::test_deleting_the_user_deletes_their_lists`
 
@@ -91,7 +95,8 @@ Tests are named relative to `backend/`.
   `pantry/tests/test_catalog.py::test_the_command_replaces_all_entries_with_the_committed_file`,
   `pantry/tests/test_views.py::test_search_offers_only_the_typed_text_without_matches`
 - Contains data from the Bundeslebensmittelschlüssel 4.0, © Max
-  Rubner-Institut, CC BY 4.0; the about page carries this credit.
+  Rubner-Institut, CC BY 4.0; the about page carries this credit. Test:
+  `pantry/tests/test_views.py::test_the_about_page_credits_the_suggestion_data`
 
 ## Related Documentation
 
