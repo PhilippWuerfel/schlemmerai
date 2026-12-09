@@ -11,22 +11,23 @@ language of the UI, and account deletion.
 
 Tests are named relative to `backend/`.
 
-- Anyone can register with an email address. There is no username; the
-  email is unique regardless of case. Test:
+- Anyone can register with an email address and a password of at least 10
+  characters. There is no username; the email is unique regardless of case.
+  Test:
+  `accounts/tests/test_views.py::test_signup_stores_chosen_preferences_and_sends_confirmation`,
+  `::test_signup_needs_a_password_of_at_least_ten_characters`,
   `accounts/tests/test_models.py::test_user_has_uuid_primary_key_and_no_username`,
   `::test_email_is_unique_regardless_of_case`
-- The password has at least 10 characters.
 - After registration the user is signed in at once, gets a confirmation mail,
   and sees a "check your inbox" page. The account counts as verified once a
   confirmation link was used. Unverified users see a banner with a resend
-  button on the cook page. Test:
+  button on the cook page and an "unconfirmed" badge in the settings. Test:
   `accounts/tests/test_views.py::test_signup_stores_chosen_preferences_and_sends_confirmation`,
   `::test_unverified_banner_on_cook_page`,
   `::test_resend_verification_sends_for_unverified_address`,
   `::test_resend_verification_does_nothing_when_verified`,
+  `::test_settings_mark_an_unconfirmed_address`,
   `tests/e2e/test_accounts.py::test_account_lifecycle_on_desktop`
-- Unverified users see an "unconfirmed" badge in the settings. Resending is
-  rate-limited by allauth and skipped silently when limited.
 - Every page requires sign-in except allauth's sign-in, registration,
   confirmation, and password-reset pages, and the about, imprint, and privacy
   pages. Anonymous requests to other pages redirect to sign-in. Test:
@@ -63,10 +64,11 @@ Tests are named relative to `backend/`.
   `accounts/tests/test_views.py::test_saved_language_overrides_accept_language`,
   `::test_anonymous_visitors_follow_accept_language`,
   `::test_language_change_refreshes_page_for_htmx`
-- Users can reset a forgotten password by mail. Test:
-  `tests/e2e/test_accounts.py::test_account_lifecycle_on_desktop`
 - Users can change their password and their email address (the new address
-  becomes active after confirmation).
+  becomes active after confirmation) and reset a forgotten password by mail.
+  Test: `accounts/tests/test_views.py::test_password_change`,
+  `::test_email_change_takes_effect_after_confirmation`,
+  `tests/e2e/test_accounts.py::test_account_lifecycle_on_desktop`
 - Deleting the account requires the current password. It signs the user out
   and deletes the user and, through cascading foreign keys, all their data,
   including the pantry and the excluded ingredients. Test:

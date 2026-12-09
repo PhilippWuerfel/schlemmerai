@@ -149,3 +149,39 @@ def test_long_names_stay_on_one_line(page: Page, live_server, viewport):
     )
     assert layout["page"] == 0  # no sideways scrolling
     assert len(set(layout["heights"])) == 1  # long names are as tall as short ones
+    label = item.locator("span").first
+    assert label.evaluate("el => getComputedStyle(el).textOverflow") == "ellipsis"
+    assert label.evaluate("el => el.scrollWidth > el.clientWidth")  # cut off
+
+
+def test_picker_shows_the_food_group_on_desktop_only(page: Page, live_server, user):
+    log_in(page, live_server.url, user.email)
+    page.goto(f"{live_server.url}/pantry/")
+    search = page.get_by_role("searchbox", name="Zutat hinzufügen…")
+    group = page.locator("#pantry-results").get_by_text("Gewürze und Würzmittel").first
+
+    page.set_viewport_size(DESKTOP)
+    search.fill("tomatenm")
+    expect(group).to_be_visible()
+
+    page.set_viewport_size(PHONE)
+    expect(group).to_be_hidden()
+
+
+def test_picker_on_phone_sits_above_the_tab_bar_and_opens_upward(page: Page, live_server, user):
+    page.set_viewport_size(PHONE)
+    log_in(page, live_server.url, user.email)
+    page.goto(f"{live_server.url}/pantry/")
+    search = page.get_by_role("searchbox", name="Zutat hinzufügen…")
+    search.fill("tomatenm")
+    results = page.locator("#pantry-results")
+    expect(results).to_contain_text("Tomatenmark")
+
+    box = search.bounding_box()
+    tab_bar = page.locator("nav.dock").bounding_box()
+    menu = results.bounding_box()
+    typed = results.get_by_role("button", name="„tomatenm“ hinzufügen").bounding_box()
+    assert box["y"] + box["height"] <= tab_bar["y"]  # the field sits above the tab bar
+    assert menu["y"] + menu["height"] <= box["y"]  # the options open upward
+    # The typed text is the option next to the field.
+    assert typed["y"] + typed["height"] == pytest.approx(menu["y"] + menu["height"], abs=8)
