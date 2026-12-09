@@ -11,7 +11,7 @@ PHONE = {"width": 390, "height": 844}
 
 @pytest.fixture
 def browser_context_args(browser_context_args):
-    # German is the default language; tests switch to English explicitly.
+    # The tests read German labels; the app falls back to English otherwise.
     return {**browser_context_args, "locale": "de-DE"}
 
 
@@ -35,7 +35,7 @@ def log_in(page: Page, base_url: str, email: str, password: str = PASSWORD) -> N
 
 @pytest.fixture
 def user(db):
-    return UserFactory()
+    return UserFactory(language="de")
 
 
 @pytest.fixture

@@ -42,7 +42,7 @@ Tests are named relative to `backend/`.
   `::test_signup_stores_chosen_preferences_and_sends_confirmation`,
   `::test_signup_rejects_invalid_preferences`,
   `::test_signup_seeds_the_starter_pantry`
-- Preferences and their defaults: language (`de`), default servings (2, range 1–12), default time
+- Preferences and their defaults: language (`en`), default servings (2, range 1–12), default time
   budget (30 minutes; choices any, 15, 30, 45, 60), diet (omnivore; choices
   omnivore, pescetarian, vegetarian, vegan). Each change saves on its own; a
   preference update never touches other fields or other users. Excluded
@@ -59,7 +59,7 @@ Tests are named relative to `backend/`.
   `::test_preferences_on_phone_use_sheets`
 - Signed-in users see the UI in their saved language regardless of the
   browser. Signed-out visitors get the language from `Accept-Language`
-  (German or English, German otherwise). Changing the language reloads the
+  (German or English, English otherwise). Changing the language reloads the
   whole page. Test:
   `accounts/tests/test_views.py::test_saved_language_overrides_accept_language`,
   `::test_anonymous_visitors_follow_accept_language`,

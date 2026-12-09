@@ -15,6 +15,6 @@ def home(request: HttpRequest) -> HttpResponse:
 @login_not_required
 def legal_page(request: HttpRequest, page: str) -> HttpResponse:
     """About, imprint, and privacy; one template per language (long legal prose)."""
-    language = "en" if (get_language() or "").startswith("en") else "de"
+    language = "de" if (get_language() or "").startswith("de") else "en"
     layout = "base.html" if request.user.is_authenticated else "base_bare.html"
     return render(request, f"legal/{language}/{page}.html", {"page": page, "layout": layout})
