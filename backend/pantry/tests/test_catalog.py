@@ -83,14 +83,16 @@ def test_search_offers_at_most_eight_suggestions():
 
 def test_search_puts_raw_foods_then_shorter_names_first_when_otherwise_equal():
     rows = [
-        ("R1", "Reis gekocht", False),
-        ("R2", "Reis roh lang", True),
-        ("R3", "Reis roh", True),
+        ("R1", "Reis gegart", False),
+        ("R2", "Reis basmati", True),
+        ("R3", "Reis zart", True),
     ]
     Ingredient.objects.bulk_create(
         Ingredient(bls_code=c, name_de=de, name_en=de, is_raw=raw, group="C") for c, de, raw in rows
     )
-    assert names(catalog.search("reis", "de")) == ["Reis roh", "Reis roh lang", "Reis gekocht"]
+    # Without the raw order, the shorter cooked "Reis gegart" would come before "Reis basmati";
+    # without the length order, "Reis basmati" would come before "Reis zart" alphabetically.
+    assert names(catalog.search("reis", "de")) == ["Reis zart", "Reis basmati", "Reis gegart"]
 
 
 def test_search_treats_the_query_as_text_not_a_pattern(entries):

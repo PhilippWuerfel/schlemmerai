@@ -6,7 +6,7 @@ from django.urls import reverse
 from accounts.tests.factories import UserFactory
 from pantry import services
 from pantry.catalog import load_ingredients
-from pantry.models import ExcludedIngredient, PantryItem
+from pantry.models import ExcludedIngredient, Ingredient, PantryItem
 
 pytestmark = pytest.mark.django_db
 
@@ -155,6 +155,7 @@ def test_add_collapses_whitespace_and_keeps_up_to_200_characters(client, user):
 
 
 def test_names_keep_their_language_when_the_language_changes(client, user):
+    Ingredient.objects.create(bls_code="R1", name_de="Salz", name_en="Salt", group="R")
     client.force_login(user)
     client.post(reverse("pantry_add"), {"name": "Salz"}, **HTMX)
     client.post(reverse("settings"), {"language": "en"}, **HTMX)
@@ -191,4 +192,5 @@ def test_settings_show_the_excluded_ingredients(client, user):
 @pytest.mark.parametrize("language", ["de", "en"])
 def test_the_about_page_credits_the_suggestion_data(client, language):
     content = client.get(reverse("about"), HTTP_ACCEPT_LANGUAGE=language).content.decode()
+    assert "Bundeslebensmittelschlüssel 4.0" in content
     assert "Max Rubner-Institut" in content and "CC BY 4.0" in content
