@@ -6,12 +6,13 @@ tooling, and delete a line once it no longer changes what an agent does.
 ## Ask First
 
 - Take a destructive or irreversible action, or change production.
+- Push to `main` or merge a pull request.
 - Add or replace a dependency, integration, permission, or credential.
 - Change a public interface, persisted data, protocol, or configuration in a
   way that may require compatibility or migration work.
 - Change behavior or boundaries in a way that conflicts with a specification,
   `docs/architecture.md`, or an accepted decision.
-- Depart from an approved active plan.
+- Depart from a merged plan.
 
 ## Working Preferences
 
@@ -22,18 +23,25 @@ tooling, and delete a line once it no longer changes what an agent does.
   speculative workarounds, rollback automation, or configurability.
 - Assess security findings against code and configuration; scanner severity
   alone does not justify work. Avoid broad audits without a concrete reason.
-- Match test scope to risk. Never weaken, skip, or retry checks to get green;
-  an unrun required check is missing evidence, not a pass.
+- Match test scope to risk. Never weaken or skip checks, or rerun them until
+  they pass; an unrun required check is missing evidence, not a pass.
+- Consider property-based tests when a rule must hold across many inputs or
+  operation sequences and violations can be checked reliably. Use example-based
+  tests for specific scenarios and known regressions.
 - Update the governing specification, architecture section, or decision in the
-  same change as the behavior.
-- Work in the primary checkout on a new branch from freshly fetched
-  `origin/main`. For larger tasks, propose isolated subtasks in
-  `.worktrees/<task>/` branched from the task branch; bring finished subtasks
-  in uncommitted with `git merge --squash`, then remove the worktree. Each
-  worktree has its own services and data: start them with the project's
-  worktree setup, run all checks in the worktree, and remove them with the
-  project's worktree teardown before removing the worktree. Read-only reference
-  data stays in the primary checkout and is shared, not copied.
+  same pull request as the behavior.
+- Give each pull request its own branch from freshly fetched `origin/main`, or
+  from the branch of the pull request it depends on while that one is in
+  review. Once that one merges, run
+  `git rebase --onto origin/main <its branch>` and change the base of the
+  pull request to `main`. Use the primary checkout when no other work is in
+  progress; when work runs in parallel, each branch gets its own
+  `.worktrees/<branch>/`, with any `/` in the branch name replaced by `-`.
+  Never switch the branch of a checkout another agent uses.
+- In a worktree, start its own services and data with the project's worktree
+  setup, run all checks there, and run the worktree teardown before removing
+  it. Read-only reference data stays in the primary checkout and is shared,
+  not copied.
 
 ## Commands
 
@@ -60,6 +68,13 @@ tooling, and delete a line once it no longer changes what an agent does.
   `backend/locale/de/LC_MESSAGES/django.po`; needs gettext on the host), fill
   in the German `msgstr` entries, and run it again until it passes.
 
+## Invariants The Code Does Not Show
+
+- User-facing text exists in German and English, through gettext.
+- Screens work on phone and desktop viewports, as in the mockups in
+  `docs/design/`.
+- Tests never call an LLM provider (see `docs/decisions/llm-integration.md`).
+
 ## Read When Relevant
 
 - Changing product or domain behavior: `docs/specs/README.md`, then the topic.
@@ -79,4 +94,5 @@ each concept in one place, and delete completed plans and obsolete decisions.
 
 Shared files come from the Copier template named in `.copier-answers.yml`.
 Make generally useful improvements there and pull them in with
-`uvx copier update`; local edits are kept across updates.
+`uvx copier update`; local edits are kept, and edits that overlap a
+template change show up as conflict markers.
