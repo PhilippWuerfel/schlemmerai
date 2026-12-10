@@ -171,7 +171,7 @@ SERVER_EMAIL = DEFAULT_FROM_EMAIL
 
 # Localization: the saved preference (accounts.middleware) or Accept-Language;
 # no URL prefixes.
-LANGUAGE_CODE = "de"
+LANGUAGE_CODE = "en"
 LANGUAGES = [("de", _("German")), ("en", _("English"))]
 LOCALE_PATHS = [BASE_DIR / "locale"]
 USE_I18N = True

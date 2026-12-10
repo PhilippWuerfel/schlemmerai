@@ -11,7 +11,7 @@ pytestmark = pytest.mark.django_db
 
 def test_preference_defaults():
     user = User.objects.create_user("cook@example.org", "a-long-password")
-    assert user.language == "de"
+    assert user.language == "en"
     assert user.default_servings == 2
     assert user.default_time_budget == TimeBudget.MIN_30
     assert user.diet == Diet.OMNIVORE
@@ -21,7 +21,7 @@ def test_update_preferences_saves_only_given_fields():
     user = UserFactory()
     services.update_preferences(user, diet=Diet.VEGAN, default_servings=4)
     user.refresh_from_db()
-    assert (user.diet, user.default_servings, user.language) == (Diet.VEGAN, 4, "de")
+    assert (user.diet, user.default_servings, user.language) == (Diet.VEGAN, 4, "en")
 
 
 @pytest.mark.parametrize(

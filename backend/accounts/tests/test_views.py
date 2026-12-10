@@ -1,4 +1,9 @@
+import re
+
 import pytest
+from allauth.account.models import EmailAddress
+from django.contrib.auth import authenticate
+from django.contrib.auth.password_validation import validate_password
 from django.core import mail
 from django.urls import reverse
 
@@ -17,9 +22,37 @@ def test_app_pages_require_login(client, name):
     assert response["Location"].startswith(reverse("account_login"))
 
 
-@pytest.mark.parametrize("name", ["about", "imprint", "privacy", "account_login", "account_signup"])
-def test_public_pages(client, name):
-    assert client.get(reverse(name)).status_code == 200
+@pytest.mark.parametrize(
+    "name, args",
+    [
+        ("about", []),
+        ("imprint", []),
+        ("privacy", []),
+        ("account_login", []),
+        ("account_signup", []),
+        ("account_reset_password", []),
+        ("account_confirm_email", ["an-unknown-key"]),
+    ],
+)
+def test_public_pages(client, name, args):
+    assert client.get(reverse(name, args=args)).status_code == 200
+
+
+SIGNUP = {
+    "email": "short-password@example.org",
+    "language": "de",
+    "default_servings": "2",
+    "default_time_budget": TimeBudget.MIN_30,
+    "diet": Diet.OMNIVORE,
+}
+
+
+def test_signup_needs_a_password_of_at_least_ten_characters(client):
+    response = client.post(reverse("account_signup"), {**SIGNUP, "password1": "nine-char"})
+    assert response.status_code == 200
+    assert "password1" in response.context["form"].errors
+    assert not User.objects.filter(email=SIGNUP["email"]).exists()
+    validate_password("ten-chars!")  # the same validators accept ten characters
 
 
 def test_signup_prefills_preferences_with_defaults_and_request_language(client):
@@ -107,7 +140,7 @@ def test_invalid_preferences_are_not_saved(client, data):
 
 
 def test_language_change_refreshes_page_for_htmx(client):
-    client.force_login(UserFactory())
+    client.force_login(UserFactory(language="de"))
     response = client.post(reverse("settings"), {"language": "en"}, HTTP_HX_REQUEST="true")
     assert response["HX-Refresh"] == "true"
 
@@ -122,8 +155,10 @@ def test_saved_language_overrides_accept_language(client):
 def test_anonymous_visitors_follow_accept_language(client):
     german = client.get(reverse("account_login"), HTTP_ACCEPT_LANGUAGE="de")
     english = client.get(reverse("account_login"), HTTP_ACCEPT_LANGUAGE="en")
+    other = client.get(reverse("account_login"), HTTP_ACCEPT_LANGUAGE="fr")
     assert b'<html lang="de">' in german.content
     assert b'<html lang="en">' in english.content
+    assert b'<html lang="en">' in other.content
 
 
 def test_delete_account_needs_correct_password(client):
@@ -161,6 +196,41 @@ def test_unverified_banner_on_cook_page(client):
     assert b'action="/accounts/resend-verification/"' in client.get(reverse("home")).content
     client.force_login(UserFactory())
     assert b'action="/accounts/resend-verification/"' not in client.get(reverse("home")).content
+
+
+def test_settings_mark_an_unconfirmed_address(client):
+    client.force_login(UserFactory(language="en", verified=False))
+    assert b"unconfirmed" in client.get(reverse("settings")).content
+    client.force_login(UserFactory(language="en"))
+    assert b"unconfirmed" not in client.get(reverse("settings")).content
+
+
+def test_password_change(client):
+    user = UserFactory()
+    client.force_login(user)
+    new = "a-new-long-password"
+    client.post(
+        reverse("account_change_password"),
+        {"oldpassword": PASSWORD, "password1": new, "password2": new},
+    )
+    assert authenticate(email=user.email, password=new) is not None
+    assert authenticate(email=user.email, password=PASSWORD) is None
+
+
+def test_email_change_takes_effect_after_confirmation(client):
+    user = UserFactory()
+    old = user.email
+    client.force_login(user)
+    client.post(reverse("account_email"), {"action_add": "", "email": "changed@example.org"})
+    user.refresh_from_db()
+    assert user.email == old
+    assert len(mail.outbox) == 1 and mail.outbox[0].to == ["changed@example.org"]
+
+    key = re.search(r"/accounts/confirm-email/([^/]+)/", mail.outbox[0].body).group(1)
+    client.post(reverse("account_confirm_email", args=[key]))
+    user.refresh_from_db()
+    assert user.email == "changed@example.org"
+    assert EmailAddress.objects.get(user=user, primary=True).email == "changed@example.org"
 
 
 def test_signup_seeds_the_starter_pantry(client):

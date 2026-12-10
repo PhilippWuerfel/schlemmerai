@@ -6,7 +6,7 @@ from django.urls import reverse
 from accounts.tests.factories import UserFactory
 from pantry import services
 from pantry.catalog import load_ingredients
-from pantry.models import ExcludedIngredient, PantryItem
+from pantry.models import ExcludedIngredient, Ingredient, PantryItem
 
 pytestmark = pytest.mark.django_db
 
@@ -146,6 +146,23 @@ def test_add_prefers_the_clicked_suggestion(client, user):
     assert list(PantryItem.objects.values_list("name", flat=True)) == ["Bergkäse"]
 
 
+def test_add_collapses_whitespace_and_keeps_up_to_200_characters(client, user):
+    client.force_login(user)
+    longest = "x" * 200
+    for name in ["  Linse \t  rot ", longest]:
+        client.post(reverse("pantry_add"), {"name": name}, **HTMX)
+    assert set(PantryItem.objects.values_list("name", flat=True)) == {"Linse rot", longest}
+
+
+def test_names_keep_their_language_when_the_language_changes(client, user):
+    Ingredient.objects.create(bls_code="R1", name_de="Salz", name_en="Salt", group="R")
+    client.force_login(user)
+    client.post(reverse("pantry_add"), {"name": "Salz"}, **HTMX)
+    client.post(reverse("settings"), {"language": "en"}, **HTMX)
+    content = client.get(reverse("pantry")).content.decode()
+    assert "Salz" in content and "Salt" not in content
+
+
 def test_add_ignores_empty_and_too_long_names(client, user):
     client.force_login(user)
     for name in ["", "   ", "x" * 201]:
@@ -170,3 +187,10 @@ def test_settings_show_the_excluded_ingredients(client, user):
     assert "Ausgeschlossene Zutaten" in content
     assert "Koriander" in content
     assert reverse("excluded") in content
+
+
+@pytest.mark.parametrize("language", ["de", "en"])
+def test_the_about_page_credits_the_suggestion_data(client, language):
+    content = client.get(reverse("about"), HTTP_ACCEPT_LANGUAGE=language).content.decode()
+    assert "Bundeslebensmittelschlüssel 4.0" in content
+    assert "Max Rubner-Institut" in content and "CC BY 4.0" in content
