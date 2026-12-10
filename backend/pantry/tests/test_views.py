@@ -163,6 +163,7 @@ def test_names_keep_their_language_when_the_language_changes(client, user, kind,
     client.post(reverse(f"{kind}_add"), {"name": "Salz"}, **HTMX)
     client.post(reverse("settings"), {"language": "en"}, **HTMX)
     content = client.get(reverse(kind)).content.decode()
+    assert '<html lang="en">' in content
     assert "Salz" in content and "Salt" not in content
 
 
