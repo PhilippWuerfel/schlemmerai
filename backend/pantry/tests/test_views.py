@@ -140,34 +140,38 @@ def test_add_of_a_name_already_in_the_list_changes_nothing(client, user, kind, m
     assert list(model.objects.filter(user=user).values_list("name", flat=True)) == ["Salz"]
 
 
-def test_add_prefers_the_clicked_suggestion(client, user):
+@pytest.mark.parametrize("kind, model", KINDS)
+def test_add_prefers_the_clicked_suggestion(client, user, kind, model):
     client.force_login(user)
-    client.post(reverse("pantry_add"), {"name": "käse", "suggestion": "Bergkäse"}, **HTMX)
-    assert list(PantryItem.objects.values_list("name", flat=True)) == ["Bergkäse"]
+    client.post(reverse(f"{kind}_add"), {"name": "käse", "suggestion": "Bergkäse"}, **HTMX)
+    assert list(model.objects.values_list("name", flat=True)) == ["Bergkäse"]
 
 
-def test_add_collapses_whitespace_and_keeps_up_to_200_characters(client, user):
+@pytest.mark.parametrize("kind, model", KINDS)
+def test_add_collapses_whitespace_and_keeps_up_to_200_characters(client, user, kind, model):
     client.force_login(user)
     longest = "x" * 200
     for name in ["  Linse \t  rot ", longest]:
-        client.post(reverse("pantry_add"), {"name": name}, **HTMX)
-    assert set(PantryItem.objects.values_list("name", flat=True)) == {"Linse rot", longest}
+        client.post(reverse(f"{kind}_add"), {"name": name}, **HTMX)
+    assert set(model.objects.values_list("name", flat=True)) == {"Linse rot", longest}
 
 
-def test_names_keep_their_language_when_the_language_changes(client, user):
+@pytest.mark.parametrize("kind, model", KINDS)
+def test_names_keep_their_language_when_the_language_changes(client, user, kind, model):
     Ingredient.objects.create(bls_code="R1", name_de="Salz", name_en="Salt", group="R")
     client.force_login(user)
-    client.post(reverse("pantry_add"), {"name": "Salz"}, **HTMX)
+    client.post(reverse(f"{kind}_add"), {"name": "Salz"}, **HTMX)
     client.post(reverse("settings"), {"language": "en"}, **HTMX)
-    content = client.get(reverse("pantry")).content.decode()
+    content = client.get(reverse(kind)).content.decode()
     assert "Salz" in content and "Salt" not in content
 
 
-def test_add_ignores_empty_and_too_long_names(client, user):
+@pytest.mark.parametrize("kind, model", KINDS)
+def test_add_ignores_empty_and_too_long_names(client, user, kind, model):
     client.force_login(user)
     for name in ["", "   ", "x" * 201]:
-        client.post(reverse("pantry_add"), {"name": name}, **HTMX)
-    assert not PantryItem.objects.exists()
+        client.post(reverse(f"{kind}_add"), {"name": name}, **HTMX)
+    assert not model.objects.exists()
 
 
 @pytest.mark.parametrize("kind, model", KINDS)
@@ -189,8 +193,11 @@ def test_settings_show_the_excluded_ingredients(client, user):
     assert reverse("excluded") in content
 
 
-@pytest.mark.parametrize("language", ["de", "en"])
-def test_the_about_page_credits_the_suggestion_data(client, language):
+@pytest.mark.parametrize(
+    "language, heading", [("de", "Zutatendaten"), ("en", "Ingredient data"), ("fr", "Zutatendaten")]
+)
+def test_the_about_page_credits_the_suggestion_data(client, language, heading):
     content = client.get(reverse("about"), HTTP_ACCEPT_LANGUAGE=language).content.decode()
+    assert f"<h2>{heading}</h2>" in content
     assert "Bundeslebensmittelschlüssel 4.0" in content
     assert "Max Rubner-Institut" in content and "CC BY 4.0" in content

@@ -3,7 +3,6 @@ import re
 import pytest
 from allauth.account.models import EmailAddress
 from django.contrib.auth import authenticate
-from django.contrib.auth.password_validation import validate_password
 from django.core import mail
 from django.urls import reverse
 
@@ -47,12 +46,13 @@ SIGNUP = {
 }
 
 
-def test_signup_needs_a_password_of_at_least_ten_characters(client):
-    response = client.post(reverse("account_signup"), {**SIGNUP, "password1": "nine-char"})
-    assert response.status_code == 200
-    assert "password1" in response.context["form"].errors
-    assert not User.objects.filter(email=SIGNUP["email"]).exists()
-    validate_password("ten-chars!")  # the same validators accept ten characters
+@pytest.mark.parametrize("password, accepted", [("nine-char", False), ("ten-chars!", True)])
+def test_signup_needs_a_password_of_at_least_ten_characters(client, password, accepted):
+    response = client.post(reverse("account_signup"), {**SIGNUP, "password1": password})
+    assert response.status_code == (302 if accepted else 200)
+    assert User.objects.filter(email=SIGNUP["email"]).exists() == accepted
+    if not accepted:
+        assert "password1" in response.context["form"].errors
 
 
 def test_signup_prefills_preferences_with_defaults_and_request_language(client):

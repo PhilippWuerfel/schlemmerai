@@ -18,10 +18,16 @@ def test_preference_defaults():
 
 
 def test_update_preferences_saves_only_given_fields():
-    user = UserFactory()
+    # The untouched fields start away from their defaults, so a reset would show.
+    user = UserFactory(language="en", default_time_budget=TimeBudget.MIN_60)
     services.update_preferences(user, diet=Diet.VEGAN, default_servings=4)
     user.refresh_from_db()
-    assert (user.diet, user.default_servings, user.language) == (Diet.VEGAN, 4, "de")
+    assert (user.diet, user.default_servings, user.language, user.default_time_budget) == (
+        Diet.VEGAN,
+        4,
+        "en",
+        TimeBudget.MIN_60,
+    )
 
 
 @pytest.mark.parametrize(
