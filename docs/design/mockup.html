@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="de" data-theme="schlemmerai">
+<html lang="en" data-theme="schlemmerai">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SchlemmerAI – Design-Mockup</title>
+<title>SchlemmerAI – design mockup</title>
 <!-- Mockup only: CDN builds. The app builds Tailwind + daisyUI in a Node stage. -->
 <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -58,16 +58,16 @@
       <span class="font-semibold tracking-tight">SchlemmerAI</span>
     </a>
     <ul class="menu w-full gap-0.5 p-0 text-sm">
-      <li><a href="#cook" data-nav="cook"><i data-icon="sparkles" class="size-4"></i>Kochen</a></li>
-      <li><a href="#pantry" data-nav="pantry"><i data-icon="package" class="size-4"></i>Vorrat</a></li>
-      <li><a href="#recipes" data-nav="recipes"><i data-icon="book" class="size-4"></i>Rezepte</a></li>
-      <li><a href="#settings" data-nav="settings"><i data-icon="sliders" class="size-4"></i>Einstellungen</a></li>
+      <li><a href="#cook" data-nav="cook"><i data-icon="sparkles" class="size-4"></i>Cook</a></li>
+      <li><a href="#pantry" data-nav="pantry"><i data-icon="package" class="size-4"></i>Pantry</a></li>
+      <li><a href="#recipes" data-nav="recipes"><i data-icon="book" class="size-4"></i>Recipes</a></li>
+      <li><a href="#settings" data-nav="settings"><i data-icon="sliders" class="size-4"></i>Settings</a></li>
     </ul>
     <div class="mt-auto space-y-3">
       <div class="flex items-center gap-2 px-2">
         <div class="avatar avatar-placeholder"><div class="bg-base-300 text-base-content w-8 rounded-full"><span class="text-xs">D</span></div></div>
         <div class="min-w-0 flex-1 text-xs"><div class="font-medium truncate">demo@schlemmerai.test</div></div>
-        <button class="btn btn-ghost btn-xs btn-square" title="Abmelden"><i data-icon="log-out" class="size-4"></i></button>
+        <button class="btn btn-ghost btn-xs btn-square" title="Sign out"><i data-icon="log-out" class="size-4"></i></button>
       </div>
     </div>
   </aside>
@@ -83,22 +83,22 @@
 
     <main class="flex-1 pb-24 lg:pb-0">
 
-<!-- =================================================================== KOCHEN -->
+<!-- =================================================================== COOK -->
 <section data-screen="cook" data-nav="cook" class="max-w-3xl px-4 lg:px-8 pt-6 lg:pt-10 flex flex-col min-h-[calc(100dvh-3.5rem-6rem)] lg:min-h-dvh">
 
   <div role="alert" class="only-unverified alert alert-warning alert-soft mb-6 text-sm">
     <i data-icon="mail" class="size-4"></i>
-    <span>Bestätige deine E-Mail-Adresse, um Rezepte zu generieren.</span>
-    <button class="btn btn-sm btn-ghost">Erneut senden</button>
+    <span>Confirm your email address to generate recipes.</span>
+    <button class="btn btn-sm btn-ghost">Send again</button>
   </div>
   <div role="alert" class="only-limit alert alert-soft mb-6 text-sm">
     <i data-icon="info" class="size-4"></i>
-    <span>Tageslimit erreicht. Morgen geht's weiter – gespeicherte Rezepte bleiben verfügbar.</span>
+    <span>Daily limit reached. Back tomorrow – your saved recipes stay available.</span>
   </div>
 
-  <h1 class="text-2xl font-semibold tracking-tight mb-4">Kochen</h1>
+  <h1 class="text-2xl font-semibold tracking-tight mb-4">Cook</h1>
   <section data-saved-suggestions hidden>
-    <h2 class="font-semibold mb-2">Aus deinen Rezepten</h2>
+    <h2 class="font-semibold mb-2">From your recipes</h2>
     <div data-cards class="flex gap-3 overflow-x-auto snap-x pb-2 sm:grid sm:grid-cols-3"></div>
     <template>
       <article class="rounded-box border border-base-300 p-4 snap-start shrink-0 w-64 sm:w-auto">
@@ -109,46 +109,46 @@
     </template>
   </section>
 
-  <div class="divider text-xs text-subtle my-6">Heute</div>
+  <div class="divider text-xs text-subtle my-6">Today</div>
 
   <!-- Result: one wish → 3 generated recipes (variant A) -->
   <div class="flex-1 space-y-5">
     <div class="flex justify-end">
-      <div id="wish" class="max-w-[85%] rounded-box bg-base-200 px-4 py-2.5 text-sm">Etwas Schnelles mit Nudeln</div>
+      <div id="wish" class="max-w-[85%] rounded-box bg-base-200 px-4 py-2.5 text-sm">Something quick with pasta</div>
     </div>
 
-    <p id="insufficient-pantry" hidden class="text-sm" role="status">Dein Vorrat reicht für diesen Wunsch nicht für drei verschiedene Rezepte. <a class="link" href="#pantry">Ergänze Zutaten im Vorrat</a> oder schalte „Nur Vorrat“ aus.</p>
+    <p id="insufficient-pantry" hidden class="text-sm" role="status">Your pantry is not enough for three different recipes for this wish. <a class="link" href="#pantry">Add ingredients to your pantry</a> or turn off “Pantry only”.</p>
     <div id="recipe-batch" class="flex gap-3">
       <span class="grid place-items-center size-7 shrink-0 rounded-full border border-base-300"><i data-icon="chef-hat" class="size-3.5"></i></span>
       <div class="min-w-0 flex-1 space-y-3">
-        <p class="text-sm">Drei Ideen für dich. Klick auf eine Karte zeigt das ganze Rezept.</p>
+        <p class="text-sm">Three ideas for you. Click a card to see the whole recipe.</p>
         <div class="grid sm:grid-cols-3 gap-3">
           <article class="rounded-box border border-base-content bg-base-200/60 flex items-start">
             <button class="flex-1 min-w-0 text-left p-3.5 pr-1">
-              <span class="block font-semibold text-sm leading-snug">Zitronen-Pasta mit Spinat</span>
-              <span class="flex items-center gap-1 text-xs text-muted mt-1"><i data-icon="clock" class="size-3.5"></i>15 Min · Frisch und leicht</span>
-              <span class="flex flex-wrap gap-1 mt-2"><span class="badge badge-xs badge-accent badge-soft">+ Babyspinat</span></span>
+              <span class="block font-semibold text-sm leading-snug">Lemon pasta with spinach</span>
+              <span class="flex items-center gap-1 text-xs text-muted mt-1"><i data-icon="clock" class="size-3.5"></i>15 min · Fresh and light</span>
+              <span class="flex flex-wrap gap-1 mt-2"><span class="badge badge-xs badge-accent badge-soft">+ Baby spinach</span></span>
             </button>
-            <button class="btn btn-ghost btn-sm btn-square m-2 text-muted" aria-label="Zitronen-Pasta mit Spinat speichern"><i data-icon="bookmark" class="size-4"></i></button>
+            <button class="btn btn-ghost btn-sm btn-square m-2 text-muted" aria-label="Save Lemon pasta with spinach"><i data-icon="bookmark" class="size-4"></i></button>
           </article>
           <article class="rounded-box border border-base-300 flex flex-col">
             <div class="flex items-start">
               <button class="flex-1 min-w-0 text-left p-3.5 pr-1">
-                <span class="block font-semibold text-sm leading-snug">Paprika-Tomaten-Pasta</span>
-                <span class="flex items-center gap-1 text-xs text-muted mt-1"><i data-icon="clock" class="size-3.5"></i>25 Min · Herzhaft mit Parmesan</span>
-                <span class="flex flex-wrap gap-1 mt-2"><span class="badge badge-xs badge-success badge-soft">Alles im Vorrat</span></span>
+                <span class="block font-semibold text-sm leading-snug">Pepper and tomato pasta</span>
+                <span class="flex items-center gap-1 text-xs text-muted mt-1"><i data-icon="clock" class="size-3.5"></i>25 min · Hearty, with parmesan</span>
+                <span class="flex flex-wrap gap-1 mt-2"><span class="badge badge-xs badge-success badge-soft">All in your pantry</span></span>
               </button>
-              <button class="btn btn-ghost btn-sm btn-square m-2" aria-label="Paprika-Tomaten-Pasta nicht mehr speichern"><i data-icon="bookmark" class="size-4 fill-current"></i></button>
+              <button class="btn btn-ghost btn-sm btn-square m-2" aria-label="Unsave Pepper and tomato pasta"><i data-icon="bookmark" class="size-4 fill-current"></i></button>
             </div>
-            <a href="#recipe" class="mt-auto flex items-center gap-1.5 px-3.5 py-2 border-t border-base-300 text-xs font-medium text-success"><i data-icon="check" class="size-3.5"></i>Gespeichert</a>
+            <a href="#recipe" class="mt-auto flex items-center gap-1.5 px-3.5 py-2 border-t border-base-300 text-xs font-medium text-success"><i data-icon="check" class="size-3.5"></i>Saved</a>
           </article>
           <article class="rounded-box border border-base-300 flex items-start">
             <button class="flex-1 min-w-0 text-left p-3.5 pr-1">
               <span class="block font-semibold text-sm leading-snug">Pasta e ceci</span>
-              <span class="flex items-center gap-1 text-xs text-muted mt-1"><i data-icon="clock" class="size-3.5"></i>30 Min · Sämig, mit Rosmarin</span>
-              <span class="flex flex-wrap gap-1 mt-2"><span class="badge badge-xs badge-accent badge-soft">+ Kichererbsen</span></span>
+              <span class="flex items-center gap-1 text-xs text-muted mt-1"><i data-icon="clock" class="size-3.5"></i>30 min · Silky, with rosemary</span>
+              <span class="flex flex-wrap gap-1 mt-2"><span class="badge badge-xs badge-accent badge-soft">+ Chickpeas</span></span>
             </button>
-            <button class="btn btn-ghost btn-sm btn-square m-2 text-muted" aria-label="Pasta e ceci speichern"><i data-icon="bookmark" class="size-4"></i></button>
+            <button class="btn btn-ghost btn-sm btn-square m-2 text-muted" aria-label="Save Pasta e ceci"><i data-icon="bookmark" class="size-4"></i></button>
           </article>
         </div>
 
@@ -157,29 +157,29 @@
           <div class="card-body p-5 gap-4">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h3 class="text-lg font-semibold tracking-tight">Zitronen-Pasta mit Spinat</h3>
-                <div class="flex gap-3 text-xs text-muted mt-1"><span class="flex items-center gap-1"><i data-icon="clock" class="size-3.5"></i>15 Min</span><span>2 Personen</span></div>
+                <h3 class="text-lg font-semibold tracking-tight">Lemon pasta with spinach</h3>
+                <div class="flex gap-3 text-xs text-muted mt-1"><span class="flex items-center gap-1"><i data-icon="clock" class="size-3.5"></i>15 min</span><span>2 servings</span></div>
               </div>
               <div class="flex gap-2">
-                <button class="btn btn-sm"><i data-icon="bookmark" class="size-4"></i>Speichern</button>
-                <button class="btn btn-sm btn-primary"><i data-icon="chef-hat" class="size-4"></i>Will ich kochen</button>
+                <button class="btn btn-sm"><i data-icon="bookmark" class="size-4"></i>Save</button>
+                <button class="btn btn-sm btn-primary"><i data-icon="chef-hat" class="size-4"></i>Want to cook</button>
               </div>
             </div>
             <div class="grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-6">
               <div>
-                <h4 class="text-xs font-medium uppercase tracking-wide text-subtle mb-2">Zutaten</h4>
+                <h4 class="text-xs font-medium uppercase tracking-wide text-subtle mb-2">Ingredients</h4>
                 <ul class="space-y-1 text-sm">
-                  <li>200 g Pasta</li><li>30 g Butter</li><li>1 Zitrone</li><li>1 Knoblauchzehe</li><li>40 g Parmesan</li><li>Schwarzer Pfeffer</li>
-                  <li class="flex items-center gap-2">100 g Babyspinat <span class="badge badge-xs badge-accent badge-soft">Extra</span></li>
+                  <li>200 g pasta</li><li>30 g butter</li><li>1 lemon</li><li>1 garlic clove</li><li>40 g parmesan</li><li>Black pepper</li>
+                  <li class="flex items-center gap-2">100 g baby spinach <span class="badge badge-xs badge-accent badge-soft">Extra</span></li>
                 </ul>
               </div>
               <div>
-                <h4 class="text-xs font-medium uppercase tracking-wide text-subtle mb-2">Zubereitung</h4>
+                <h4 class="text-xs font-medium uppercase tracking-wide text-subtle mb-2">Steps</h4>
                 <ol class="list-decimal list-outside ml-4 space-y-1 text-sm marker:text-subtle">
-                  <li>Pasta in Salzwasser bissfest kochen, eine Tasse Kochwasser aufheben.</li>
-                  <li>Knoblauch in Butter anschwitzen, Zitronenschale und -saft zugeben.</li>
-                  <li>Pasta, Spinat und etwas Kochwasser unterschwenken, bis der Spinat zusammenfällt.</li>
-                  <li>Mit Parmesan und Pfeffer servieren.</li>
+                  <li>Cook the pasta in salted water until al dente; keep a cup of the cooking water.</li>
+                  <li>Soften the garlic in butter, then add lemon zest and juice.</li>
+                  <li>Toss in the pasta, spinach, and some cooking water until the spinach wilts.</li>
+                  <li>Serve with parmesan and pepper.</li>
                 </ol>
               </div>
             </div>
@@ -193,122 +193,121 @@
   <div class="composer sticky bottom-16 lg:bottom-0 pt-6 pb-3 lg:pb-6 bg-gradient-to-t from-base-100 via-base-100 to-transparent">
     <form class="rounded-box border border-base-300 bg-base-100 shadow-sm p-2" onsubmit="return false">
       <details class="px-2 mb-2">
-        <summary class="cursor-pointer py-3 text-sm text-muted">Omnivor · 30 Min · 2 Personen · Ohne 1</summary>
+        <summary class="cursor-pointer py-3 text-sm text-muted">Omnivore · 30 min · 2 servings · Without 1</summary>
         <div class="grid grid-cols-3 gap-2" data-options></div>
       </details>
-      <textarea required class="textarea textarea-ghost w-full resize-none min-h-12 border-0 focus:outline-none text-sm" rows="2" aria-label="Mehr Kontext" placeholder="Mehr Kontext, z. B. „ohne Tomaten und mit mehr Abwechslung“"></textarea>
+      <textarea required class="textarea textarea-ghost w-full resize-none min-h-12 border-0 focus:outline-none text-sm" rows="2" aria-label="More context" placeholder="More context, e.g. “no tomatoes and more variety”"></textarea>
       <div class="flex items-center justify-between gap-2 p-1">
-        <span class="text-xs text-muted">KI-Anfragen heute: <span class="quota-text">7 / 20</span></span>
-        <button id="generate" class="btn btn-primary"><i data-icon="sparkles" class="size-4"></i>Generieren</button>
-        <span id="generating" hidden role="status" class="text-sm"><span class="loading loading-spinner loading-xs"></span> Rezepte werden generiert…</span>
+        <span class="text-xs text-muted">AI requests today: <span class="quota-text">7 / 20</span></span>
+        <button id="generate" class="btn btn-primary"><i data-icon="sparkles" class="size-4"></i>Generate</button>
+        <span id="generating" hidden role="status" class="text-sm"><span class="loading loading-spinner loading-xs"></span> Generating recipes…</span>
       </div>
     </form>
   </div>
 </section>
 
-<!-- =================================================================== VORRAT -->
+<!-- =================================================================== PANTRY -->
 <section data-screen="pantry" data-nav="pantry" class="max-w-3xl px-4 lg:px-8 py-6 lg:py-10">
   <div class="flex items-end justify-between mb-6">
     <div>
-      <h1 class="text-2xl font-semibold tracking-tight">Vorrat</h1>
+      <h1 class="text-2xl font-semibold tracking-tight">Pantry</h1>
     </div>
-    <span class="text-sm text-muted">21 Zutaten</span>
+    <span class="text-sm text-muted">21 ingredients</span>
   </div>
 
   <div class="relative group">
     <label class="input w-full">
       <i data-icon="search" class="size-4 opacity-50"></i>
-      <input type="search" value="lin" placeholder="Zutat hinzufügen…">
+      <input type="search" value="len" placeholder="Add ingredient…">
     </label>
     <!-- Autocomplete: opens while the field has focus -->
     <ul class="menu hidden group-focus-within:flex absolute z-20 mt-1 w-full rounded-box border border-base-300 bg-base-100 shadow-lg p-1 text-sm">
-      <li><a class="menu-active justify-between"><span><b>Lin</b>sen, rot, getrocknet</span><span class="text-xs opacity-60">Hülsenfrüchte</span></a></li>
-      <li><a class="justify-between"><span><b>Lin</b>sen, braun, getrocknet</span><span class="text-xs text-subtle">Hülsenfrüchte</span></a></li>
-      <li><a class="justify-between"><span><b>Lin</b>sen, Konserve</span><span class="text-xs text-subtle">Hülsenfrüchte</span></a></li>
-      <li><a class="justify-between"><span>Ka<b>lin</b>ka-Beeren</span><span class="text-xs text-subtle">Obst</span></a></li>
+      <li><a class="menu-active justify-between"><span><b>Len</b>tils, red, dried</span><span class="text-xs opacity-60">Nuts, seeds, and legumes</span></a></li>
+      <li><a class="justify-between"><span><b>Len</b>tils, brown, dried</span><span class="text-xs text-subtle">Nuts, seeds, and legumes</span></a></li>
+      <li><a class="justify-between"><span><b>Len</b>tils, canned</span><span class="text-xs text-subtle">Nuts, seeds, and legumes</span></a></li>
     </ul>
   </div>
 
   <div class="flex flex-wrap gap-2 mt-6" id="pantry-chips"></div>
 </section>
 
-<!-- =================================================================== REZEPTE -->
+<!-- =================================================================== RECIPES -->
 <section data-screen="recipes" data-nav="recipes" class="max-w-3xl px-4 lg:px-8 py-6 lg:py-10">
   <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
     <div>
-      <h1 class="text-2xl font-semibold tracking-tight">Rezepte</h1>
-      <p class="text-sm text-muted" data-hide-without-recipes>5 gespeicherte Rezepte</p>
+      <h1 class="text-2xl font-semibold tracking-tight">Recipes</h1>
+      <p class="text-sm text-muted" data-hide-without-recipes>5 saved recipes</p>
     </div>
     <div class="flex flex-wrap gap-2 items-center" data-hide-without-recipes>
     <div class="dropdown">
-      <button id="listMenuBtn" tabindex="0" class="btn btn-sm rounded-full font-normal" aria-haspopup="menu"><i data-icon="bookmark" class="size-4"></i>Alle<i data-icon="chevron-down" class="size-3.5 opacity-60"></i></button>
+      <button id="listMenuBtn" tabindex="0" class="btn btn-sm rounded-full font-normal" aria-haspopup="menu"><i data-icon="bookmark" class="size-4"></i>All<i data-icon="chevron-down" class="size-3.5 opacity-60"></i></button>
       <ul tabindex="0" class="dropdown-content menu z-20 w-64 mt-1 rounded-box border border-base-300 bg-base-100 shadow-lg p-1 text-sm" data-list-menu></ul>
     </div>
-    <label class="btn btn-sm rounded-full font-normal text-muted has-[:checked]:bg-accent/15 has-[:checked]:text-accent has-[:checked]:border-transparent"><input id="favFilter" type="checkbox" class="hidden" aria-label="Nur Favoriten"><i data-icon="star" class="size-4"></i>Favoriten</label>
+    <label class="btn btn-sm rounded-full font-normal text-muted has-[:checked]:bg-accent/15 has-[:checked]:text-accent has-[:checked]:border-transparent"><input id="favFilter" type="checkbox" class="hidden" aria-label="Favorites only"><i data-icon="star" class="size-4"></i>Favorites</label>
     <label class="input input-sm sm:w-48">
-      <i data-icon="search" class="size-4 opacity-50"></i><input type="search" placeholder="Suchen…">
+      <i data-icon="search" class="size-4 opacity-50"></i><input type="search" placeholder="Search…">
     </label>
     </div>
   </div>
 
   <ul id="saved-recipes" data-hide-without-recipes class="rounded-box border border-base-300 divide-y divide-base-300 overflow-hidden">
     <li data-favorite class="flex items-center hover:bg-base-200/60">
-      <a href="#recipe" class="min-w-0 flex-1 px-4 py-3" data-description="Rote Linsen und Babyspinat in cremiger Kokosmilch."><div class="font-medium text-sm truncate flex items-center gap-2">Rote-Linsen-Dal mit Spinat <span class="badge badge-xs badge-ghost gap-1"><i data-icon="globe" class="size-3"></i>Geteilt</span></div><div class="text-xs text-muted">2 Portionen · 30 Min · 24. Nov.</div></a>
-      <button class="btn btn-ghost btn-sm btn-square mr-2" aria-label="Favorit"><i data-icon="star" class="size-4 fill-current text-accent"></i></button></li>
+      <a href="#recipe" class="min-w-0 flex-1 px-4 py-3" data-description="Red lentils and baby spinach in creamy coconut milk."><div class="font-medium text-sm truncate flex items-center gap-2">Red lentil dal with spinach <span class="badge badge-xs badge-ghost gap-1"><i data-icon="globe" class="size-3"></i>Shared</span></div><div class="text-xs text-muted">2 servings · 30 min · Nov 24</div></a>
+      <button class="btn btn-ghost btn-sm btn-square mr-2" aria-label="Favorite"><i data-icon="star" class="size-4 fill-current text-accent"></i></button></li>
     <li class="flex items-center hover:bg-base-200/60">
-      <a href="#recipe" class="min-w-0 flex-1 px-4 py-3" data-description="Eier in würziger Tomaten-Paprika-Sauce, dazu Joghurt."><div class="font-medium text-sm truncate flex items-center gap-2">Shakshuka mit Feta</div><div class="text-xs text-muted">2 Portionen · 25 Min · 21. Nov.</div></a>
-      <button class="btn btn-ghost btn-sm btn-square mr-2" aria-label="Favorit"><i data-icon="star" class="size-4 opacity-40"></i></button></li>
+      <a href="#recipe" class="min-w-0 flex-1 px-4 py-3" data-description="Eggs in a spicy tomato and pepper sauce, with yogurt."><div class="font-medium text-sm truncate flex items-center gap-2">Shakshuka with feta</div><div class="text-xs text-muted">2 servings · 25 min · Nov 21</div></a>
+      <button class="btn btn-ghost btn-sm btn-square mr-2" aria-label="Favorite"><i data-icon="star" class="size-4 opacity-40"></i></button></li>
     <li data-favorite class="flex items-center hover:bg-base-200/60">
-      <a href="#recipe" class="min-w-0 flex-1 px-4 py-3" data-description="Orzo with chickpeas and a squeeze of lemon."><div class="font-medium text-sm truncate flex items-center gap-2">Lemon Chickpea Orzo <span class="badge badge-xs badge-ghost">EN</span></div><div class="text-xs text-muted">4 Portionen · 30 Min · 18. Nov.</div></a>
-      <button class="btn btn-ghost btn-sm btn-square mr-2" aria-label="Favorit"><i data-icon="star" class="size-4 fill-current text-accent"></i></button></li>
+      <a href="#recipe" class="min-w-0 flex-1 px-4 py-3" data-description="Orzo with chickpeas and a squeeze of lemon."><div class="font-medium text-sm truncate flex items-center gap-2">Lemon Chickpea Orzo</div><div class="text-xs text-muted">4 servings · 30 min · Nov 18</div></a>
+      <button class="btn btn-ghost btn-sm btn-square mr-2" aria-label="Favorite"><i data-icon="star" class="size-4 fill-current text-accent"></i></button></li>
     <li class="flex items-center hover:bg-base-200/60">
-      <a href="#recipe" class="min-w-0 flex-1 px-4 py-3" data-description="Eine cremige Suppe aus Kartoffeln und mildem Lauch."><div class="font-medium text-sm truncate flex items-center gap-2">Kartoffel-Lauch-Suppe</div><div class="text-xs text-muted">4 Portionen · 40 Min · 12. Nov.</div></a>
-      <button class="btn btn-ghost btn-sm btn-square mr-2" aria-label="Favorit"><i data-icon="star" class="size-4 opacity-40"></i></button></li>
+      <a href="#recipe" class="min-w-0 flex-1 px-4 py-3" data-description="Eine cremige Suppe aus Kartoffeln und mildem Lauch."><div class="font-medium text-sm truncate flex items-center gap-2">Kartoffel-Lauch-Suppe <span class="badge badge-xs badge-ghost">DE</span></div><div class="text-xs text-muted">4 servings · 40 min · Nov 12</div></a>
+      <button class="btn btn-ghost btn-sm btn-square mr-2" aria-label="Favorite"><i data-icon="star" class="size-4 opacity-40"></i></button></li>
     <li class="flex items-center hover:bg-base-200/60">
-      <a href="#recipe" class="min-w-0 flex-1 px-4 py-3" data-description="Haferflocken mit Apfel und Zimt, warm aus dem Ofen."><div class="font-medium text-sm truncate flex items-center gap-2">Gebackener Haferbrei mit Apfel</div><div class="text-xs text-muted">2 Portionen · 35 Min · 3. Nov.</div></a>
-      <button class="btn btn-ghost btn-sm btn-square mr-2" aria-label="Favorit"><i data-icon="star" class="size-4 opacity-40"></i></button></li>
+      <a href="#recipe" class="min-w-0 flex-1 px-4 py-3" data-description="Oats with apple and cinnamon, warm from the oven."><div class="font-medium text-sm truncate flex items-center gap-2">Baked oatmeal with apple</div><div class="text-xs text-muted">2 servings · 35 min · Nov 3</div></a>
+      <button class="btn btn-ghost btn-sm btn-square mr-2" aria-label="Favorite"><i data-icon="star" class="size-4 opacity-40"></i></button></li>
   </ul>
 
   <!-- Empty state (state s-no-recipes) -->
   <div class="only-no-recipes rounded-box border border-dashed border-base-300 p-8 text-center">
     <i data-icon="book" class="size-6 mx-auto opacity-40"></i>
-    <p class="font-medium text-sm mt-3">Noch keine Rezepte</p>
-    <p class="text-xs text-muted mt-1">Gespeicherte Rezepte erscheinen hier.</p>
-    <a href="#cook" class="btn btn-sm btn-outline mt-4">Zum Kochen</a>
+    <p class="font-medium text-sm mt-3">No recipes yet</p>
+    <p class="text-xs text-muted mt-1">Saved recipes appear here.</p>
+    <a href="#cook" class="btn btn-sm btn-outline mt-4">Go to cooking</a>
   </div>
 </section>
 
-<!-- =================================================================== REZEPT-DETAIL -->
+<!-- =================================================================== RECIPE DETAIL -->
 <section data-screen="recipe" data-nav="recipes" class="max-w-6xl px-4 lg:px-8 py-6 lg:py-10">
-  <a href="#recipes" class="inline-flex items-center gap-1 text-sm text-muted hover:text-base-content mb-4"><i data-icon="arrow-left" class="size-4"></i>Rezepte</a>
+  <a href="#recipes" class="inline-flex items-center gap-1 text-sm text-muted hover:text-base-content mb-4"><i data-icon="arrow-left" class="size-4"></i>Recipes</a>
 
   <div class="flex items-start justify-between gap-4 mb-8">
     <div>
-      <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">Rote-Linsen-Dal mit Spinat</h1>
+      <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">Red lentil dal with spinach</h1>
       <div class="flex flex-wrap gap-4 text-sm text-muted mt-2">
-        <span class="flex items-center gap-1"><i data-icon="clock" class="size-4"></i>30 Min</span>
-        <span class="flex items-center gap-1"><i data-icon="users" class="size-4"></i>2 Portionen</span>
-        <span>Gespeichert am 24. Nov.</span>
+        <span class="flex items-center gap-1"><i data-icon="clock" class="size-4"></i>30 min</span>
+        <span class="flex items-center gap-1"><i data-icon="users" class="size-4"></i>2 servings</span>
+        <span>Saved am Nov 24</span>
       </div>
     </div>
     <div class="flex gap-2 shrink-0">
-      <button class="btn btn-sm btn-ghost btn-square" aria-label="Aus Favoriten entfernen" aria-pressed="true"><i data-icon="star" class="size-4 fill-current text-accent"></i></button>
+      <button class="btn btn-sm btn-ghost btn-square" aria-label="Remove from favorites" aria-pressed="true"><i data-icon="star" class="size-4 fill-current text-accent"></i></button>
       <div class="dropdown dropdown-end">
-        <button id="saveToListBtn" tabindex="0" class="btn btn-sm btn-outline" aria-haspopup="dialog"><i data-icon="bookmark" class="size-4 fill-current"></i><span class="hidden sm:inline">Habe ich gekocht</span><i data-icon="chevron-down" class="size-3.5 opacity-60"></i></button>
+        <button id="saveToListBtn" tabindex="0" class="btn btn-sm btn-outline" aria-haspopup="dialog"><i data-icon="bookmark" class="size-4 fill-current"></i><span class="hidden sm:inline">Cooked</span><i data-icon="chevron-down" class="size-3.5 opacity-60"></i></button>
         <div tabindex="0" class="dropdown-content z-20 w-72 mt-1 rounded-box border border-base-300 bg-base-100 shadow-lg p-1 text-sm">
-          <p class="text-xs font-medium uppercase tracking-wide text-subtle px-3 pt-2 pb-1">In Liste speichern</p>
-          <label class="flex items-center gap-3 px-3 py-2 rounded-field hover:bg-base-200 cursor-pointer"><input type="checkbox" class="checkbox checkbox-sm">Will ich kochen</label>
-          <label class="flex items-center gap-3 px-3 py-2 rounded-field hover:bg-base-200 cursor-pointer"><input type="checkbox" class="checkbox checkbox-sm" checked>Habe ich gekocht</label>
+          <p class="text-xs font-medium uppercase tracking-wide text-subtle px-3 pt-2 pb-1">Save to list</p>
+          <label class="flex items-center gap-3 px-3 py-2 rounded-field hover:bg-base-200 cursor-pointer"><input type="checkbox" class="checkbox checkbox-sm">Want to cook</label>
+          <label class="flex items-center gap-3 px-3 py-2 rounded-field hover:bg-base-200 cursor-pointer"><input type="checkbox" class="checkbox checkbox-sm" checked>Cooked</label>
           <div class="border-t border-base-300 my-1"></div>
-          <div class="flex gap-1.5 p-1"><input class="input input-sm w-full" placeholder="Neue Liste…" aria-label="Name der neuen Liste"><button class="btn btn-sm btn-primary">Anlegen</button></div>
+          <div class="flex gap-1.5 p-1"><input class="input input-sm w-full" placeholder="New list…" aria-label="Name of the new list"><button class="btn btn-sm btn-primary">Create</button></div>
         </div>
       </div>
-      <button class="btn btn-sm btn-outline" onclick="dlgShare.showModal()"><i data-icon="share" class="size-4"></i><span class="hidden sm:inline">Teilen</span></button>
-      <a href="#edit" class="btn btn-sm btn-outline"><i data-icon="pencil" class="size-4"></i><span class="hidden sm:inline">Bearbeiten</span></a>
+      <button class="btn btn-sm btn-outline" onclick="dlgShare.showModal()"><i data-icon="share" class="size-4"></i><span class="hidden sm:inline">Share</span></button>
+      <a href="#edit" class="btn btn-sm btn-outline"><i data-icon="pencil" class="size-4"></i><span class="hidden sm:inline">Edit</span></a>
       <div class="dropdown dropdown-end">
-        <button tabindex="0" class="btn btn-sm btn-ghost btn-square" aria-label="Mehr"><i data-icon="ellipsis" class="size-4"></i></button>
+        <button tabindex="0" class="btn btn-sm btn-ghost btn-square" aria-label="More"><i data-icon="ellipsis" class="size-4"></i></button>
         <ul tabindex="0" class="dropdown-content menu z-20 w-44 rounded-box border border-base-300 bg-base-100 shadow-lg p-1 text-sm">
-          <li><button class="text-error" onclick="dlgRecipe.showModal()"><i data-icon="trash" class="size-4"></i>Löschen</button></li>
+          <li><button class="text-error" onclick="dlgRecipe.showModal()"><i data-icon="trash" class="size-4"></i>Delete</button></li>
         </ul>
       </div>
     </div>
@@ -317,25 +316,25 @@
   <div class="grid lg:grid-cols-[minmax(0,1fr)_22rem] gap-8 lg:gap-10 items-start">
     <div class="space-y-8">
       <div>
-        <h2 class="font-semibold mb-3">Zutaten</h2>
+        <h2 class="font-semibold mb-3">Ingredients</h2>
         <ul class="space-y-2 text-sm">
-          <li><label class="flex items-center gap-3"><input type="checkbox" class="checkbox checkbox-sm">200 g rote Linsen</label></li>
-          <li><label class="flex items-center gap-3"><input type="checkbox" class="checkbox checkbox-sm" checked><span class="line-through text-subtle">1 Zwiebel</span></label></li>
-          <li><label class="flex items-center gap-3"><input type="checkbox" class="checkbox checkbox-sm">2 Knoblauchzehen</label></li>
-          <li><label class="flex items-center gap-3"><input type="checkbox" class="checkbox checkbox-sm">2 cm Ingwer</label></li>
-          <li><label class="flex items-center gap-3"><input type="checkbox" class="checkbox checkbox-sm">400 g passierte Tomaten</label></li>
-          <li><label class="flex items-center gap-3"><input type="checkbox" class="checkbox checkbox-sm">100 g Babyspinat</label></li>
-          <li><label class="flex items-center gap-3"><input type="checkbox" class="checkbox checkbox-sm">200 ml Kokosmilch</label></li>
-          <li><label class="flex items-center gap-3"><input type="checkbox" class="checkbox checkbox-sm">1 TL Kurkuma</label></li>
+          <li><label class="flex items-center gap-3"><input type="checkbox" class="checkbox checkbox-sm">200 g red lentils</label></li>
+          <li><label class="flex items-center gap-3"><input type="checkbox" class="checkbox checkbox-sm" checked><span class="line-through text-subtle">1 onion</span></label></li>
+          <li><label class="flex items-center gap-3"><input type="checkbox" class="checkbox checkbox-sm">2 garlic cloves</label></li>
+          <li><label class="flex items-center gap-3"><input type="checkbox" class="checkbox checkbox-sm">2 cm ginger</label></li>
+          <li><label class="flex items-center gap-3"><input type="checkbox" class="checkbox checkbox-sm">400 g passata</label></li>
+          <li><label class="flex items-center gap-3"><input type="checkbox" class="checkbox checkbox-sm">100 g baby spinach</label></li>
+          <li><label class="flex items-center gap-3"><input type="checkbox" class="checkbox checkbox-sm">200 ml coconut milk</label></li>
+          <li><label class="flex items-center gap-3"><input type="checkbox" class="checkbox checkbox-sm">1 tsp turmeric</label></li>
         </ul>
       </div>
       <div>
-        <h2 class="font-semibold mb-3">Zubereitung</h2>
+        <h2 class="font-semibold mb-3">Steps</h2>
         <ol class="space-y-4 text-sm">
-          <li class="flex gap-3"><span class="grid place-items-center size-6 shrink-0 rounded-full bg-base-200 text-xs font-medium">1</span><p class="pt-0.5">Zwiebel, Knoblauch und Ingwer fein hacken und in Öl glasig anschwitzen.</p></li>
-          <li class="flex gap-3"><span class="grid place-items-center size-6 shrink-0 rounded-full bg-base-200 text-xs font-medium">2</span><p class="pt-0.5">Kurkuma kurz mitrösten, dann Linsen, Tomaten und 400 ml Wasser zugeben.</p></li>
-          <li class="flex gap-3"><span class="grid place-items-center size-6 shrink-0 rounded-full bg-base-200 text-xs font-medium">3</span><p class="pt-0.5">15 Minuten köcheln lassen, bis die Linsen zerfallen. Kokosmilch einrühren.</p></li>
-          <li class="flex gap-3"><span class="grid place-items-center size-6 shrink-0 rounded-full bg-base-200 text-xs font-medium">4</span><p class="pt-0.5">Spinat unterheben, mit Salz und Pfeffer abschmecken.</p></li>
+          <li class="flex gap-3"><span class="grid place-items-center size-6 shrink-0 rounded-full bg-base-200 text-xs font-medium">1</span><p class="pt-0.5">Finely chop the onion, garlic, and ginger and soften them in oil.</p></li>
+          <li class="flex gap-3"><span class="grid place-items-center size-6 shrink-0 rounded-full bg-base-200 text-xs font-medium">2</span><p class="pt-0.5">Toast the turmeric briefly, then add the lentils, tomatoes, and 400 ml water.</p></li>
+          <li class="flex gap-3"><span class="grid place-items-center size-6 shrink-0 rounded-full bg-base-200 text-xs font-medium">3</span><p class="pt-0.5">Simmer for 15 minutes until the lentils break down. Stir in the coconut milk.</p></li>
+          <li class="flex gap-3"><span class="grid place-items-center size-6 shrink-0 rounded-full bg-base-200 text-xs font-medium">4</span><p class="pt-0.5">Fold in the spinach and season with salt and pepper.</p></li>
         </ol>
       </div>
     </div>
@@ -344,134 +343,134 @@
     <aside class="card card-border bg-base-100 lg:sticky lg:top-6">
       <div class="card-body p-4 gap-4">
         <div>
-          <h2 class="font-semibold text-sm flex items-center gap-2"><i data-icon="message" class="size-4"></i>Fragen zum Rezept</h2>
+          <h2 class="font-semibold text-sm flex items-center gap-2"><i data-icon="message" class="size-4"></i>Questions about the recipe</h2>
         </div>
         <div class="space-y-3 text-sm">
-          <div class="flex justify-end"><div class="max-w-[85%] rounded-box bg-base-200 px-3 py-2">Kann ich das einfrieren?</div></div>
-          <p>Ja, Dal lässt sich gut einfrieren – am besten ohne Spinat, den beim Aufwärmen frisch unterheben. Hält etwa drei Monate.</p>
-          <div class="flex justify-end"><div class="max-w-[85%] rounded-box bg-base-200 px-3 py-2">Welche Beilage passt?</div></div>
+          <div class="flex justify-end"><div class="max-w-[85%] rounded-box bg-base-200 px-3 py-2">Can I freeze this?</div></div>
+          <p>Yes, dal freezes well – best without the spinach; fold it in fresh when you reheat it. It keeps for about three months.</p>
+          <div class="flex justify-end"><div class="max-w-[85%] rounded-box bg-base-200 px-3 py-2">What goes well with it?</div></div>
           <p><span class="loading loading-dots loading-sm opacity-60"></span></p>
         </div>
         <form class="composer join w-full" onsubmit="return false">
-          <input class="input input-sm join-item w-full" placeholder="Frage stellen…">
-          <button class="btn btn-sm btn-primary join-item btn-square" aria-label="Senden"><i data-icon="arrow-up" class="size-4"></i></button>
+          <input class="input input-sm join-item w-full" placeholder="Ask a question…">
+          <button class="btn btn-sm btn-primary join-item btn-square" aria-label="Send"><i data-icon="arrow-up" class="size-4"></i></button>
         </form>
       </div>
     </aside>
   </div>
 </section>
 
-<!-- =================================================================== REZEPT BEARBEITEN -->
+<!-- =================================================================== EDIT RECIPE -->
 <section data-screen="edit" data-nav="recipes" class="max-w-3xl px-4 lg:px-8 py-6 lg:py-10">
-  <a href="#recipe" class="inline-flex items-center gap-1 text-sm text-muted hover:text-base-content mb-4"><i data-icon="arrow-left" class="size-4"></i>Zurück</a>
-  <h1 class="text-2xl font-semibold tracking-tight mb-6">Rezept bearbeiten</h1>
+  <a href="#recipe" class="inline-flex items-center gap-1 text-sm text-muted hover:text-base-content mb-4"><i data-icon="arrow-left" class="size-4"></i>Back</a>
+  <h1 class="text-2xl font-semibold tracking-tight mb-6">Edit recipe</h1>
 
   <form class="space-y-6" onsubmit="return false">
     <fieldset class="fieldset">
-      <legend class="fieldset-legend">Titel</legend>
-      <input class="input w-full" value="Rote-Linsen-Dal mit Spinat">
+      <legend class="fieldset-legend">Title</legend>
+      <input class="input w-full" value="Red lentil dal with spinach">
     </fieldset>
     <div class="grid grid-cols-2 gap-4">
-      <fieldset class="fieldset"><legend class="fieldset-legend">Portionen</legend><input type="number" class="input w-full" value="2"></fieldset>
-      <fieldset class="fieldset"><legend class="fieldset-legend">Zeit (Min)</legend><input type="number" class="input w-full" value="30"></fieldset>
+      <fieldset class="fieldset"><legend class="fieldset-legend">Servings</legend><input type="number" class="input w-full" value="2"></fieldset>
+      <fieldset class="fieldset"><legend class="fieldset-legend">Time (min)</legend><input type="number" class="input w-full" value="30"></fieldset>
     </div>
     <fieldset class="fieldset">
-      <legend class="fieldset-legend">Zutaten</legend>
+      <legend class="fieldset-legend">Ingredients</legend>
       <div class="space-y-2">
-        <div class="flex gap-2"><input class="input w-28" value="200 g"><input class="input flex-1" value="rote Linsen"><button class="btn btn-ghost btn-square" aria-label="Entfernen"><i data-icon="x" class="size-4"></i></button></div>
-        <div class="flex gap-2"><input class="input w-28" value="1"><input class="input flex-1" value="Zwiebel"><button class="btn btn-ghost btn-square" aria-label="Entfernen"><i data-icon="x" class="size-4"></i></button></div>
-        <div class="flex gap-2"><input class="input w-28" value="200 ml"><input class="input flex-1" value="Kokosmilch"><button class="btn btn-ghost btn-square" aria-label="Entfernen"><i data-icon="x" class="size-4"></i></button></div>
+        <div class="flex gap-2"><input class="input w-28" value="200 g"><input class="input flex-1" value="red lentils"><button class="btn btn-ghost btn-square" aria-label="Remove"><i data-icon="x" class="size-4"></i></button></div>
+        <div class="flex gap-2"><input class="input w-28" value="1"><input class="input flex-1" value="onion"><button class="btn btn-ghost btn-square" aria-label="Remove"><i data-icon="x" class="size-4"></i></button></div>
+        <div class="flex gap-2"><input class="input w-28" value="200 ml"><input class="input flex-1" value="coconut milk"><button class="btn btn-ghost btn-square" aria-label="Remove"><i data-icon="x" class="size-4"></i></button></div>
       </div>
-      <button class="btn btn-sm btn-ghost justify-start w-fit mt-1"><i data-icon="plus" class="size-4"></i>Zutat hinzufügen</button>
+      <button class="btn btn-sm btn-ghost justify-start w-fit mt-1"><i data-icon="plus" class="size-4"></i>Add ingredient</button>
     </fieldset>
     <fieldset class="fieldset">
-      <legend class="fieldset-legend">Zubereitung</legend>
-      <textarea class="textarea w-full h-40">1. Zwiebel, Knoblauch und Ingwer fein hacken und in Öl glasig anschwitzen.
-2. Kurkuma kurz mitrösten, dann Linsen, Tomaten und 400 ml Wasser zugeben.
-3. 15 Minuten köcheln lassen, bis die Linsen zerfallen. Kokosmilch einrühren.
-4. Spinat unterheben, mit Salz und Pfeffer abschmecken.</textarea>
-      <p class="label">Ein Schritt pro Zeile.</p>
+      <legend class="fieldset-legend">Steps</legend>
+      <textarea class="textarea w-full h-40">1. Finely chop the onion, garlic, and ginger and soften them in oil.
+2. Toast the turmeric briefly, then add the lentils, tomatoes, and 400 ml water.
+3. Simmer for 15 minutes until the lentils break down. Stir in the coconut milk.
+4. Fold in the spinach and season with salt and pepper.</textarea>
+      <p class="label">One step per line.</p>
     </fieldset>
     <div class="flex justify-end gap-2 pt-2 border-t border-base-300">
-      <a href="#recipe" class="btn btn-ghost mt-4">Abbrechen</a>
-      <button class="btn btn-primary mt-4">Speichern</button>
+      <a href="#recipe" class="btn btn-ghost mt-4">Cancel</a>
+      <button class="btn btn-primary mt-4">Save</button>
     </div>
   </form>
 </section>
 
-<!-- =================================================================== EINSTELLUNGEN -->
+<!-- =================================================================== SETTINGS -->
 <section data-screen="settings" data-nav="settings" class="max-w-3xl px-4 lg:px-8 py-6 lg:py-10">
-  <h1 class="text-2xl font-semibold tracking-tight mb-6">Einstellungen</h1>
+  <h1 class="text-2xl font-semibold tracking-tight mb-6">Settings</h1>
 
   <div class="space-y-4">
     <div class="card card-border"><div class="card-body p-5 gap-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <h2 class="font-medium text-sm">Sprache</h2>
-        <select class="select select-sm sm:w-40"><option selected>Deutsch</option><option>English</option></select>
+        <h2 class="font-medium text-sm">Language</h2>
+        <select class="select select-sm sm:w-40"><option>German</option><option selected>English</option></select>
       </div>
       <div class="border-t border-base-300"></div>
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <h2 class="font-medium text-sm">Standard-Portionen</h2>
+        <h2 class="font-medium text-sm">Default servings</h2>
         <div class="join">
-          <button class="btn btn-sm join-item btn-square" aria-label="Weniger"><i data-icon="minus" class="size-4"></i></button>
+          <button class="btn btn-sm join-item btn-square" aria-label="Fewer"><i data-icon="minus" class="size-4"></i></button>
           <input class="input input-sm join-item w-12 text-center" value="2">
-          <button class="btn btn-sm join-item btn-square" aria-label="Mehr"><i data-icon="plus" class="size-4"></i></button>
+          <button class="btn btn-sm join-item btn-square" aria-label="More"><i data-icon="plus" class="size-4"></i></button>
         </div>
       </div>
       <div class="border-t border-base-300"></div>
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <h2 class="font-medium text-sm">Standard-Zeitbudget</h2>
-        <select class="select select-sm sm:w-40"><option>Egal</option><option>15 Min</option><option selected>30 Min</option><option>45 Min</option><option>60 Min</option></select>
+        <h2 class="font-medium text-sm">Default time budget</h2>
+        <select class="select select-sm sm:w-40"><option>Any</option><option>15 min</option><option selected>30 min</option><option>45 min</option><option>60 min</option></select>
       </div>
     </div></div>
 
     <div class="card card-border"><div class="card-body p-5 gap-3">
-      <h2 class="font-medium text-sm">Ernährungsweise</h2>
+      <h2 class="font-medium text-sm">Diet</h2>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
         <label class="rounded-field border border-base-300 p-3 cursor-pointer has-[:checked]:border-base-content has-[:checked]:bg-base-200/60">
-          <input type="radio" name="diet" class="sr-only" checked><div class="text-sm font-medium">Omnivor</div><div class="text-xs text-muted">Alles</div></label>
+          <input type="radio" name="diet" class="sr-only" checked><div class="text-sm font-medium">Omnivore</div><div class="text-xs text-muted">Everything</div></label>
         <label class="rounded-field border border-base-300 p-3 cursor-pointer has-[:checked]:border-base-content has-[:checked]:bg-base-200/60">
-          <input type="radio" name="diet" class="sr-only"><div class="text-sm font-medium">Pescetarisch</div><div class="text-xs text-muted">Fisch, kein Fleisch</div></label>
+          <input type="radio" name="diet" class="sr-only"><div class="text-sm font-medium">Pescetarian</div><div class="text-xs text-muted">Fish, no meat</div></label>
         <label class="rounded-field border border-base-300 p-3 cursor-pointer has-[:checked]:border-base-content has-[:checked]:bg-base-200/60">
-          <input type="radio" name="diet" class="sr-only"><div class="text-sm font-medium">Vegetarisch</div><div class="text-xs text-muted">Ohne Fleisch, Fisch</div></label>
+          <input type="radio" name="diet" class="sr-only"><div class="text-sm font-medium">Vegetarian</div><div class="text-xs text-muted">No meat or fish</div></label>
         <label class="rounded-field border border-base-300 p-3 cursor-pointer has-[:checked]:border-base-content has-[:checked]:bg-base-200/60">
-          <input type="radio" name="diet" class="sr-only"><div class="text-sm font-medium">Vegan</div><div class="text-xs text-muted">Rein pflanzlich</div></label>
+          <input type="radio" name="diet" class="sr-only"><div class="text-sm font-medium">Vegan</div><div class="text-xs text-muted">Plant-based only</div></label>
       </div>
     </div></div>
 
     <div class="card card-border"><div class="card-body p-5 gap-3">
-      <h2 class="font-medium text-sm">Ausgeschlossene Zutaten</h2>
+      <h2 class="font-medium text-sm">Excluded ingredients</h2>
       <div class="flex flex-wrap gap-2">
-        <span class="badge badge-outline gap-1 pr-1">Coriander<button class="btn btn-ghost btn-xs btn-circle size-4 min-h-0" aria-label="Entfernen"><i data-icon="x" class="size-3"></i></button></span>
+        <span class="badge badge-outline gap-1 pr-1">Coriander<button class="btn btn-ghost btn-xs btn-circle size-4 min-h-0" aria-label="Remove"><i data-icon="x" class="size-3"></i></button></span>
       </div>
-      <label class="input input-sm w-full sm:w-72"><i data-icon="plus" class="size-4 opacity-50"></i><input placeholder="Zutat ausschließen…"></label>
+      <label class="input input-sm w-full sm:w-72"><i data-icon="plus" class="size-4 opacity-50"></i><input placeholder="Exclude ingredient…"></label>
     </div></div>
 
     <div class="card card-border"><div class="card-body p-5 gap-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div><h2 class="font-medium text-sm">Konto</h2><p class="text-xs text-muted flex items-center gap-2">demo@schlemmerai.test <span class="badge badge-xs badge-success badge-soft">bestätigt</span></p></div>
-        <div class="flex gap-2"><button class="btn btn-sm btn-outline">Passwort ändern</button><button class="btn btn-sm btn-ghost">Abmelden</button></div>
+        <div><h2 class="font-medium text-sm">Account</h2><p class="text-xs text-muted flex items-center gap-2">demo@schlemmerai.test <span class="badge badge-xs badge-success badge-soft">confirmed</span></p></div>
+        <div class="flex gap-2"><button class="btn btn-sm btn-outline">Change password</button><button class="btn btn-sm btn-ghost">Sign out</button></div>
       </div>
       <div class="border-t border-base-300"></div>
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div><h2 class="font-medium text-sm text-error">Konto löschen</h2><p class="text-xs text-muted">Entfernt Vorrat, Rezepte und Chats endgültig.</p></div>
-        <button class="btn btn-sm btn-error btn-outline" onclick="dlgAccount.showModal()">Konto löschen</button>
+        <div><h2 class="font-medium text-sm text-error">Delete account</h2><p class="text-xs text-muted">Permanently removes your pantry, recipes, and chats.</p></div>
+        <button class="btn btn-sm btn-error btn-outline" onclick="dlgAccount.showModal()">Delete account</button>
       </div>
     </div></div>
 
-    <p class="text-xs text-subtle text-center pt-4"><a class="link link-hover">Impressum</a> · <a class="link link-hover">Datenschutz</a></p>
+    <p class="text-xs text-subtle text-center pt-4"><a class="link link-hover">Imprint</a> · <a class="link link-hover">Privacy</a></p>
   </div>
 </section>
 
-<!-- =================================================================== KOMPONENTEN -->
+<!-- =================================================================== COMPONENTS -->
 <section data-screen="ui" class="max-w-5xl px-4 lg:px-8 py-6 lg:py-10 space-y-10">
   <div>
-    <h1 class="text-2xl font-semibold tracking-tight">Komponenten &amp; Theme</h1>
-    <p class="text-sm text-muted">Übersicht der daisyUI-Bausteine im vorgeschlagenen Theme.</p>
+    <h1 class="text-2xl font-semibold tracking-tight">Components &amp; theme</h1>
+    <p class="text-sm text-muted">The daisyUI building blocks in the proposed theme.</p>
   </div>
 
   <div>
-    <h2 class="text-xs font-medium uppercase tracking-wide text-subtle mb-3">Farben</h2>
+    <h2 class="text-xs font-medium uppercase tracking-wide text-subtle mb-3">Colors</h2>
     <div class="grid grid-cols-3 sm:grid-cols-6 gap-3 text-xs">
       <div><div class="h-12 rounded-field border border-base-300 bg-base-100"></div>base-100</div>
       <div><div class="h-12 rounded-field border border-base-300 bg-base-200"></div>base-200</div>
@@ -489,44 +488,44 @@
   <div>
     <h2 class="text-xs font-medium uppercase tracking-wide text-subtle mb-3">Buttons</h2>
     <div class="flex flex-wrap gap-2 items-center">
-      <button class="btn btn-primary">Primär</button>
-      <button class="btn">Standard</button>
+      <button class="btn btn-primary">Primary</button>
+      <button class="btn">Default</button>
       <button class="btn btn-outline">Outline</button>
       <button class="btn btn-ghost">Ghost</button>
-      <button class="btn btn-error">Löschen</button>
-      <button class="btn btn-primary" disabled>Deaktiviert</button>
-      <button class="btn btn-primary"><span class="loading loading-spinner loading-sm"></span>Lädt</button>
-      <button class="btn btn-sm">Klein</button>
+      <button class="btn btn-error">Delete</button>
+      <button class="btn btn-primary" disabled>Disabled</button>
+      <button class="btn btn-primary"><span class="loading loading-spinner loading-sm"></span>Loading</button>
+      <button class="btn btn-sm">Small</button>
       <button class="btn btn-xs">XS</button>
     </div>
   </div>
 
   <div class="grid sm:grid-cols-2 gap-6">
     <div>
-      <h2 class="text-xs font-medium uppercase tracking-wide text-subtle mb-3">Formulare</h2>
+      <h2 class="text-xs font-medium uppercase tracking-wide text-subtle mb-3">Forms</h2>
       <div class="space-y-3">
-        <input class="input w-full" placeholder="Text-Eingabe">
-        <select class="select w-full"><option>Auswahl</option></select>
-        <textarea class="textarea w-full" placeholder="Textbereich"></textarea>
+        <input class="input w-full" placeholder="Text input">
+        <select class="select w-full"><option>Select</option></select>
+        <textarea class="textarea w-full" placeholder="Text area"></textarea>
         <div class="flex gap-6 items-center">
           <label class="flex gap-2 items-center text-sm"><input type="checkbox" class="checkbox checkbox-sm" checked>Checkbox</label>
           <label class="flex gap-2 items-center text-sm"><input type="radio" class="radio radio-sm" checked>Radio</label>
           <label class="flex gap-2 items-center text-sm"><input type="checkbox" class="toggle toggle-sm" checked>Toggle</label>
         </div>
-        <input class="input input-error w-full" value="Fehlerhafte Eingabe"><p class="text-xs text-error -mt-2">Bitte eine gültige E-Mail-Adresse eingeben.</p>
+        <input class="input input-error w-full" value="Invalid input"><p class="text-xs text-error -mt-2">Enter a valid email address.</p>
       </div>
     </div>
     <div>
       <h2 class="text-xs font-medium uppercase tracking-wide text-subtle mb-3">Badges &amp; Status</h2>
       <div class="flex flex-wrap gap-2 mb-4">
-        <span class="badge">Standard</span><span class="badge badge-outline">Outline</span><span class="badge badge-ghost">Ghost</span>
-        <span class="badge badge-accent badge-soft">Extra</span><span class="badge badge-success badge-soft">bestätigt</span><span class="badge badge-error badge-soft">Fehler</span>
+        <span class="badge">Default</span><span class="badge badge-outline">Outline</span><span class="badge badge-ghost">Ghost</span>
+        <span class="badge badge-accent badge-soft">Extra</span><span class="badge badge-success badge-soft">confirmed</span><span class="badge badge-error badge-soft">Error</span>
       </div>
       <div class="space-y-2 text-sm">
-        <div role="alert" class="alert alert-soft"><i data-icon="info" class="size-4"></i>Neutraler Hinweis</div>
-        <div role="alert" class="alert alert-success alert-soft"><i data-icon="check" class="size-4"></i>Rezept gespeichert.</div>
-        <div role="alert" class="alert alert-warning alert-soft"><i data-icon="mail" class="size-4"></i>E-Mail noch nicht bestätigt.</div>
-        <div role="alert" class="alert alert-error alert-soft"><i data-icon="alert" class="size-4"></i>Generierung fehlgeschlagen.</div>
+        <div role="alert" class="alert alert-soft"><i data-icon="info" class="size-4"></i>Neutral notice</div>
+        <div role="alert" class="alert alert-success alert-soft"><i data-icon="check" class="size-4"></i>Recipe saved.</div>
+        <div role="alert" class="alert alert-warning alert-soft"><i data-icon="mail" class="size-4"></i>Email not confirmed yet.</div>
+        <div role="alert" class="alert alert-error alert-soft"><i data-icon="alert" class="size-4"></i>Generation failed.</div>
       </div>
     </div>
   </div>
@@ -534,7 +533,7 @@
   <div>
     <h2 class="text-xs font-medium uppercase tracking-wide text-subtle mb-3">Toast</h2>
     <div class="relative h-20 rounded-box border border-dashed border-base-300">
-      <div class="toast toast-end absolute"><div class="alert text-sm shadow-lg"><i data-icon="check" class="size-4"></i>Rezept gespeichert.</div></div>
+      <div class="toast toast-end absolute"><div class="alert text-sm shadow-lg"><i data-icon="check" class="size-4"></i>Recipe saved.</div></div>
     </div>
   </div>
 </section>
@@ -544,10 +543,10 @@
 
   <!-- Mobile bottom tab bar -->
   <nav class="dock dock-md lg:hidden border-t border-base-300 bg-base-100 z-40">
-    <a href="#cook" data-nav="cook"><i data-icon="sparkles" class="size-5"></i><span class="dock-label">Kochen</span></a>
-    <a href="#pantry" data-nav="pantry"><i data-icon="package" class="size-5"></i><span class="dock-label">Vorrat</span></a>
-    <a href="#recipes" data-nav="recipes"><i data-icon="book" class="size-5"></i><span class="dock-label">Rezepte</span></a>
-    <a href="#settings" data-nav="settings"><i data-icon="sliders" class="size-5"></i><span class="dock-label">Einstellungen</span></a>
+    <a href="#cook" data-nav="cook"><i data-icon="sparkles" class="size-5"></i><span class="dock-label">Cook</span></a>
+    <a href="#pantry" data-nav="pantry"><i data-icon="package" class="size-5"></i><span class="dock-label">Pantry</span></a>
+    <a href="#recipes" data-nav="recipes"><i data-icon="book" class="size-5"></i><span class="dock-label">Recipes</span></a>
+    <a href="#settings" data-nav="settings"><i data-icon="sliders" class="size-5"></i><span class="dock-label">Settings</span></a>
   </nav>
 </div>
 </div>
@@ -561,33 +560,33 @@
     </div>
 
     <div data-auth="login" class="card card-border bg-base-100 shadow-xs"><div class="card-body p-6 gap-4">
-      <div class="text-center"><h1 class="text-xl font-semibold tracking-tight">Anmelden</h1></div>
-      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">E-Mail</legend><input type="email" class="input w-full" placeholder="du@beispiel.de"></fieldset>
+      <div class="text-center"><h1 class="text-xl font-semibold tracking-tight">Sign in</h1></div>
+      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">Email</legend><input type="email" class="input w-full" placeholder="you@example.com"></fieldset>
       <fieldset class="fieldset p-0">
-        <legend class="fieldset-legend pt-0 w-full flex justify-between">Passwort <a class="link link-hover font-normal text-muted">Vergessen?</a></legend>
+        <legend class="fieldset-legend pt-0 w-full flex justify-between">Password <a class="link link-hover font-normal text-muted">Forgot?</a></legend>
         <input type="password" class="input w-full">
       </fieldset>
-      <a href="#cook" class="btn btn-primary w-full">Anmelden</a>
-      <p class="text-sm text-center text-muted">Noch kein Konto? <a href="#register" class="link font-medium text-base-content">Registrieren</a></p>
+      <a href="#cook" class="btn btn-primary w-full">Sign in</a>
+      <p class="text-sm text-center text-muted">No account yet? <a href="#register" class="link font-medium text-base-content">Register</a></p>
     </div></div>
 
     <div data-auth="register" class="card card-border bg-base-100 shadow-xs"><div class="card-body p-6 gap-4">
-      <div class="text-center"><h1 class="text-xl font-semibold tracking-tight">Konto erstellen</h1></div>
-      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">E-Mail</legend><input type="email" class="input w-full" placeholder="du@beispiel.de"></fieldset>
-      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">Passwort</legend><input type="password" class="input w-full"><p class="label">Mindestens 10 Zeichen.</p></fieldset>
-      <a href="#verify" class="btn btn-primary w-full">Registrieren</a>
-      <p class="text-sm text-center text-muted">Schon dabei? <a href="#login" class="link font-medium text-base-content">Anmelden</a></p>
+      <div class="text-center"><h1 class="text-xl font-semibold tracking-tight">Create account</h1></div>
+      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">Email</legend><input type="email" class="input w-full" placeholder="you@example.com"></fieldset>
+      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">Password</legend><input type="password" class="input w-full"><p class="label">At least 10 characters.</p></fieldset>
+      <a href="#verify" class="btn btn-primary w-full">Register</a>
+      <p class="text-sm text-center text-muted">Already registered? <a href="#login" class="link font-medium text-base-content">Sign in</a></p>
     </div></div>
 
     <div data-auth="verify" class="card card-border bg-base-100 shadow-xs"><div class="card-body p-6 gap-4 items-center text-center">
       <span class="grid place-items-center size-12 rounded-full bg-base-200"><i data-icon="mail" class="size-5"></i></span>
-      <h1 class="text-xl font-semibold tracking-tight">Prüfe dein Postfach</h1>
-      <p class="text-sm text-muted">Wir haben einen Bestätigungslink an <b class="text-base-content">du@beispiel.de</b> geschickt. Vorrat und Rezepte kannst du schon nutzen – Generieren geht nach der Bestätigung.</p>
-      <a href="#cook" class="btn btn-outline w-full">Weiter zur App</a>
-      <button class="btn btn-ghost btn-sm">Link erneut senden</button>
+      <h1 class="text-xl font-semibold tracking-tight">Check your inbox</h1>
+      <p class="text-sm text-muted">We sent you a confirmation link. Open it to confirm your email address.</p>
+      <a href="#cook" class="btn btn-outline w-full">Continue to the app</a>
+      <button class="btn btn-ghost btn-sm">Send the link again</button>
     </div></div>
 
-    <p class="text-xs text-subtle text-center mt-6"><a class="link link-hover">Impressum</a> · <a class="link link-hover">Datenschutz</a></p>
+    <p class="text-xs text-subtle text-center mt-6"><a class="link link-hover">Imprint</a> · <a class="link link-hover">Privacy</a></p>
   </div>
 </div>
 
@@ -595,100 +594,100 @@
 <div id="public" class="min-h-dvh flex flex-col">
   <header class="h-14 border-b border-base-300 px-4 lg:px-8 flex items-center justify-between">
     <span class="flex items-center gap-2"><span class="grid place-items-center size-7 rounded-field bg-primary text-primary-content"><i data-icon="chef-hat" class="size-4"></i></span><span class="font-semibold tracking-tight">SchlemmerAI</span></span>
-    <a href="#login" class="btn btn-sm btn-ghost only-guest">Anmelden</a>
-    <a href="#cook" class="only-signedin grid place-items-center size-8 rounded-full bg-base-200 text-xs font-semibold" aria-label="Zur App">D</a>
+    <a href="#login" class="btn btn-sm btn-ghost only-guest">Sign in</a>
+    <a href="#cook" class="only-signedin grid place-items-center size-8 rounded-full bg-base-200 text-xs font-semibold" aria-label="Go to the app">D</a>
   </header>
   <main class="flex-1 w-full max-w-3xl mx-auto px-4 lg:px-8 py-8 lg:py-12">
-    <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">Rote-Linsen-Dal mit Spinat</h1>
+    <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">Red lentil dal with spinach</h1>
     <div class="flex flex-wrap gap-4 text-sm text-muted mt-2 mb-8">
-      <span class="flex items-center gap-1"><i data-icon="clock" class="size-4"></i>30 Min</span>
-      <span class="flex items-center gap-1"><i data-icon="users" class="size-4"></i>2 Portionen</span>
+      <span class="flex items-center gap-1"><i data-icon="clock" class="size-4"></i>30 min</span>
+      <span class="flex items-center gap-1"><i data-icon="users" class="size-4"></i>2 servings</span>
     </div>
-    <h2 class="font-semibold mb-3">Zutaten</h2>
+    <h2 class="font-semibold mb-3">Ingredients</h2>
     <ul class="list-disc list-outside ml-5 space-y-1 text-sm mb-8 marker:text-subtle">
-      <li>200 g rote Linsen</li><li>1 Zwiebel</li><li>2 Knoblauchzehen</li><li>2 cm Ingwer</li><li>400 g passierte Tomaten</li><li>100 g Babyspinat</li><li>200 ml Kokosmilch</li><li>1 TL Kurkuma</li>
+      <li>200 g red lentils</li><li>1 onion</li><li>2 garlic cloves</li><li>2 cm ginger</li><li>400 g passata</li><li>100 g baby spinach</li><li>200 ml coconut milk</li><li>1 tsp turmeric</li>
     </ul>
-    <h2 class="font-semibold mb-3">Zubereitung</h2>
+    <h2 class="font-semibold mb-3">Steps</h2>
     <ol class="space-y-4 text-sm">
-      <li class="flex gap-3"><span class="grid place-items-center size-6 shrink-0 rounded-full bg-base-200 text-xs font-medium">1</span><p class="pt-0.5">Zwiebel, Knoblauch und Ingwer fein hacken und in Öl glasig anschwitzen.</p></li>
-      <li class="flex gap-3"><span class="grid place-items-center size-6 shrink-0 rounded-full bg-base-200 text-xs font-medium">2</span><p class="pt-0.5">Kurkuma kurz mitrösten, dann Linsen, Tomaten und 400 ml Wasser zugeben.</p></li>
-      <li class="flex gap-3"><span class="grid place-items-center size-6 shrink-0 rounded-full bg-base-200 text-xs font-medium">3</span><p class="pt-0.5">15 Minuten köcheln lassen, bis die Linsen zerfallen. Kokosmilch einrühren.</p></li>
-      <li class="flex gap-3"><span class="grid place-items-center size-6 shrink-0 rounded-full bg-base-200 text-xs font-medium">4</span><p class="pt-0.5">Spinat unterheben, mit Salz und Pfeffer abschmecken.</p></li>
+      <li class="flex gap-3"><span class="grid place-items-center size-6 shrink-0 rounded-full bg-base-200 text-xs font-medium">1</span><p class="pt-0.5">Finely chop the onion, garlic, and ginger and soften them in oil.</p></li>
+      <li class="flex gap-3"><span class="grid place-items-center size-6 shrink-0 rounded-full bg-base-200 text-xs font-medium">2</span><p class="pt-0.5">Toast the turmeric briefly, then add the lentils, tomatoes, and 400 ml water.</p></li>
+      <li class="flex gap-3"><span class="grid place-items-center size-6 shrink-0 rounded-full bg-base-200 text-xs font-medium">3</span><p class="pt-0.5">Simmer for 15 minutes until the lentils break down. Stir in the coconut milk.</p></li>
+      <li class="flex gap-3"><span class="grid place-items-center size-6 shrink-0 rounded-full bg-base-200 text-xs font-medium">4</span><p class="pt-0.5">Fold in the spinach and season with salt and pepper.</p></li>
     </ol>
     <!-- Sign-up CTA: keep this recipe; after sign-up or login it is copied into the account -->
     <section class="only-guest mt-12 rounded-box bg-base-200 p-6">
-      <h2 class="text-lg font-semibold tracking-tight">Dieses Rezept behalten?</h2>
-      <p class="text-sm text-muted mt-1">Mit einem kostenlosen Konto landet es direkt in deinen Rezepten – und SchlemmerAI kocht ab dann mit dir.</p>
+      <h2 class="text-lg font-semibold tracking-tight">Keep this recipe?</h2>
+      <p class="text-sm text-muted mt-1">With a free account it goes straight into your recipes – and from then on SchlemmerAI cooks with you.</p>
       <div class="flex flex-col sm:flex-row sm:items-center gap-3 mt-5">
-        <a href="#register" class="btn btn-primary"><i data-icon="bookmark" class="size-4"></i>Kostenlos registrieren</a>
-        <p class="text-xs text-muted">Schon ein Konto? <a href="#login" class="link font-medium text-base-content">Anmelden und speichern</a></p>
+        <a href="#register" class="btn btn-primary"><i data-icon="bookmark" class="size-4"></i>Register for free</a>
+        <p class="text-xs text-muted">Already have an account? <a href="#login" class="link font-medium text-base-content">Sign in and save</a></p>
       </div>
     </section>
     <!-- Signed in: no sign-up pitch, just save (copies the recipe into the account) -->
     <div class="only-signedin hidden lg:flex mt-12">
-      <button type="button" class="btn btn-primary"><i data-icon="bookmark" class="size-4"></i>In meine Rezepte speichern</button>
+      <button type="button" class="btn btn-primary"><i data-icon="bookmark" class="size-4"></i>Save to my recipes</button>
     </div>
   </main>
   <!-- Phones, signed in: one save button at the bottom -->
   <div class="only-signedin lg:hidden sticky bottom-0 border-t border-base-300 bg-base-100 px-4 pt-2.5 pb-5">
-    <button type="button" class="btn btn-primary w-full h-12"><i data-icon="bookmark" class="size-4"></i>In meine Rezepte speichern</button>
+    <button type="button" class="btn btn-primary w-full h-12"><i data-icon="bookmark" class="size-4"></i>Save to my recipes</button>
   </div>
   <!-- Phones: the CTA stays reachable at the bottom -->
   <div class="only-guest lg:hidden sticky bottom-0 flex items-center gap-3 border-t border-base-300 bg-base-100 px-4 pt-2.5 pb-5">
-    <div class="min-w-0 flex-1"><p class="text-sm font-medium">Rezept in dein Konto übernehmen</p><p class="text-xs text-muted">Kostenlos, nur E-Mail und Passwort</p></div>
-    <a href="#register" class="btn btn-primary"><i data-icon="bookmark" class="size-4"></i>Speichern</a>
+    <div class="min-w-0 flex-1"><p class="text-sm font-medium">Keep this recipe in your account</p><p class="text-xs text-muted">Free, just email and password</p></div>
+    <a href="#register" class="btn btn-primary"><i data-icon="bookmark" class="size-4"></i>Save</a>
   </div>
-  <footer class="text-xs text-subtle px-4 lg:px-8 py-6 text-center"><a class="link link-hover" onclick="dlgReport.showModal()">Rezept melden</a> · <a class="link link-hover">Impressum</a> · <a class="link link-hover">Datenschutz</a></footer>
+  <footer class="text-xs text-subtle px-4 lg:px-8 py-6 text-center"><a class="link link-hover" onclick="dlgReport.showModal()">Report recipe</a> · <a class="link link-hover">Imprint</a> · <a class="link link-hover">Privacy</a></footer>
 </div>
 
 <!-- =================================================================== DIALOGS -->
 <dialog id="dlgReport" class="modal modal-bottom sm:modal-middle">
   <div class="modal-box max-w-md">
-    <h3 class="font-semibold">Rezept melden</h3>
+    <h3 class="font-semibold">Report recipe</h3>
     <form method="dialog" class="space-y-3 mt-3">
-      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">Grund</legend>
-        <select class="select select-sm w-full"><option>Rechtswidriger Inhalt</option><option>Beleidigung oder Hass</option><option>Spam oder Werbung</option><option>Sonstiges</option></select></fieldset>
-      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">Beschreibung</legend>
-        <textarea class="textarea textarea-sm w-full" rows="3" placeholder="Was ist das Problem?"></textarea></fieldset>
-      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">E-Mail für Rückfragen (optional)</legend>
+      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">Reason</legend>
+        <select class="select select-sm w-full"><option>Illegal content</option><option>Insult or hate</option><option>Spam or advertising</option><option>Other</option></select></fieldset>
+      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">Description</legend>
+        <textarea class="textarea textarea-sm w-full" rows="3" placeholder="What is the problem?"></textarea></fieldset>
+      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">Email for follow-up questions (optional)</legend>
         <input type="email" class="input input-sm w-full"></fieldset>
-      <label class="flex items-start gap-2 text-xs"><input type="checkbox" class="checkbox checkbox-xs mt-0.5">Ich versichere, dass meine Angaben nach bestem Wissen richtig und vollständig sind.</label>
-      <div class="modal-action mt-2"><button class="btn btn-sm btn-ghost">Abbrechen</button><button class="btn btn-sm btn-primary">Meldung senden</button></div>
+      <label class="flex items-start gap-2 text-xs"><input type="checkbox" class="checkbox checkbox-xs mt-0.5">I confirm that my information is correct and complete to the best of my knowledge.</label>
+      <div class="modal-action mt-2"><button class="btn btn-sm btn-ghost">Cancel</button><button class="btn btn-sm btn-primary">Send report</button></div>
     </form>
   </div>
-  <form method="dialog" class="modal-backdrop"><button>schließen</button></form>
+  <form method="dialog" class="modal-backdrop"><button>close</button></form>
 </dialog>
 <dialog id="dlgShare" class="modal modal-bottom sm:modal-middle">
   <div class="modal-box max-w-md">
-    <h3 class="font-semibold">Rezept teilen</h3>
+    <h3 class="font-semibold">Share recipe</h3>
     <label class="flex items-center justify-between gap-4 mt-4 text-sm">
-      <span><span class="font-medium">Öffentlicher Link</span><span class="block text-xs text-muted">Jeder mit dem Link kann das Rezept ansehen.</span></span>
+      <span><span class="font-medium">Public link</span><span class="block text-xs text-muted">Anyone with the link can view the recipe.</span></span>
       <input type="checkbox" class="toggle toggle-sm" checked>
     </label>
     <div class="join w-full mt-4">
       <input class="input input-sm join-item w-full font-mono text-xs" readonly value="https://schlemmerai.example/r/k3J9xQ2mVb7Lp">
-      <button class="btn btn-sm join-item"><i data-icon="copy" class="size-4"></i>Kopieren</button>
+      <button class="btn btn-sm join-item"><i data-icon="copy" class="size-4"></i>Copy</button>
     </div>
-    <div class="modal-action"><form method="dialog"><button class="btn btn-sm">Fertig</button></form></div>
+    <div class="modal-action"><form method="dialog"><button class="btn btn-sm">Done</button></form></div>
   </div>
-  <form method="dialog" class="modal-backdrop"><button>schließen</button></form>
+  <form method="dialog" class="modal-backdrop"><button>close</button></form>
 </dialog>
 <dialog id="dlgRecipe" class="modal modal-bottom sm:modal-middle">
   <div class="modal-box max-w-sm">
-    <h3 class="font-semibold">Rezept löschen?</h3>
-    <p class="text-sm text-muted mt-2">„Rote-Linsen-Dal mit Spinat" und der zugehörige Chat werden entfernt.</p>
-    <div class="modal-action"><form method="dialog" class="flex gap-2"><button class="btn btn-sm btn-ghost">Abbrechen</button><button class="btn btn-sm btn-error">Löschen</button></form></div>
+    <h3 class="font-semibold">Delete recipe?</h3>
+    <p class="text-sm text-muted mt-2">“Red lentil dal with spinach” and its chat will be removed.</p>
+    <div class="modal-action"><form method="dialog" class="flex gap-2"><button class="btn btn-sm btn-ghost">Cancel</button><button class="btn btn-sm btn-error">Delete</button></form></div>
   </div>
-  <form method="dialog" class="modal-backdrop"><button>schließen</button></form>
+  <form method="dialog" class="modal-backdrop"><button>close</button></form>
 </dialog>
 <dialog id="dlgAccount" class="modal modal-bottom sm:modal-middle">
   <div class="modal-box max-w-sm">
-    <h3 class="font-semibold">Konto endgültig löschen?</h3>
-    <p class="text-sm text-muted mt-2">Vorrat, Rezepte, Chats und Einstellungen werden gelöscht. Das lässt sich nicht rückgängig machen.</p>
-    <fieldset class="fieldset mt-2"><legend class="fieldset-legend">Passwort zur Bestätigung</legend><input type="password" class="input input-sm w-full"></fieldset>
-    <div class="modal-action"><form method="dialog" class="flex gap-2"><button class="btn btn-sm btn-ghost">Abbrechen</button><button class="btn btn-sm btn-error">Konto löschen</button></form></div>
+    <h3 class="font-semibold">Delete your account permanently?</h3>
+    <p class="text-sm text-muted mt-2">Your pantry, recipes, chats, and settings will be deleted. This cannot be undone.</p>
+    <fieldset class="fieldset mt-2"><legend class="fieldset-legend">Password to confirm</legend><input type="password" class="input input-sm w-full"></fieldset>
+    <div class="modal-action"><form method="dialog" class="flex gap-2"><button class="btn btn-sm btn-ghost">Cancel</button><button class="btn btn-sm btn-error">Delete account</button></form></div>
   </div>
-  <form method="dialog" class="modal-backdrop"><button>schließen</button></form>
+  <form method="dialog" class="modal-backdrop"><button>close</button></form>
 </dialog>
 
 <!-- =================================================================== MOCKUP CONTROLS (not part of the design) -->
@@ -696,17 +695,17 @@
   <summary class="btn btn-sm border-dashed border-base-content/30 bg-base-100 shadow-lg"><i data-icon="palette" class="size-4"></i>Mockup</summary>
   <div class="dropdown-content mb-2 w-64 rounded-box border border-base-300 bg-base-100 shadow-xl p-3 text-sm space-y-3">
     <div>
-      <div class="text-xs text-subtle mb-1">Ansicht</div>
+      <div class="text-xs text-subtle mb-1">View</div>
       <ul class="menu menu-sm p-0 w-full">
-        <li><a href="#cook">Kochen</a></li><li><a href="#pantry">Vorrat</a></li><li><a href="#recipes">Rezepte</a></li>
-        <li><a href="#recipe">Rezept-Detail</a></li><li><a href="#edit">Rezept bearbeiten</a></li><li><a href="#settings">Einstellungen</a></li>
-        <li><a href="#login">Anmelden</a></li><li><a href="#register">Registrieren</a></li><li><a href="#verify">E-Mail bestätigen</a></li>
-        <li><a href="#shared">Geteiltes Rezept (öffentlich)</a></li>
-        <li><a href="#ui">Komponenten &amp; Theme</a></li>
+        <li><a href="#cook">Cook</a></li><li><a href="#pantry">Pantry</a></li><li><a href="#recipes">Recipes</a></li>
+        <li><a href="#recipe">Recipe detail</a></li><li><a href="#edit">Edit recipe</a></li><li><a href="#settings">Settings</a></li>
+        <li><a href="#login">Sign in</a></li><li><a href="#register">Register</a></li><li><a href="#verify">Confirm email</a></li>
+        <li><a href="#shared">Shared recipe (public)</a></li>
+        <li><a href="#ui">Components &amp; theme</a></li>
       </ul>
     </div>
     <details class="border-t border-base-300 pt-3">
-      <summary class="text-xs text-subtle cursor-pointer">Szenarien aus dem Plan</summary>
+      <summary class="text-xs text-subtle cursor-pointer">Scenarios from the plan</summary>
       <!-- One entry per plan scenario: the view it plays out in, checked by scripts/check_mockup_scenarios.py -->
       <ul class="menu menu-xs p-0 w-full max-h-64 overflow-y-auto flex-nowrap font-mono">
           <li><a href="#s=recipes_newest_first" data-scenario="recipes_newest_first" data-view="recipes">recipes_newest_first</a></li>
@@ -740,16 +739,16 @@
       </ul>
     </details>
     <div class="border-t border-base-300 pt-3 space-y-2">
-      <div class="text-xs text-subtle">Zustand</div>
-      <label class="flex items-center justify-between">E-Mail unbestätigt <input type="checkbox" class="toggle toggle-xs" data-state="s-unverified"></label>
-      <label class="flex items-center justify-between">Angemeldet (geteiltes Rezept) <input type="checkbox" class="toggle toggle-xs" data-state="s-signedin"></label>
-      <label class="flex items-center justify-between">Vorrat reicht nicht aus <input type="checkbox" class="toggle toggle-xs" data-state="s-insufficient"></label>
-      <label class="flex items-center justify-between">Generierung läuft <input type="checkbox" class="toggle toggle-xs" data-state="s-generating"></label>
-      <label class="flex items-center justify-between">Tageslimit erreicht <input type="checkbox" class="toggle toggle-xs" data-state="s-limit"></label>
-      <label class="flex items-center justify-between">Optionen aufgeklappt <input type="checkbox" class="toggle toggle-xs" data-state="s-options-open"></label>
-      <label class="flex items-center justify-between">Keine Rezepte <input type="checkbox" class="toggle toggle-xs" data-state="s-no-recipes"></label>
-      <label class="flex items-center justify-between">Nur Favoriten <input type="checkbox" class="toggle toggle-xs" data-state="s-favorites"></label>
-      <label class="flex items-center justify-between">Dunkles Theme <input type="checkbox" class="toggle toggle-xs" id="darkToggle"></label>
+      <div class="text-xs text-subtle">State</div>
+      <label class="flex items-center justify-between">Email unconfirmed <input type="checkbox" class="toggle toggle-xs" data-state="s-unverified"></label>
+      <label class="flex items-center justify-between">Signed in (shared recipe) <input type="checkbox" class="toggle toggle-xs" data-state="s-signedin"></label>
+      <label class="flex items-center justify-between">Pantry not enough <input type="checkbox" class="toggle toggle-xs" data-state="s-insufficient"></label>
+      <label class="flex items-center justify-between">Generating <input type="checkbox" class="toggle toggle-xs" data-state="s-generating"></label>
+      <label class="flex items-center justify-between">Daily limit reached <input type="checkbox" class="toggle toggle-xs" data-state="s-limit"></label>
+      <label class="flex items-center justify-between">Options open <input type="checkbox" class="toggle toggle-xs" data-state="s-options-open"></label>
+      <label class="flex items-center justify-between">No recipes <input type="checkbox" class="toggle toggle-xs" data-state="s-no-recipes"></label>
+      <label class="flex items-center justify-between">Favorites only <input type="checkbox" class="toggle toggle-xs" data-state="s-favorites"></label>
+      <label class="flex items-center justify-between">Dark theme <input type="checkbox" class="toggle toggle-xs" id="darkToggle"></label>
     </div>
   </div>
 </details>
@@ -759,34 +758,34 @@
   // Pantry chips
   const pantry = ["Bell pepper", "Black pepper", "Butter", "Canned tomatoes", "Carrots", "Eggs", "Flour", "Garlic", "Lemon", "Milk", "Olive oil", "Onions", "Paprika powder", "Parmesan", "Pasta", "Potatoes", "Rice", "Salt", "Sugar", "Vegetable oil", "Water"];
   document.getElementById("pantry-chips").innerHTML = pantry.map(n =>
-    `<span class="badge badge-lg badge-outline gap-1 pr-1 font-normal">${n}<button class="btn btn-ghost btn-xs btn-circle size-5 min-h-0" aria-label="${n} entfernen"><i data-icon="x" class="size-3"></i></button></span>`
+    `<span class="badge badge-lg badge-outline gap-1 pr-1 font-normal">${n}<button class="btn btn-ghost btn-xs btn-circle size-5 min-h-0" aria-label="Remove ${n}"><i data-icon="x" class="size-3"></i></button></span>`
   ).join("");
-  // Cooking options in the composer (Ernährung · Zeit · Personen / Ohne · Nur Vorrat)
+  // Cooking options in the composer (Diet · Time · Servings / Without · Pantry only)
   const OPT = "flex items-center gap-1.5 w-full min-h-11 px-2.5 py-1 rounded-[10px] border border-base-300 bg-base-100 hover:bg-base-200 text-left cursor-pointer";
   const optBtn = (cap, val) => `<span class="flex-1 min-w-0 flex flex-col leading-tight"><span class="text-[11px] text-muted">${cap}</span><span class="text-[13px] font-medium truncate">${val}</span></span><i data-icon="chevron-down" class="size-3.5 opacity-50"></i>`;
   const avoided = ["Coriander"];
   document.querySelectorAll("[data-options]").forEach(el => el.innerHTML = `
-    <button type="button" class="${OPT}" aria-label="Ernährungsweise: Omnivor">${optBtn("Ernährung", "Omnivor")}</button>
+    <button type="button" class="${OPT}" aria-label="Diet: Omnivore">${optBtn("Diet", "Omnivore")}</button>
     <div class="dropdown dropdown-top">
-      <button type="button" tabindex="0" class="${OPT}" aria-label="Zeitbudget: 30 Minuten">${optBtn("Zeit", "30 Min")}</button>
-      <ul tabindex="0" class="dropdown-content menu menu-sm z-30 w-32 mb-1 rounded-box border border-base-300 bg-base-100 shadow-lg p-1"><li><a>Egal</a></li><li><a>15 Min</a></li><li><a class="bg-base-200 font-medium">30 Min</a></li><li><a>45 Min</a></li><li><a>60 Min</a></li></ul>
+      <button type="button" tabindex="0" class="${OPT}" aria-label="Time budget: 30 minutes">${optBtn("Time", "30 min")}</button>
+      <ul tabindex="0" class="dropdown-content menu menu-sm z-30 w-32 mb-1 rounded-box border border-base-300 bg-base-100 shadow-lg p-1"><li><a>Any</a></li><li><a>15 min</a></li><li><a class="bg-base-200 font-medium">30 min</a></li><li><a>45 min</a></li><li><a>60 min</a></li></ul>
     </div>
-    <button type="button" class="${OPT}" aria-label="Personen: 2">${optBtn("Personen", "2")}</button>
+    <button type="button" class="${OPT}" aria-label="Servings: 2">${optBtn("Servings", "2")}</button>
     <div class="dropdown dropdown-top col-span-2">
-      <button type="button" tabindex="0" class="${OPT}" aria-label="Ohne: ${avoided.join(", ")}">${optBtn("Ohne", avoided.join(", "))}</button>
+      <button type="button" tabindex="0" class="${OPT}" aria-label="Without: ${avoided.join(", ")}">${optBtn("Without", avoided.join(", "))}</button>
       <div tabindex="0" class="dropdown-content z-30 w-96 max-w-[calc(100vw-2rem)] mb-1 rounded-box border border-base-300 bg-base-100 shadow-lg p-4 text-sm">
-        <h3 class="font-semibold mb-3">Ohne diese Zutaten</h3>
-        <div class="flex flex-wrap gap-1.5 mb-4">${avoided.map(n => `<span class="badge badge-outline h-8 gap-1 pr-0.5">${n}<button class="btn btn-ghost btn-xs btn-circle" aria-label="${n} nicht mehr meiden"><i data-icon="x" class="size-3"></i></button></span>`).join("")}</div>
-        <label class="input input-sm w-full"><i data-icon="plus" class="size-4 opacity-50"></i><input placeholder="Andere Zutat…" aria-label="Andere Zutat meiden"></label>
+        <h3 class="font-semibold mb-3">Without these ingredients</h3>
+        <div class="flex flex-wrap gap-1.5 mb-4">${avoided.map(n => `<span class="badge badge-outline h-8 gap-1 pr-0.5">${n}<button class="btn btn-ghost btn-xs btn-circle" aria-label="Stop avoiding ${n}"><i data-icon="x" class="size-3"></i></button></span>`).join("")}</div>
+        <label class="input input-sm w-full"><i data-icon="plus" class="size-4 opacity-50"></i><input placeholder="Another ingredient…" aria-label="Avoid another ingredient"></label>
       </div>
     </div>
-    <label class="${OPT} has-[:checked]:border-accent has-[:checked]:bg-accent/15"><span class="flex-1 text-[13px] font-medium">Nur Vorrat</span><input type="checkbox" class="toggle toggle-xs"></label>`);
+    <label class="${OPT} has-[:checked]:border-accent has-[:checked]:bg-accent/15"><span class="flex-1 text-[13px] font-medium">Pantry only</span><input type="checkbox" class="toggle toggle-xs"></label>`);
 
-  // Recipe list menu (Rezepte): default "Alle", new list inline
-  const lists = [["Alle", 5, true], ["Will ich kochen", 1], ["Habe ich gekocht", 3]];
+  // Recipe list menu (Recipes): default "All", new list inline
+  const lists = [["All", 5, true], ["Want to cook", 1], ["Cooked", 3]];
   document.querySelectorAll("[data-list-menu]").forEach(el => el.innerHTML =
     lists.map(([n, c, on]) => `<li><a class="justify-between${on ? " font-medium" : ""}"><span class="flex items-center gap-2"><span class="w-4">${on ? '<i data-icon="check" class="size-4"></i>' : ""}</span>${n}</span><span class="text-xs text-muted">${c}</span></a></li>`).join("") +
-    `<li class="border-t border-base-300 mt-1 pt-1"><a><i data-icon="plus" class="size-4"></i>Neue Liste…</a></li>`);
+    `<li class="border-t border-base-300 mt-1 pt-1"><a><i data-icon="plus" class="size-4"></i>New list…</a></li>`);
 
   const savedRecipes = [...document.querySelectorAll('#saved-recipes li > a')];
   const suggestions = document.querySelector('[data-saved-suggestions]');
@@ -808,7 +807,7 @@
     if (toggle) toggle.checked = on;
     if (name === "s-insufficient") {
       document.getElementById('insufficient-pantry').hidden = !on;
-      document.getElementById('wish').textContent = on ? "Etwas Schnelles mit Linsen" : "Etwas Schnelles mit Nudeln";
+      document.getElementById('wish').textContent = on ? "Something quick with lentils" : "Something quick with pasta";
       document.getElementById('recipe-batch').hidden = on;
       document.querySelector('.composer details').open = on;
       document.querySelector('[data-options] input[type="checkbox"]').checked = on;
