@@ -13,8 +13,8 @@ specifications say what they do. `docs/design/mockup.html#s=<scenario>` and
 1. Find the scenarios the request touches: open their views, and search the
    plan stories and `docs/specs/` for them. A scenario in a plan story is not
    built yet; a scenario named by its test in a specification is built.
-2. Change both mockups the same way, in German, with their shared sample
-   data. Keep the patterns of `docs/decisions/ui-components.md`; a request
+2. Change both mockups the same way, in German, showing the demo user of
+   `backend/accounts/demo.py`; a change to that data changes `demo.py` too. Keep the patterns of `docs/decisions/ui-components.md`; a request
    against one is a decision change and needs the owner's agreement first.
 3. Carry the change where it belongs:
    - Look only (layout, wording, styling): the mockups alone. A built screen
