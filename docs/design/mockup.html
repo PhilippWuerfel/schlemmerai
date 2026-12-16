@@ -41,6 +41,9 @@
   body.s-no-recipes .only-no-recipes { display: block !important; }
   body.s-no-recipes [data-hide-without-recipes] { display: none !important; }
   body.s-favorites #saved-recipes li:not([data-favorite]) { display: none; }
+  .only-failed { display: none !important; }
+  body.s-failed .only-failed { display: flex !important; }
+  body.s-failed [data-batch-later] { display: none !important; }
   .caret::after { content: "▍"; animation: blink 1s steps(1) infinite; margin-left: 1px; opacity: .6; }
   @keyframes blink { 50% { opacity: 0; } }
 </style>
@@ -130,7 +133,7 @@
             </button>
             <button class="btn btn-ghost btn-sm btn-square m-2 text-muted" aria-label="Save Lemon pasta with spinach"><i data-icon="bookmark" class="size-4"></i></button>
           </article>
-          <article class="rounded-box border border-base-300 flex flex-col">
+          <article data-batch-later class="rounded-box border border-base-300 flex flex-col">
             <div class="flex items-start">
               <button class="flex-1 min-w-0 text-left p-3.5 pr-1">
                 <span class="block font-semibold text-sm leading-snug">Pepper and tomato pasta</span>
@@ -141,7 +144,7 @@
             </div>
             <a href="#recipe" class="mt-auto flex items-center gap-1.5 px-3.5 py-2 border-t border-base-300 text-xs font-medium text-success"><i data-icon="check" class="size-3.5"></i>Saved</a>
           </article>
-          <article class="rounded-box border border-base-300 flex items-start">
+          <article data-batch-later class="rounded-box border border-base-300 flex items-start">
             <button class="flex-1 min-w-0 text-left p-3.5 pr-1">
               <span class="block font-semibold text-sm leading-snug">Pasta e ceci</span>
               <span class="flex items-center gap-1 text-xs text-muted mt-1"><i data-icon="clock" class="size-3.5"></i>30 min · Silky, with rosemary</span>
@@ -151,8 +154,10 @@
           </article>
         </div>
 
+        <div role="alert" class="only-failed alert alert-error alert-soft text-sm"><i data-icon="alert" class="size-4"></i><span>Generation failed after one recipe. Send your wish again to get three.</span></div>
+
         <!-- Opened option: the whole recipe, with save and "want to cook" -->
-        <article class="card card-border bg-base-100 shadow-xs">
+        <article data-batch-later class="card card-border bg-base-100 shadow-xs">
           <div class="card-body p-5 gap-4">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
@@ -726,6 +731,7 @@
           <li><a href="#s=composer_starts_from_preferences" data-scenario="composer_starts_from_preferences" data-view="cook" data-states="s-options-open">composer_starts_from_preferences</a></li>
           <li><a href="#s=wish_yields_three_cards" data-scenario="wish_yields_three_cards" data-view="cook">wish_yields_three_cards</a></li>
           <li><a href="#s=no_double_send" data-scenario="no_double_send" data-view="cook" data-states="s-generating">no_double_send</a></li>
+          <li><a href="#s=failed_batch_keeps_cards" data-scenario="failed_batch_keeps_cards" data-view="cook" data-states="s-failed">failed_batch_keeps_cards</a></li>
           <li><a href="#s=pantry_only_insufficient" data-scenario="pantry_only_insufficient" data-view="cook" data-states="s-insufficient">pantry_only_insufficient</a></li>
           <li><a href="#s=options_collapse_after_results" data-scenario="options_collapse_after_results" data-view="cook">options_collapse_after_results</a></li>
           <li><a href="#s=open_option" data-scenario="open_option" data-view="cook">open_option</a></li>
@@ -755,6 +761,7 @@
       <label class="flex items-center justify-between">Pantry not enough <input type="checkbox" class="toggle toggle-xs" data-state="s-insufficient"></label>
       <label class="flex items-center justify-between">Generating <input type="checkbox" class="toggle toggle-xs" data-state="s-generating"></label>
       <label class="flex items-center justify-between">Daily limit reached <input type="checkbox" class="toggle toggle-xs" data-state="s-limit"></label>
+      <label class="flex items-center justify-between">Batch failed <input type="checkbox" class="toggle toggle-xs" data-state="s-failed"></label>
       <label class="flex items-center justify-between">Options open <input type="checkbox" class="toggle toggle-xs" data-state="s-options-open"></label>
       <label class="flex items-center justify-between">No recipes <input type="checkbox" class="toggle toggle-xs" data-state="s-no-recipes"></label>
       <label class="flex items-center justify-between">Favorites only <input type="checkbox" class="toggle toggle-xs" data-state="s-favorites"></label>
