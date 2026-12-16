@@ -32,7 +32,8 @@ survive a later move to another frontend framework.
   a choice) in a three-column grid.
 - **Mockups:** `docs/design/mockup.html` (desktop and responsive) and
   `docs/design/mockup-mobile.html` (phone frames) are the reference for
-  screens. A design change updates both mockups, and the plan and
+  screens that are not built yet. For built screens the app is the
+  reference, and the mockups follow it. A design change updates both mockups, and the plan and
   decisions where it changes scope or behavior. Each plan scenario with a
   screen has a view in both mockups, opened with `#s=<scenario>`;
   `scripts/check_mockup_scenarios.py` checks this in pre-commit.

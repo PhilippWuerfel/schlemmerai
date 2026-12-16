@@ -46,9 +46,11 @@
 <figure data-scenarios="composer_starts_from_preferences suggestions_from_saved">
 <div class="phone">
   <div data-statusbar></div>
+  <div data-appbar></div>
   <div class="screen px-4">
+    <h1 class="text-2xl font-semibold tracking-tight pt-6 pb-4">Cook</h1>
     <section data-saved-suggestions hidden>
-      <h2 class="font-semibold py-2">From your recipes</h2>
+      <h2 class="font-semibold pb-2">From your recipes</h2>
       <div data-cards class="space-y-2"></div>
       <template>
         <article class="rounded-box border border-base-300 p-4">
@@ -132,7 +134,8 @@
 <figure>
 <div class="phone relative">
   <div data-statusbar></div>
-  <div class="screen px-4"><div class="h-10 flex items-center"><h2 class="font-semibold">Cook</h2></div></div>
+  <div data-appbar></div>
+  <div class="screen px-4"><h1 class="text-2xl font-semibold tracking-tight pt-6 pb-4">Cook</h1></div>
   <div data-composer></div>
   <div data-dock="cook"></div>
   <div class="absolute inset-0 z-50 bg-black/40"></div>
@@ -150,8 +153,9 @@
 <figure data-scenarios="pantry_only_insufficient">
 <div class="phone">
   <div data-statusbar></div>
+  <div data-appbar></div>
   <div class="screen px-4">
-    <h2 class="font-semibold py-3">Cook</h2>
+    <h1 class="text-2xl font-semibold tracking-tight pt-6 pb-4">Cook</h1>
     <p class="rounded-box bg-base-200 p-3 text-sm mb-3">Something quick with lentils</p>
     <p class="text-sm">Your pantry is not enough for three different recipes for this wish. Add ingredients to your pantry or turn off “Pantry only”.</p>
   </div>
@@ -165,19 +169,26 @@
 <figure>
 <div class="phone">
   <div data-statusbar></div>
+  <div data-appbar></div>
   <div class="screen px-4">
-    <div class="h-10 flex items-center justify-between"><h2 class="font-semibold">Pantry</h2><span class="text-xs text-muted">21 ingredients</span></div>
-    <div class="flex flex-wrap gap-2 pt-1 pb-4" data-pantry></div>
+    <div class="flex items-end justify-between pt-6 pb-4"><h1 class="text-2xl font-semibold tracking-tight">Pantry</h1><span class="text-sm text-muted">21 ingredients</span></div>
+    <div class="flex flex-wrap gap-2 pb-4" data-pantry></div>
   </div>
   <div class="relative shrink-0 px-3 py-2 border-t border-base-300 bg-base-100">
-    <!-- Autocomplete opens upward; best match sits next to the field -->
+    <!-- Autocomplete opens upward; "Add" and the best match sit next to the field -->
     <ul class="menu w-[calc(100%-1.5rem)] absolute left-3 right-3 bottom-full mb-1 z-20 rounded-box border border-base-300 bg-base-100 shadow-lg p-1 text-sm">
-      <li><a class="justify-between py-3"><span><b>Len</b>tils, canned</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
-      <li><a class="justify-between py-3"><span><b>Len</b>tils, brown</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
-      <li><a class="justify-between py-3 bg-base-200"><span><b>Len</b>tils, red</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
+      <li><a class="justify-between py-3"><span>Marzipan stollen (yeast dough)</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
+      <li><a class="justify-between py-3"><span>Quark stollen (cake batter)</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
+      <li><a class="justify-between py-3"><span>Wholemeal yeast stollen</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
+      <li><a class="justify-between py-3"><span>Lentil mature, canned, drained</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
+      <li><a class="justify-between py-3"><span>Lentils sprouted raw</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
+      <li><a class="justify-between py-3"><span>Lentil red mature</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
+      <li><a class="justify-between py-3"><span>Lentil mature</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
+      <li><a class="justify-between py-3"><span>Lentil flour</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
+      <li><a class="justify-between py-3 bg-base-200"><span>Add “len”</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
     </ul>
     <form class="flex items-center gap-2" onsubmit="return false">
-      <label class="input w-full rounded-full"><i data-icon="plus" class="size-4 opacity-50"></i><input value="len" placeholder="Add ingredient"></label>
+      <label class="input w-full rounded-full"><i data-icon="search" class="size-4 opacity-50"></i><input value="len" placeholder="Add ingredient…"></label>
     </form>
   </div>
   <div data-dock="pantry"></div>
@@ -189,8 +200,9 @@
 <figure data-scenarios="recipes_newest_first">
 <div class="phone">
   <div data-statusbar></div>
+  <div data-appbar></div>
   <div class="screen px-4">
-    <div class="h-12 flex items-center justify-between mb-1"><h2 class="font-semibold">Recipes</h2>
+    <div class="flex items-center justify-between pt-6 pb-4"><h1 class="text-2xl font-semibold tracking-tight">Recipes</h1>
       <div class="flex items-center gap-1.5">
         <button class="btn btn-sm h-10 rounded-full font-normal" aria-haspopup="menu"><i data-icon="bookmark" class="size-3.5"></i>All<i data-icon="chevron-down" class="size-3.5 opacity-60"></i></button>
         <label class="btn btn-sm btn-square size-10 rounded-full text-muted has-[:checked]:bg-accent/15 has-[:checked]:text-accent has-[:checked]:border-transparent"><input type="checkbox" class="hidden" aria-label="Favorites only"><i data-icon="star" class="size-4"></i></label>
@@ -212,14 +224,15 @@
 <figure data-scenarios="recipes_filter_by_list default_lists">
 <div class="phone relative">
   <div data-statusbar></div>
+  <div data-appbar></div>
   <div class="screen px-4">
-    <div class="h-12 flex items-center justify-between mb-1"><h2 class="font-semibold">Recipes</h2>
+    <div class="flex items-center justify-between pt-6 pb-4"><h1 class="text-2xl font-semibold tracking-tight">Recipes</h1>
       <div class="flex items-center gap-1.5">
         <button class="btn btn-sm h-10 rounded-full font-normal bg-accent/15 text-accent border-transparent"><i data-icon="bookmark" class="size-3.5"></i>Want to cook<i data-icon="chevron-down" class="size-3.5 opacity-60"></i></button>
         <label class="btn btn-sm btn-square size-10 rounded-full text-muted"><input type="checkbox" class="hidden" aria-label="Favorites only"><i data-icon="star" class="size-4"></i></label>
       </div>
     </div>
-    <ul class="menu w-64 absolute right-4 top-24 z-20 rounded-box border border-base-300 bg-base-100 shadow-lg p-1 text-sm">
+    <ul class="menu w-64 absolute right-4 top-[13.5rem] z-20 rounded-box border border-base-300 bg-base-100 shadow-lg p-1 text-sm">
       <li><a class="justify-between min-h-10"><span class="flex items-center gap-2"><span class="w-4"></span>All</span><span class="text-xs text-muted">5</span></a></li>
       <li><a class="justify-between min-h-10 font-medium"><span class="flex items-center gap-2"><i data-icon="check" class="size-4"></i>Want to cook</span><span class="text-xs text-muted">1</span></a></li>
       <li><a class="justify-between min-h-10"><span class="flex items-center gap-2"><span class="w-4"></span>Cooked</span><span class="text-xs text-muted">3</span></a></li>
@@ -323,9 +336,9 @@
 <figure>
 <div class="phone">
   <div data-statusbar></div>
-  <div class="screen px-4 pb-6 bg-base-200/50">
-    <div class="h-10 flex items-center justify-between mb-1"><h2 class="font-semibold">Settings</h2></div>
-    
+  <div data-appbar></div>
+  <div class="screen px-4 pb-6">
+    <h1 class="text-2xl font-semibold tracking-tight pt-6 pb-4">Settings</h1>
     <h3 class="text-xs font-medium uppercase tracking-wide text-subtle px-1 mb-1.5">Cooking</h3>
     <ul class="rounded-box border border-base-300 bg-base-100 divide-y divide-base-300 text-sm mb-6">
       <li class="flex items-center justify-between px-4 py-3">Diet<span class="flex items-center gap-1 text-muted">Omnivore<i data-icon="chevron-right" class="size-4"></i></span></li>
@@ -333,27 +346,24 @@
       <li class="flex items-center justify-between px-4 py-2">Default servings
         <div class="join">
           <button class="btn btn-sm join-item btn-square" aria-label="Fewer"><i data-icon="minus" class="size-4"></i></button>
-          <span class="join-item grid place-items-center w-9 border-y border-base-300 text-sm">2</span>
+          <span class="join-item grid place-items-center w-12 border-y border-base-300 text-sm">2</span>
           <button class="btn btn-sm join-item btn-square" aria-label="More"><i data-icon="plus" class="size-4"></i></button>
         </div></li>
       <li class="flex items-center justify-between px-4 py-3">Default time budget<span class="flex items-center gap-1 text-muted">30 min<i data-icon="chevron-right" class="size-4"></i></span></li>
     </ul>
-
     <h3 class="text-xs font-medium uppercase tracking-wide text-subtle px-1 mb-1.5">App</h3>
     <ul class="rounded-box border border-base-300 bg-base-100 divide-y divide-base-300 text-sm mb-6">
       <li class="flex items-center justify-between px-4 py-3">Language<span class="flex items-center gap-1 text-muted">English<i data-icon="chevron-right" class="size-4"></i></span></li>
-      <li class="flex items-center justify-between px-4 py-3">AI requests today<span class="text-muted">7 / 20</span></li>
     </ul>
-
     <h3 class="text-xs font-medium uppercase tracking-wide text-subtle px-1 mb-1.5">Account</h3>
     <ul class="rounded-box border border-base-300 bg-base-100 divide-y divide-base-300 text-sm mb-6">
-      <li class="flex items-center justify-between px-4 py-3">Email<span class="text-muted truncate ml-4">demo@schlemmerai.test</span></li>
+      <li class="flex items-center justify-between gap-4 px-4 py-3">Email<span class="flex items-center gap-2 min-w-0 text-muted"><span class="truncate">demo@schlemmerai.test</span><span class="badge badge-xs badge-success badge-soft"><i data-icon="check" class="size-3"></i>confirmed</span></span></li>
+      <li class="flex items-center justify-between px-4 py-3">Change email<i data-icon="chevron-right" class="size-4 text-muted"></i></li>
       <li class="flex items-center justify-between px-4 py-3">Change password<i data-icon="chevron-right" class="size-4 text-muted"></i></li>
       <li class="px-4 py-3">Sign out</li>
       <li class="px-4 py-3 text-error">Delete account</li>
     </ul>
-
-    <p class="text-xs text-subtle text-center"><a class="link link-hover">Imprint</a> · <a class="link link-hover">Privacy</a></p>
+    <p class="text-xs text-subtle text-center"><a class="link link-hover">About</a> · <a class="link link-hover">Imprint</a> · <a class="link link-hover">Privacy</a></p>
   </div>
   <div data-dock="settings"></div>
 </div>
@@ -364,9 +374,10 @@
 <figure>
 <div class="phone relative">
   <div data-statusbar></div>
-  <div class="screen px-4 bg-base-200/50">
-    <div class="h-10 flex items-center justify-between mb-1"><h2 class="font-semibold">Settings</h2></div>
-        <div class="rounded-box border border-base-300 bg-base-100 h-40"></div>
+  <div data-appbar></div>
+  <div class="screen px-4">
+    <h1 class="text-2xl font-semibold tracking-tight pt-6 pb-4">Settings</h1>
+    <div class="rounded-box border border-base-300 bg-base-100 h-48"></div>
   </div>
   <div data-dock="settings"></div>
   <!-- Sheet -->
@@ -401,12 +412,15 @@
   <div class="relative shrink-0 px-3 py-2 border-t border-base-300 bg-base-100">
     <!-- Same pattern as Pantry: autocomplete opens upward, best match next to the field -->
     <ul class="menu w-[calc(100%-1.5rem)] absolute left-3 right-3 bottom-full mb-1 z-20 rounded-box border border-base-300 bg-base-100 shadow-lg p-1 text-sm">
-      <li><a class="justify-between py-3"><span><b>Cel</b>ery salt</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
-      <li><a class="justify-between py-3"><span><b>Cel</b>eriac</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
-      <li><a class="justify-between py-3 bg-base-200"><span><b>Cel</b>ery</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
+      <li><a class="justify-between py-3"><span>Skyr Icelandic style strained yogurt &lt; 10 % fat in dry matter</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
+      <li><a class="justify-between py-3"><span>Stalk celery raw</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
+      <li><a class="justify-between py-3"><span>Celeriac pickled, drained</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
+      <li><a class="justify-between py-3"><span>Celeriac juice</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
+      <li><a class="justify-between py-3"><span>Celeriac raw</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
+      <li><a class="justify-between py-3 bg-base-200"><span>Add “cel”</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
     </ul>
     <form class="flex items-center gap-2" onsubmit="return false">
-      <label class="input w-full rounded-full"><i data-icon="plus" class="size-4 opacity-50"></i><input value="Cel" placeholder="Exclude ingredient"></label>
+      <label class="input w-full rounded-full"><i data-icon="plus" class="size-4 opacity-50"></i><input value="cel" placeholder="Exclude ingredient…"></label>
     </form>
   </div>
   <div data-dock="settings"></div>
@@ -468,7 +482,7 @@
       <a class="btn btn-primary w-full h-12 mt-4"><i data-icon="bookmark" class="size-4"></i>Register for free</a>
       <p class="text-xs text-muted text-center mt-2.5">Already have an account? <a class="link font-medium text-base-content">Sign in and save</a></p>
     </section>
-    <p class="text-xs text-subtle text-center mt-6"><a class="link link-hover">Report recipe</a> · <a class="link link-hover">Imprint</a> · <a class="link link-hover">Privacy</a></p>
+    <p class="text-xs text-subtle text-center mt-6"><a class="link link-hover">Report recipe</a> · <a class="link link-hover">About</a> · <a class="link link-hover">Imprint</a> · <a class="link link-hover">Privacy</a></p>
   </div>
   <div class="shrink-0 flex items-center gap-3 border-t border-base-300 bg-base-100 px-4 pt-2.5 pb-5">
     <div class="min-w-0 flex-1"><p class="text-sm font-medium">Keep this recipe in your account</p><p class="text-xs text-muted">Free, just email and password</p></div>
@@ -501,7 +515,7 @@
       <li class="flex gap-3"><span class="grid place-items-center size-6 shrink-0 rounded-full bg-base-200 text-xs font-medium">1</span><p class="pt-0.5">Finely chop the onion, garlic, and ginger and soften them in oil.</p></li>
       <li class="flex gap-3"><span class="grid place-items-center size-6 shrink-0 rounded-full bg-base-200 text-xs font-medium">2</span><p class="pt-0.5">Toast the turmeric briefly, then add the lentils, tomatoes, and water.</p></li>
     </ol>
-    <p class="text-xs text-subtle text-center mt-6"><a class="link link-hover">Report recipe</a> · <a class="link link-hover">Imprint</a> · <a class="link link-hover">Privacy</a></p>
+    <p class="text-xs text-subtle text-center mt-6"><a class="link link-hover">Report recipe</a> · <a class="link link-hover">About</a> · <a class="link link-hover">Imprint</a> · <a class="link link-hover">Privacy</a></p>
   </div>
   <div class="shrink-0 border-t border-base-300 bg-base-100 px-4 pt-2.5 pb-5">
     <button type="button" class="btn btn-primary w-full h-12"><i data-icon="bookmark" class="size-4"></i>Save to my recipes</button>
@@ -514,17 +528,19 @@
 <figure>
 <div class="phone">
   <div data-statusbar></div>
-  <div class="screen px-6 flex flex-col">
-    <div class="flex items-center gap-2 pt-16 pb-10">
-      <span class="grid place-items-center size-9 rounded-field bg-primary text-primary-content"><i data-icon="chef-hat" class="size-5"></i></span>
-      <span class="font-semibold tracking-tight text-xl">SchlemmerAI</span>
+  <div class="screen px-4 bg-base-200/40 flex flex-col justify-center">
+    <div class="flex items-center justify-center gap-2 mb-8">
+      <span class="grid place-items-center size-8 rounded-field bg-primary text-primary-content"><i data-icon="chef-hat" class="size-4"></i></span>
+      <span class="font-semibold tracking-tight text-lg">SchlemmerAI</span>
     </div>
-    <h2 class="text-2xl font-semibold tracking-tight mb-6">Sign in</h2>
-    <fieldset class="fieldset p-0 mb-3"><legend class="fieldset-legend pt-0">Email</legend><input type="email" class="input input-lg w-full text-base" placeholder="you@example.com"></fieldset>
-    <fieldset class="fieldset p-0 mb-2"><legend class="fieldset-legend pt-0">Password</legend><input type="password" class="input input-lg w-full text-base"></fieldset>
-    <a class="link link-hover text-sm text-muted self-end mb-6">Forgot your password?</a>
-    <button class="btn btn-primary btn-lg w-full text-base">Sign in</button>
-    <p class="text-sm text-center text-muted mt-auto pb-8">No account yet? <a class="link font-medium text-base-content">Register</a></p>
+    <div class="card card-border bg-base-100 shadow-xs"><div class="card-body p-6 gap-4">
+      <h2 class="text-xl font-semibold tracking-tight text-center">Sign in</h2>
+      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">Email</legend><input type="email" class="input w-full" placeholder="Email address"></fieldset>
+      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">Password</legend><input type="password" class="input w-full" placeholder="Password"><a class="link text-xs w-fit">Forgot your password?</a></fieldset>
+      <button class="btn btn-primary w-full">Sign in</button>
+      <p class="text-sm text-center text-muted">No account yet? <a class="link font-medium text-base-content">Register</a></p>
+    </div></div>
+    <p class="text-xs text-subtle text-center mt-6"><a class="link link-hover">About</a> · <a class="link link-hover">Imprint</a> · <a class="link link-hover">Privacy</a></p>
   </div>
 </div>
 <figcaption>Sign in</figcaption>
@@ -539,6 +555,13 @@
   $$("[data-statusbar]").forEach(el => el.outerHTML = `
     <div class="h-11 shrink-0 px-7 flex items-center justify-between text-sm font-semibold">
       <span>9:41</span><span class="flex items-center gap-1.5"><span class="w-4 h-2.5 rounded-sm bg-base-content/80"></span><span class="w-6 h-3 rounded-[4px] border border-base-content/60 p-px"><span class="block h-full w-4/5 rounded-[2px] bg-base-content/80"></span></span></span>
+    </div>`);
+
+  // The app's phone header (backend/templates/ui/mobile_header.html)
+  $$("[data-appbar]").forEach(el => el.outerHTML = `
+    <div class="h-14 shrink-0 px-4 flex items-center gap-2 border-b border-base-300">
+      <span class="grid place-items-center size-7 rounded-field bg-primary text-primary-content"><i data-icon="chef-hat" class="size-4"></i></span>
+      <span class="font-semibold tracking-tight">SchlemmerAI</span>
     </div>`);
 
   $$("[data-detailbar]").forEach(el => el.outerHTML = `

@@ -66,8 +66,7 @@
     <div class="mt-auto space-y-3">
       <div class="flex items-center gap-2 px-2">
         <div class="avatar avatar-placeholder"><div class="bg-base-300 text-base-content w-8 rounded-full"><span class="text-xs">D</span></div></div>
-        <div class="min-w-0 flex-1 text-xs"><div class="font-medium truncate">demo@schlemmerai.test</div></div>
-        <button class="btn btn-ghost btn-xs btn-square" title="Sign out"><i data-icon="log-out" class="size-4"></i></button>
+        <div class="min-w-0 flex-1 text-xs"><div class="text-muted truncate">demo@schlemmerai.test</div></div>
       </div>
     </div>
   </aside>
@@ -222,9 +221,15 @@
     </label>
     <!-- Autocomplete: opens while the field has focus -->
     <ul class="menu hidden group-focus-within:flex absolute z-20 mt-1 w-full rounded-box border border-base-300 bg-base-100 shadow-lg p-1 text-sm">
-      <li><a class="menu-active justify-between"><span><b>Len</b>tils, red, dried</span><span class="text-xs opacity-60">Nuts, seeds, and legumes</span></a></li>
-      <li><a class="justify-between"><span><b>Len</b>tils, brown, dried</span><span class="text-xs text-subtle">Nuts, seeds, and legumes</span></a></li>
-      <li><a class="justify-between"><span><b>Len</b>tils, canned</span><span class="text-xs text-subtle">Nuts, seeds, and legumes</span></a></li>
+      <li><a class="menu-active justify-between"><span>Add “len”</span><i data-icon="plus" class="size-4 opacity-50"></i></a></li>
+      <li><a class="justify-between"><span>Lentil flour</span><span class="text-xs text-subtle">Nuts, seeds, and legumes</span></a></li>
+      <li><a class="justify-between"><span>Lentil mature</span><span class="text-xs text-subtle">Nuts, seeds, and legumes</span></a></li>
+      <li><a class="justify-between"><span>Lentil red mature</span><span class="text-xs text-subtle">Nuts, seeds, and legumes</span></a></li>
+      <li><a class="justify-between"><span>Lentils sprouted raw</span><span class="text-xs text-subtle">Nuts, seeds, and legumes</span></a></li>
+      <li><a class="justify-between"><span>Lentil mature, canned, drained</span><span class="text-xs text-subtle">Nuts, seeds, and legumes</span></a></li>
+      <li><a class="justify-between"><span>Wholemeal yeast stollen</span><span class="text-xs text-subtle">Cakes and pastries</span></a></li>
+      <li><a class="justify-between"><span>Quark stollen (cake batter)</span><span class="text-xs text-subtle">Cakes and pastries</span></a></li>
+      <li><a class="justify-between"><span>Marzipan stollen (yeast dough)</span><span class="text-xs text-subtle">Cakes and pastries</span></a></li>
     </ul>
   </div>
 
@@ -406,7 +411,7 @@
     <div class="card card-border"><div class="card-body p-5 gap-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <h2 class="font-medium text-sm">Language</h2>
-        <select class="select select-sm sm:w-40"><option>German</option><option selected>English</option></select>
+        <select class="select sm:w-40"><option>German</option><option selected>English</option></select>
       </div>
       <div class="border-t border-base-300"></div>
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -420,7 +425,7 @@
       <div class="border-t border-base-300"></div>
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <h2 class="font-medium text-sm">Default time budget</h2>
-        <select class="select select-sm sm:w-40"><option>Any</option><option>15 min</option><option selected>30 min</option><option>45 min</option><option>60 min</option></select>
+        <select class="select sm:w-40"><option>Any</option><option>15 min</option><option selected>30 min</option><option>45 min</option><option>60 min</option></select>
       </div>
     </div></div>
 
@@ -439,17 +444,17 @@
     </div></div>
 
     <div class="card card-border"><div class="card-body p-5 gap-3">
-      <h2 class="font-medium text-sm">Excluded ingredients</h2>
+      <div class="flex items-center justify-between gap-3"><h2 class="font-medium text-sm">Excluded ingredients</h2><span class="text-sm text-muted">1 ingredient</span></div>
       <div class="flex flex-wrap gap-2">
-        <span class="badge badge-outline gap-1 pr-1">Coriander<button class="btn btn-ghost btn-xs btn-circle size-4 min-h-0" aria-label="Remove"><i data-icon="x" class="size-3"></i></button></span>
+        <span class="badge badge-lg badge-outline gap-1 pr-1 font-normal">Coriander<button class="btn btn-ghost btn-xs btn-circle size-4 min-h-0" aria-label="Remove"><i data-icon="x" class="size-3"></i></button></span>
       </div>
       <label class="input input-sm w-full sm:w-72"><i data-icon="plus" class="size-4 opacity-50"></i><input placeholder="Exclude ingredient…"></label>
     </div></div>
 
     <div class="card card-border"><div class="card-body p-5 gap-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div><h2 class="font-medium text-sm">Account</h2><p class="text-xs text-muted flex items-center gap-2">demo@schlemmerai.test <span class="badge badge-xs badge-success badge-soft">confirmed</span></p></div>
-        <div class="flex gap-2"><button class="btn btn-sm btn-outline">Change password</button><button class="btn btn-sm btn-ghost">Sign out</button></div>
+        <div><h2 class="font-medium text-sm">Account</h2><p class="text-xs text-muted flex items-center gap-2">demo@schlemmerai.test <span class="badge badge-xs badge-success badge-soft"><i data-icon="check" class="size-3"></i>confirmed</span></p></div>
+        <div class="flex gap-2"><button class="btn btn-sm btn-outline">Change email</button><button class="btn btn-sm btn-outline">Change password</button><button class="btn btn-sm btn-ghost">Sign out</button></div>
       </div>
       <div class="border-t border-base-300"></div>
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -458,7 +463,7 @@
       </div>
     </div></div>
 
-    <p class="text-xs text-subtle text-center pt-4"><a class="link link-hover">Imprint</a> · <a class="link link-hover">Privacy</a></p>
+    <p class="text-xs text-subtle text-center pt-4"><a class="link link-hover">About</a> · <a class="link link-hover">Imprint</a> · <a class="link link-hover">Privacy</a></p>
   </div>
 </section>
 
@@ -561,32 +566,37 @@
 
     <div data-auth="login" class="card card-border bg-base-100 shadow-xs"><div class="card-body p-6 gap-4">
       <div class="text-center"><h1 class="text-xl font-semibold tracking-tight">Sign in</h1></div>
-      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">Email</legend><input type="email" class="input w-full" placeholder="you@example.com"></fieldset>
-      <fieldset class="fieldset p-0">
-        <legend class="fieldset-legend pt-0 w-full flex justify-between">Password <a class="link link-hover font-normal text-muted">Forgot?</a></legend>
-        <input type="password" class="input w-full">
-      </fieldset>
+      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">Email</legend><input type="email" class="input w-full" placeholder="Email address"></fieldset>
+      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">Password</legend><input type="password" class="input w-full" placeholder="Password">
+        <a class="link text-xs w-fit">Forgot your password?</a></fieldset>
       <a href="#cook" class="btn btn-primary w-full">Sign in</a>
       <p class="text-sm text-center text-muted">No account yet? <a href="#register" class="link font-medium text-base-content">Register</a></p>
     </div></div>
 
     <div data-auth="register" class="card card-border bg-base-100 shadow-xs"><div class="card-body p-6 gap-4">
       <div class="text-center"><h1 class="text-xl font-semibold tracking-tight">Create account</h1></div>
-      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">Email</legend><input type="email" class="input w-full" placeholder="you@example.com"></fieldset>
-      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">Password</legend><input type="password" class="input w-full"><p class="label">At least 10 characters.</p></fieldset>
+      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">Email</legend><input type="email" class="input w-full" placeholder="Email address"></fieldset>
+      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">Password</legend><input type="password" class="input w-full" placeholder="Password"><p class="label">At least 10 characters.</p></fieldset>
+      <div class="border-t border-base-300 pt-4"><h2 class="font-semibold">Your preferences</h2><p class="text-xs text-muted">You can change them any time in the settings.</p></div>
+      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">Language</legend><select class="select w-full"><option>German</option><option selected>English</option></select></fieldset>
+      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">Default servings</legend>
+        <div class="join"><button class="btn btn-sm join-item btn-square" aria-label="Fewer"><i data-icon="minus" class="size-4"></i></button><input class="input input-sm join-item w-12 text-center" value="2"><button class="btn btn-sm join-item btn-square" aria-label="More"><i data-icon="plus" class="size-4"></i></button></div></fieldset>
+      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">Default time budget</legend><select class="select w-full"><option>Any</option><option>15 min</option><option selected>30 min</option><option>45 min</option><option>60 min</option></select></fieldset>
+      <fieldset class="fieldset p-0"><legend class="fieldset-legend pt-0">Diet</legend><select class="select w-full"><option selected>Omnivore</option><option>Pescetarian</option><option>Vegetarian</option><option>Vegan</option></select></fieldset>
       <a href="#verify" class="btn btn-primary w-full">Register</a>
       <p class="text-sm text-center text-muted">Already registered? <a href="#login" class="link font-medium text-base-content">Sign in</a></p>
     </div></div>
 
+    <div data-auth="verify" role="alert" class="alert alert-info alert-soft mb-6 text-sm"><i data-icon="info" class="size-4"></i>Confirmation email sent to you@example.com.</div>
     <div data-auth="verify" class="card card-border bg-base-100 shadow-xs"><div class="card-body p-6 gap-4 items-center text-center">
       <span class="grid place-items-center size-12 rounded-full bg-base-200"><i data-icon="mail" class="size-5"></i></span>
       <h1 class="text-xl font-semibold tracking-tight">Check your inbox</h1>
-      <p class="text-sm text-muted">We sent you a confirmation link. Open it to confirm your email address.</p>
+      <p class="text-sm text-muted">We sent a confirmation link to <b class="text-base-content">you@example.com</b>. You can already use your pantry and recipes – generating recipes works once you confirm.</p>
       <a href="#cook" class="btn btn-outline w-full">Continue to the app</a>
       <button class="btn btn-ghost btn-sm">Send the link again</button>
     </div></div>
 
-    <p class="text-xs text-subtle text-center mt-6"><a class="link link-hover">Imprint</a> · <a class="link link-hover">Privacy</a></p>
+    <p class="text-xs text-subtle text-center mt-6"><a class="link link-hover">About</a> · <a class="link link-hover">Imprint</a> · <a class="link link-hover">Privacy</a></p>
   </div>
 </div>
 
@@ -637,7 +647,7 @@
     <div class="min-w-0 flex-1"><p class="text-sm font-medium">Keep this recipe in your account</p><p class="text-xs text-muted">Free, just email and password</p></div>
     <a href="#register" class="btn btn-primary"><i data-icon="bookmark" class="size-4"></i>Save</a>
   </div>
-  <footer class="text-xs text-subtle px-4 lg:px-8 py-6 text-center"><a class="link link-hover" onclick="dlgReport.showModal()">Report recipe</a> · <a class="link link-hover">Imprint</a> · <a class="link link-hover">Privacy</a></footer>
+  <footer class="text-xs text-subtle px-4 lg:px-8 py-6 text-center"><a class="link link-hover" onclick="dlgReport.showModal()">Report recipe</a> · <a class="link link-hover">About</a> · <a class="link link-hover">Imprint</a> · <a class="link link-hover">Privacy</a></footer>
 </div>
 
 <!-- =================================================================== DIALOGS -->
