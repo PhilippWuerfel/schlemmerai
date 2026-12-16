@@ -31,6 +31,12 @@ repos:
         language: system
         files: ^backend/.*\.(py|html|txt|po)$
         pass_filenames: false
+      - id: mockup-scenarios
+        name: plan scenarios and mockup views match
+        entry: python3 scripts/check_mockup_scenarios.py
+        language: system
+        files: ^(docs/plans/.*\.md|docs/specs/.*\.md|docs/design/mockup.*\.html|scripts/check_mockup_scenarios\.py)$
+        pass_filenames: false
       - id: tests
         name: test suite (docker compose run --rm --build test)
         entry: docker compose run --rm --build test
