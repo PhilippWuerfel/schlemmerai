@@ -7,7 +7,7 @@ a pantry and recipes and generate recipes with an LLM. It is one Django
 monolith; neighboring systems are PostgreSQL, Sentry for error reports, an SMTP
 provider (Scaleway Transactional Email) for account mail, and (in a later
 step) the LLM provider. The MVP scope is in
-[the MVP plan](plans/2026-11-25-mvp.md).
+[the MVP plan](plans/2026-12-10-mvp.md).
 
 ## System Structure
 
@@ -20,7 +20,7 @@ step) the LLM provider. The MVP scope is in
   `pantry` (the pantry and excluded-ingredient lists of free-text names, and
   the ingredient picker with its suggestions that the settings page also
   embeds).
-  `recipes`, `cooking`, and `llm` join with their plan steps.
+  `recipes`, `cooking`, and `llm` join with their plan changes.
 - **Authentication** is django-allauth (`allauth.account`, email only) under
   `/accounts/`. Its pages render through project overrides in
   `templates/allauth/` (layouts and elements) and `templates/account/`.
@@ -124,7 +124,8 @@ step) the LLM provider. The MVP scope is in
   also runs the pre-commit hooks.
 - Production image: the `prod` stage collects static files at build time and
   runs uvicorn as a non-root user behind Traefik. Production Compose and the
-  deploy workflow follow in MVP step 7; a deploy runs `migrate`.
+  deploy workflow follow in changes deploy-1 and deploy-2 of the MVP plan; a
+  deploy runs `migrate`.
 
 ## Cross-Cutting Concerns
 

@@ -7,7 +7,7 @@ from accounts.services import has_verified_email
 
 
 def home(request: HttpRequest) -> HttpResponse:
-    # Placeholder for the Kochen screen until the cooking app arrives (step 5).
+    # Placeholder for the Kochen screen until the cooking app arrives (cook-1).
     context = {"nav": "cook", "email_verified": has_verified_email(request.user)}
     return render(request, "home.html", context)
 
