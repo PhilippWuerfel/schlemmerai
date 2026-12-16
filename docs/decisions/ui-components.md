@@ -1,6 +1,6 @@
 # UI Components
 
-**Last reviewed:** 2026-11-27
+**Last reviewed:** 2026-12-16
 **Status:** Accepted
 
 ## Context
@@ -33,7 +33,9 @@ survive a later move to another frontend framework.
 - **Mockups:** `docs/design/mockup.html` (desktop and responsive) and
   `docs/design/mockup-mobile.html` (phone frames) are the reference for
   screens. A design change updates both mockups, and the plan and
-  decisions where it changes scope or behavior.
+  decisions where it changes scope or behavior. Each plan scenario with a
+  screen has a view in both mockups, opened with `#s=<scenario>`;
+  `scripts/check_mockup_scenarios.py` checks this in pre-commit.
 - **Forms:** a project-wide form renderer (`FORM_RENDERER`) with daisyUI field
   templates. Templates render forms with `{{ form }}` or
   `{{ field.as_field_group }}`, never with hand-written field markup.

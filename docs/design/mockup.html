@@ -37,6 +37,10 @@
   body.s-unverified .only-unverified, body.s-limit .only-limit { display: flex !important; }
   body:not(.s-signedin) .only-signedin, body.s-signedin .only-guest { display: none !important; }
   body.s-unverified .composer, body.s-limit .composer { opacity: .5; pointer-events: none; }
+  .only-no-recipes { display: none !important; }
+  body.s-no-recipes .only-no-recipes { display: block !important; }
+  body.s-no-recipes [data-hide-without-recipes] { display: none !important; }
+  body.s-favorites #saved-recipes li:not([data-favorite]) { display: none; }
   .caret::after { content: "▍"; animation: blink 1s steps(1) infinite; margin-left: 1px; opacity: .6; }
   @keyframes blink { 50% { opacity: 0; } }
 </style>
@@ -234,28 +238,28 @@
   <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
     <div>
       <h1 class="text-2xl font-semibold tracking-tight">Rezepte</h1>
-      <p class="text-sm text-muted">5 gespeicherte Rezepte</p>
+      <p class="text-sm text-muted" data-hide-without-recipes>5 gespeicherte Rezepte</p>
     </div>
-    <div class="flex flex-wrap gap-2 items-center">
+    <div class="flex flex-wrap gap-2 items-center" data-hide-without-recipes>
     <div class="dropdown">
-      <button tabindex="0" class="btn btn-sm rounded-full font-normal" aria-haspopup="menu"><i data-icon="bookmark" class="size-4"></i>Alle<i data-icon="chevron-down" class="size-3.5 opacity-60"></i></button>
+      <button id="listMenuBtn" tabindex="0" class="btn btn-sm rounded-full font-normal" aria-haspopup="menu"><i data-icon="bookmark" class="size-4"></i>Alle<i data-icon="chevron-down" class="size-3.5 opacity-60"></i></button>
       <ul tabindex="0" class="dropdown-content menu z-20 w-64 mt-1 rounded-box border border-base-300 bg-base-100 shadow-lg p-1 text-sm" data-list-menu></ul>
     </div>
-    <label class="btn btn-sm rounded-full font-normal text-muted has-[:checked]:bg-accent/15 has-[:checked]:text-accent has-[:checked]:border-transparent"><input type="checkbox" class="hidden" aria-label="Nur Favoriten"><i data-icon="star" class="size-4"></i>Favoriten</label>
+    <label class="btn btn-sm rounded-full font-normal text-muted has-[:checked]:bg-accent/15 has-[:checked]:text-accent has-[:checked]:border-transparent"><input id="favFilter" type="checkbox" class="hidden" aria-label="Nur Favoriten"><i data-icon="star" class="size-4"></i>Favoriten</label>
     <label class="input input-sm sm:w-48">
       <i data-icon="search" class="size-4 opacity-50"></i><input type="search" placeholder="Suchen…">
     </label>
     </div>
   </div>
 
-  <ul id="saved-recipes" class="rounded-box border border-base-300 divide-y divide-base-300 overflow-hidden">
-    <li class="flex items-center hover:bg-base-200/60">
+  <ul id="saved-recipes" data-hide-without-recipes class="rounded-box border border-base-300 divide-y divide-base-300 overflow-hidden">
+    <li data-favorite class="flex items-center hover:bg-base-200/60">
       <a href="#recipe" class="min-w-0 flex-1 px-4 py-3" data-description="Rote Linsen und Babyspinat in cremiger Kokosmilch."><div class="font-medium text-sm truncate flex items-center gap-2">Rote-Linsen-Dal mit Spinat <span class="badge badge-xs badge-ghost gap-1"><i data-icon="globe" class="size-3"></i>Geteilt</span></div><div class="text-xs text-muted">2 Portionen · 30 Min · 24. Nov.</div></a>
       <button class="btn btn-ghost btn-sm btn-square mr-2" aria-label="Favorit"><i data-icon="star" class="size-4 fill-current text-accent"></i></button></li>
     <li class="flex items-center hover:bg-base-200/60">
       <a href="#recipe" class="min-w-0 flex-1 px-4 py-3" data-description="Eier in würziger Tomaten-Paprika-Sauce, dazu Joghurt."><div class="font-medium text-sm truncate flex items-center gap-2">Shakshuka mit Feta</div><div class="text-xs text-muted">2 Portionen · 25 Min · 21. Nov.</div></a>
       <button class="btn btn-ghost btn-sm btn-square mr-2" aria-label="Favorit"><i data-icon="star" class="size-4 opacity-40"></i></button></li>
-    <li class="flex items-center hover:bg-base-200/60">
+    <li data-favorite class="flex items-center hover:bg-base-200/60">
       <a href="#recipe" class="min-w-0 flex-1 px-4 py-3" data-description="Orzo with chickpeas and a squeeze of lemon."><div class="font-medium text-sm truncate flex items-center gap-2">Lemon Chickpea Orzo <span class="badge badge-xs badge-ghost">EN</span></div><div class="text-xs text-muted">4 Portionen · 30 Min · 18. Nov.</div></a>
       <button class="btn btn-ghost btn-sm btn-square mr-2" aria-label="Favorit"><i data-icon="star" class="size-4 fill-current text-accent"></i></button></li>
     <li class="flex items-center hover:bg-base-200/60">
@@ -266,8 +270,8 @@
       <button class="btn btn-ghost btn-sm btn-square mr-2" aria-label="Favorit"><i data-icon="star" class="size-4 opacity-40"></i></button></li>
   </ul>
 
-  <!-- Empty state for reference -->
-  <div class="mt-10 rounded-box border border-dashed border-base-300 p-8 text-center">
+  <!-- Empty state (state s-no-recipes) -->
+  <div class="only-no-recipes rounded-box border border-dashed border-base-300 p-8 text-center">
     <i data-icon="book" class="size-6 mx-auto opacity-40"></i>
     <p class="font-medium text-sm mt-3">Noch keine Rezepte</p>
     <p class="text-xs text-muted mt-1">Gespeicherte Rezepte erscheinen hier.</p>
@@ -291,7 +295,7 @@
     <div class="flex gap-2 shrink-0">
       <button class="btn btn-sm btn-ghost btn-square" aria-label="Aus Favoriten entfernen" aria-pressed="true"><i data-icon="star" class="size-4 fill-current text-accent"></i></button>
       <div class="dropdown dropdown-end">
-        <button tabindex="0" class="btn btn-sm btn-outline" aria-haspopup="dialog"><i data-icon="bookmark" class="size-4 fill-current"></i><span class="hidden sm:inline">Habe ich gekocht</span><i data-icon="chevron-down" class="size-3.5 opacity-60"></i></button>
+        <button id="saveToListBtn" tabindex="0" class="btn btn-sm btn-outline" aria-haspopup="dialog"><i data-icon="bookmark" class="size-4 fill-current"></i><span class="hidden sm:inline">Habe ich gekocht</span><i data-icon="chevron-down" class="size-3.5 opacity-60"></i></button>
         <div tabindex="0" class="dropdown-content z-20 w-72 mt-1 rounded-box border border-base-300 bg-base-100 shadow-lg p-1 text-sm">
           <p class="text-xs font-medium uppercase tracking-wide text-subtle px-3 pt-2 pb-1">In Liste speichern</p>
           <label class="flex items-center gap-3 px-3 py-2 rounded-field hover:bg-base-200 cursor-pointer"><input type="checkbox" class="checkbox checkbox-sm">Will ich kochen</label>
@@ -691,7 +695,7 @@
 </dialog>
 
 <!-- =================================================================== MOCKUP CONTROLS (not part of the design) -->
-<details class="dropdown dropdown-top dropdown-end fixed right-3 bottom-44 lg:bottom-4 lg:right-4 z-50">
+<details id="mockupControls" class="dropdown dropdown-top dropdown-end fixed right-3 bottom-44 lg:bottom-4 lg:right-4 z-50">
   <summary class="btn btn-sm border-dashed border-base-content/30 bg-base-100 shadow-lg"><i data-icon="palette" class="size-4"></i>Mockup</summary>
   <div class="dropdown-content mb-2 w-64 rounded-box border border-base-300 bg-base-100 shadow-xl p-3 text-sm space-y-3">
     <div>
@@ -704,6 +708,40 @@
         <li><a href="#ui">Komponenten &amp; Theme</a></li>
       </ul>
     </div>
+    <details class="border-t border-base-300 pt-3">
+      <summary class="text-xs text-subtle cursor-pointer">Szenarien aus dem Plan</summary>
+      <!-- One entry per plan scenario: the view it plays out in, checked by scripts/check_mockup_scenarios.py -->
+      <ul class="menu menu-xs p-0 w-full max-h-64 overflow-y-auto flex-nowrap font-mono">
+          <li><a href="#s=recipes_newest_first" data-scenario="recipes_newest_first" data-view="recipes">recipes_newest_first</a></li>
+          <li><a href="#s=recipes_empty_state" data-scenario="recipes_empty_state" data-view="recipes" data-states="s-no-recipes">recipes_empty_state</a></li>
+          <li><a href="#s=recipe_detail" data-scenario="recipe_detail" data-view="recipe">recipe_detail</a></li>
+          <li><a href="#s=recipes_filter_favorites" data-scenario="recipes_filter_favorites" data-view="recipes" data-states="s-favorites">recipes_filter_favorites</a></li>
+          <li><a href="#s=recipes_filter_by_list" data-scenario="recipes_filter_by_list" data-view="recipes" data-open="listMenuBtn">recipes_filter_by_list</a></li>
+          <li><a href="#s=composer_starts_from_preferences" data-scenario="composer_starts_from_preferences" data-view="cook" data-states="s-options-open">composer_starts_from_preferences</a></li>
+          <li><a href="#s=wish_yields_three_cards" data-scenario="wish_yields_three_cards" data-view="cook">wish_yields_three_cards</a></li>
+          <li><a href="#s=no_double_send" data-scenario="no_double_send" data-view="cook" data-states="s-generating">no_double_send</a></li>
+          <li><a href="#s=pantry_only_insufficient" data-scenario="pantry_only_insufficient" data-view="cook" data-states="s-insufficient">pantry_only_insufficient</a></li>
+          <li><a href="#s=options_collapse_after_results" data-scenario="options_collapse_after_results" data-view="cook">options_collapse_after_results</a></li>
+          <li><a href="#s=open_option" data-scenario="open_option" data-view="cook">open_option</a></li>
+          <li><a href="#s=save_from_card" data-scenario="save_from_card" data-view="cook">save_from_card</a></li>
+          <li><a href="#s=want_to_cook_from_option" data-scenario="want_to_cook_from_option" data-view="cook">want_to_cook_from_option</a></li>
+          <li><a href="#s=unverified_cannot_generate" data-scenario="unverified_cannot_generate" data-view="cook" data-states="s-unverified">unverified_cannot_generate</a></li>
+          <li><a href="#s=daily_limit_reached" data-scenario="daily_limit_reached" data-view="cook" data-states="s-limit">daily_limit_reached</a></li>
+          <li><a href="#s=suggestions_from_saved" data-scenario="suggestions_from_saved" data-view="cook">suggestions_from_saved</a></li>
+          <li><a href="#s=edit_recipe" data-scenario="edit_recipe" data-view="edit">edit_recipe</a></li>
+          <li><a href="#s=delete_recipe" data-scenario="delete_recipe" data-view="recipe" data-dialog="dlgRecipe">delete_recipe</a></li>
+          <li><a href="#s=default_lists" data-scenario="default_lists" data-view="recipes" data-open="listMenuBtn">default_lists</a></li>
+          <li><a href="#s=save_to_lists" data-scenario="save_to_lists" data-view="recipe" data-open="saveToListBtn">save_to_lists</a></li>
+          <li><a href="#s=create_list_inline" data-scenario="create_list_inline" data-view="recipe" data-open="saveToListBtn">create_list_inline</a></li>
+          <li><a href="#s=ask_question" data-scenario="ask_question" data-view="recipe">ask_question</a></li>
+          <li><a href="#s=share_link" data-scenario="share_link" data-view="recipe" data-dialog="dlgShare">share_link</a></li>
+          <li><a href="#s=unshare" data-scenario="unshare" data-view="recipe" data-dialog="dlgShare">unshare</a></li>
+          <li><a href="#s=adopt_after_register" data-scenario="adopt_after_register" data-view="shared">adopt_after_register</a></li>
+          <li><a href="#s=adopt_after_login" data-scenario="adopt_after_login" data-view="shared">adopt_after_login</a></li>
+          <li><a href="#s=adopt_signed_in" data-scenario="adopt_signed_in" data-view="shared" data-states="s-signedin">adopt_signed_in</a></li>
+          <li><a href="#s=report_recipe" data-scenario="report_recipe" data-view="shared" data-dialog="dlgReport">report_recipe</a></li>
+      </ul>
+    </details>
     <div class="border-t border-base-300 pt-3 space-y-2">
       <div class="text-xs text-subtle">Zustand</div>
       <label class="flex items-center justify-between">E-Mail unbestätigt <input type="checkbox" class="toggle toggle-xs" data-state="s-unverified"></label>
@@ -711,6 +749,9 @@
       <label class="flex items-center justify-between">Vorrat reicht nicht aus <input type="checkbox" class="toggle toggle-xs" data-state="s-insufficient"></label>
       <label class="flex items-center justify-between">Generierung läuft <input type="checkbox" class="toggle toggle-xs" data-state="s-generating"></label>
       <label class="flex items-center justify-between">Tageslimit erreicht <input type="checkbox" class="toggle toggle-xs" data-state="s-limit"></label>
+      <label class="flex items-center justify-between">Optionen aufgeklappt <input type="checkbox" class="toggle toggle-xs" data-state="s-options-open"></label>
+      <label class="flex items-center justify-between">Keine Rezepte <input type="checkbox" class="toggle toggle-xs" data-state="s-no-recipes"></label>
+      <label class="flex items-center justify-between">Nur Favoriten <input type="checkbox" class="toggle toggle-xs" data-state="s-favorites"></label>
       <label class="flex items-center justify-between">Dunkles Theme <input type="checkbox" class="toggle toggle-xs" id="darkToggle"></label>
     </div>
   </div>
@@ -764,11 +805,34 @@
   }
   renderIcons();
 
-  // Hash routing between screens
+  // Mockup states: body classes plus the side effects a state needs
+  function setState(name, on) {
+    document.body.classList.toggle(name, on);
+    const toggle = document.querySelector(`[data-state="${name}"]`);
+    if (toggle) toggle.checked = on;
+    if (name === "s-insufficient") {
+      document.getElementById('insufficient-pantry').hidden = !on;
+      document.getElementById('recipe-batch').hidden = on;
+      document.querySelector('.composer details').open = on;
+      document.querySelector('[data-options] input[type="checkbox"]').checked = on;
+    }
+    if (name === "s-options-open") document.querySelector('.composer details').open = on;
+    if (name === "s-generating") {
+      document.getElementById('generate').disabled = on;
+      document.getElementById('generate').hidden = on;
+      document.getElementById('generating').hidden = !on;
+    }
+    if (name === "s-limit") {
+      document.querySelectorAll(".quota-text").forEach(e => e.textContent = `${on ? 20 : 7} / 20`);
+    }
+    if (name === "s-favorites") document.getElementById("favFilter").checked = on;
+  }
+  document.querySelectorAll("[data-state]").forEach(t => t.addEventListener("change", () => setState(t.dataset.state, t.checked)));
+
+  // Hash routing: #<view> shows a screen, #s=<scenario> shows a plan scenario's view and state
   const app = document.getElementById("app"), auth = document.getElementById("auth"), pub = document.getElementById("public");
   const AUTH = ["login", "register", "verify"];
-  function route() {
-    const id = location.hash.slice(1) || "cook";
+  function showView(id) {
     const isAuth = AUTH.includes(id);
     const isPublic = id === "shared";
     app.style.display = isAuth || isPublic ? "none" : "";
@@ -783,31 +847,28 @@
     });
     document.querySelectorAll("aside [data-nav]").forEach(a => a.classList.toggle("menu-active", a.dataset.nav === nav));
     document.querySelectorAll(".dock [data-nav]").forEach(a => a.classList.toggle("dock-active", a.dataset.nav === nav));
-    document.querySelector("details.dropdown")?.removeAttribute("open");
+    document.getElementById("mockupControls").removeAttribute("open");
+    document.querySelectorAll("dialog[open]").forEach(d => d.close());
     window.scrollTo(0, 0);
+  }
+  function showScenario(link) {
+    const states = (link.dataset.states || "").split(" ").filter(Boolean);
+    const all = [...document.querySelectorAll("[data-state]")].map(t => t.dataset.state);
+    all.filter(n => !states.includes(n)).forEach(n => setState(n, false));
+    showView(link.dataset.view);
+    states.forEach(n => setState(n, true));
+    document.querySelectorAll("[data-scenario]").forEach(a => a.classList.toggle("menu-active", a === link));
+    if (link.dataset.dialog) document.getElementById(link.dataset.dialog).showModal();
+    if (link.dataset.open) document.getElementById(link.dataset.open).focus();
+  }
+  function route() {
+    const hash = location.hash.slice(1);
+    const link = hash.startsWith("s=") && document.querySelector(`[data-scenario="${CSS.escape(hash.slice(2))}"]`);
+    if (link) showScenario(link); else showView(hash || "cook");
   }
   addEventListener("hashchange", route);
   route();
 
-  // Mockup states
-  document.querySelectorAll("[data-state]").forEach(t => t.addEventListener("change", () => {
-    document.body.classList.toggle(t.dataset.state, t.checked);
-    if (t.dataset.state === "s-insufficient") {
-      document.getElementById('insufficient-pantry').hidden = !t.checked;
-      document.getElementById('recipe-batch').hidden = t.checked;
-      document.querySelector('.composer details').open = t.checked;
-      document.querySelector('[data-options] input[type="checkbox"]').checked = t.checked;
-    }
-    if (t.dataset.state === "s-generating") {
-      document.getElementById('generate').disabled = t.checked;
-      document.getElementById('generate').hidden = t.checked;
-      document.getElementById('generating').hidden = !t.checked;
-    }
-    if (t.dataset.state === "s-limit") {
-      const v = t.checked ? 20 : 7;
-      document.querySelectorAll(".quota-text").forEach(e => e.textContent = `${v} / 20`);
-    }
-  }));
   const dark = document.getElementById("darkToggle");
   const setTheme = on => { document.documentElement.dataset.theme = on ? "schlemmerai-dark" : "schlemmerai"; dark.checked = on; };
   setTheme(matchMedia("(prefers-color-scheme: dark)").matches);

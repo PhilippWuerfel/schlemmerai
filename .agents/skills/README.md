@@ -5,6 +5,7 @@ relevant to the task; do not assume clients discover this directory automaticall
 
 | Skill | Purpose |
 |----------|---------|
+| [`design-change`](design-change/SKILL.md) | design change in the mockups, carried into the plan, specifications, or a new change |
 | [`documentation-review`](documentation-review/SKILL.md) | semantic review of changed documentation and agent guidance |
 | [`implement-change`](implement-change/SKILL.md) | one planned change implemented test-first and opened as a pull request with evidence |
 | [`issue-creation`](issue-creation/SKILL.md) | reproduced, labeled GitHub issues from findings |
