@@ -598,7 +598,7 @@
   ];
   $$("[data-recipes]").forEach(el => el.innerHTML = recipes.slice(0, +el.dataset.recipes || recipes.length).map(([t, m, f, lang, , diet]) => `
     <li class="flex items-center pl-4 pr-2 active:bg-base-200">
-      <div class="min-w-0 flex-1 py-3"><div class="text-sm font-medium flex flex-wrap items-center gap-x-2 gap-y-1"><span class="min-w-0 wrap-anywhere">${t}</span> <span class="badge badge-sm badge-outline border-base-300 font-normal shrink-0">${diet}</span>${lang ? ` <span class="badge badge-xs badge-ghost">${lang}</span>` : ""}</div><div class="text-xs text-muted">${m}</div></div>
+      <div class="min-w-0 flex-1 py-3"><div class="text-sm font-medium flex flex-wrap items-center gap-x-2 gap-y-1"><span class="min-w-0 wrap-anywhere">${t}</span>${lang ? ` <span class="badge badge-xs badge-ghost">${lang}</span>` : ""}</div><div class="text-xs text-muted">${m} · ${diet}</div></div>
       <button class="btn btn-ghost btn-square" aria-label="Favorit"><i data-icon="star" class="size-5 ${f ? "fill-current text-accent" : "opacity-30"}"></i></button>
     </li>`).join(""));
 

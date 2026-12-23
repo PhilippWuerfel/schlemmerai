@@ -27,20 +27,13 @@ def test_saved_recipes_are_listed_newest_first(
     rows = page.locator("#recipes").get_by_role("listitem")
     expect(rows).to_have_text(
         [
-            f"{long_title} Vegetarisch 1 Portion · 25 Min",
-            "Linsensuppe Vegan 4 Portionen · 40 Min",
+            f"{long_title} 1 Portion · 25 Min · Vegetarisch",
+            "Linsensuppe 4 Portionen · 40 Min · Vegan",
         ]
     )
-    # A long title wraps instead of being cut off, and its badge moves below it.
+    # A long title wraps instead of being cut off; nothing scrolls sideways.
     title = rows.first.get_by_text(long_title)
     assert title.evaluate("el => getComputedStyle(el).textOverflow") == "clip"
-    title_box = title.bounding_box()
-    badge_box = rows.first.get_by_text("Vegetarisch").bounding_box()
-    assert badge_box["y"] >= title_box["y"] + title_box["height"]
-    # A short title keeps its badge beside it; nothing scrolls sideways.
-    short_box = rows.last.get_by_text("Linsensuppe").bounding_box()
-    short_badge_box = rows.last.get_by_text("Vegan").bounding_box()
-    assert short_badge_box["y"] < short_box["y"] + short_box["height"]
     assert page.evaluate(
         "document.documentElement.scrollWidth <= document.documentElement.clientWidth"
     )

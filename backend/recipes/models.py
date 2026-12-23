@@ -32,6 +32,6 @@ class Recipe(models.Model):
         return self.title
 
     @property
-    def diet_badge(self) -> str:
+    def diet_label(self) -> str:
         """The diet shown with the recipe; omnivore is stored but not shown."""
         return "" if self.diet == Diet.OMNIVORE else self.get_diet_display()

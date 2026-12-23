@@ -1,5 +1,8 @@
+import re
+
 import pytest
 from django.urls import reverse
+from django.utils.html import strip_tags
 
 from accounts.models import Diet
 from accounts.tests.factories import UserFactory
@@ -9,29 +12,23 @@ pytestmark = pytest.mark.django_db
 
 
 @pytest.mark.parametrize(
-    ("diet", "badge"),
+    ("diet", "details"),
     [
-        (Diet.VEGAN, "Vegan"),
-        (Diet.VEGETARIAN, "Vegetarisch"),
-        (Diet.PESCETARIAN, "Pescetarisch"),
-        (Diet.OMNIVORE, None),
+        (Diet.VEGAN, "2 Portionen · 30 Min · Vegan"),
+        (Diet.VEGETARIAN, "2 Portionen · 30 Min · Vegetarisch"),
+        (Diet.PESCETARIAN, "2 Portionen · 30 Min · Pescetarisch"),
+        (Diet.OMNIVORE, "2 Portionen · 30 Min"),
     ],
 )
-def test_every_diet_but_omnivore_has_a_badge(client, diet, badge):
+def test_every_diet_but_omnivore_is_shown(client, diet, details):
     user = UserFactory(language="de")
     save_recipe(user, title="Eintopf", minutes=30, servings=2, diet=diet)
     client.force_login(user)
 
     content = client.get(reverse("recipes")).content.decode()
 
-    assert "Eintopf" in content
-    shown = [
-        label
-        for label in ("Vegan", "Vegetarisch", "Pescetarisch", "Omnivor")
-        if f">{label}</span>" in content
-    ]
-    assert shown == ([badge] if badge else [])
-    assert ("badge" in content) == bool(badge)
+    row = re.search(r"<li class=\"px-4 py-3\">(.*?)</li>", content, re.DOTALL).group(1)
+    assert " ".join(strip_tags(row).split()) == f"Eintopf {details}"
 
 
 def test_recipes_of_other_users_never_appear(client):
