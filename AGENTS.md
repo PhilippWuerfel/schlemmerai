@@ -12,7 +12,7 @@ tooling, and delete a line once it no longer changes what an agent does.
   way that may require compatibility or migration work.
 - Change behavior or boundaries in a way that conflicts with a specification,
   `docs/architecture.md`, or an accepted decision.
-- Depart from a merged plan.
+- Depart from an owner-agreed outcome, constraint, or acceptance criterion.
 
 ## Working Preferences
 
@@ -23,6 +23,9 @@ tooling, and delete a line once it no longer changes what an agent does.
   speculative workarounds, rollback automation, or configurability.
 - Assess security findings against code and configuration; scanner severity
   alone does not justify work. Avoid broad audits without a concrete reason.
+- Before implementation, record observable acceptance criteria and planned
+  checks (in the session, issue or plan). Derive expected results from
+  intended behavior, not from the implementation under test.
 - Match test scope to risk. Never weaken or skip checks, or rerun them until
   they pass; an unrun required check is missing evidence, not a pass.
 - Consider property-based tests when a rule must hold across many inputs or
@@ -31,13 +34,13 @@ tooling, and delete a line once it no longer changes what an agent does.
 - Update the governing specification, architecture section, or decision in the
   same pull request as the behavior.
 - Give each pull request its own branch from the latest `origin/main`, or from
-  the branch it builds on, holding only its own commits.
+  the branch it builds on.
 - Parallel work gets its own worktree under `.worktrees/`; never change
   another agent's checkout.
 - In a worktree, start its own services and data with the project's worktree
-  setup, run all checks there, and run the worktree teardown before removing
-  it. Read-only reference data stays in the primary checkout and is shared,
-  not copied.
+  setup, run checks there, and run the worktree teardown before removing it.
+  Read-only reference data stays in the primary checkout and is shared, not
+  copied.
 
 ## Commands
 

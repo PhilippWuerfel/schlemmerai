@@ -17,7 +17,7 @@ sources. Read the knowledge-ownership section of `AGENTS.md` first.
    specifications.
 3. Verify architecture claims against `docs/architecture.md` and relevant
    accepted decisions.
-4. Keep plans limited to changes that have not merged yet; delete completed or
+4. Keep plans limited to upcoming work and its outcome; delete completed or
    abandoned plans after durable knowledge moves to its canonical source.
 5. Check changed local links and referenced paths directly.
 6. Check that rules and skills do not duplicate canonical content or create
