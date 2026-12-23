@@ -21,10 +21,12 @@ Tests are named relative to `backend/`.
 - After registration the user is signed in at once, gets a confirmation mail,
   and sees a "check your inbox" page. The account counts as verified once a
   confirmation link was used. Unverified users see a banner with a resend
-  button on the cook page and an "unconfirmed" badge in the settings. Test:
+  button on the cook page and an "unconfirmed" badge in the settings. A
+  resend that allauth's rate limit stops is skipped without a message. Test:
   `accounts/tests/test_views.py::test_signup_stores_chosen_preferences_and_sends_confirmation`,
   `::test_unverified_banner_on_cook_page`,
   `::test_resend_verification_sends_for_unverified_address`,
+  `::test_resend_verification_is_skipped_silently_when_rate_limited`,
   `::test_resend_verification_does_nothing_when_verified`,
   `::test_settings_mark_an_unconfirmed_address`,
   `tests/e2e/test_accounts.py::test_account_lifecycle_on_desktop`

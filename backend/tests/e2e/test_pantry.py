@@ -129,7 +129,7 @@ def test_excluded_ingredients_on_phone_have_their_own_screen(
 
 
 @pytest.mark.parametrize("viewport", [DESKTOP, PHONE], ids=["desktop", "phone"])
-def test_long_names_stay_on_one_line(page: Page, live_server, viewport):
+def test_long_names_stay_on_one_line(page: Page, live_server, viewport, csp_violations):
     page.set_viewport_size(viewport)
     register(page, live_server.url, "long@example.org")
     user = User.objects.get(email="long@example.org")
@@ -152,9 +152,10 @@ def test_long_names_stay_on_one_line(page: Page, live_server, viewport):
     label = item.locator("span").first
     assert label.evaluate("el => getComputedStyle(el).textOverflow") == "ellipsis"
     assert label.evaluate("el => el.scrollWidth > el.clientWidth")  # cut off
+    assert csp_violations == []
 
 
-def test_picker_shows_the_food_group_on_desktop_only(page: Page, live_server, user):
+def test_picker_shows_the_food_group_on_desktop_only(page: Page, live_server, user, csp_violations):
     log_in(page, live_server.url, user.email)
     page.goto(f"{live_server.url}/pantry/")
     search = page.get_by_role("searchbox", name="Zutat hinzufügen…")
@@ -166,9 +167,12 @@ def test_picker_shows_the_food_group_on_desktop_only(page: Page, live_server, us
 
     page.set_viewport_size(PHONE)
     expect(group).to_be_hidden()
+    assert csp_violations == []
 
 
-def test_picker_on_phone_sits_above_the_tab_bar_and_opens_upward(page: Page, live_server, user):
+def test_picker_on_phone_sits_above_the_tab_bar_and_opens_upward(
+    page: Page, live_server, user, csp_violations
+):
     page.set_viewport_size(PHONE)
     log_in(page, live_server.url, user.email)
     page.goto(f"{live_server.url}/pantry/")
@@ -185,3 +189,4 @@ def test_picker_on_phone_sits_above_the_tab_bar_and_opens_upward(page: Page, liv
     assert menu["y"] + menu["height"] <= box["y"]  # the options open upward
     # The typed text is the option next to the field.
     assert typed["y"] + typed["height"] == pytest.approx(menu["y"] + menu["height"], abs=8)
+    assert csp_violations == []
