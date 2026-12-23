@@ -19,8 +19,9 @@ step) the LLM provider. The MVP scope is in
   adapter and forms, settings page, account deletion, language middleware);
   `pantry` (the pantry and excluded-ingredient lists of free-text names, and
   the ingredient picker with its suggestions that the settings page also
-  embeds).
-  `recipes`, `cooking`, and `llm` join with their plan steps.
+  embeds);
+  `recipes` (saved recipes and their list).
+  `cooking` and `llm` join later in the MVP plan.
 - **Authentication** is django-allauth (`allauth.account`, email only) under
   `/accounts/`. Its pages render through project overrides in
   `templates/allauth/` (layouts and elements) and `templates/account/`.
@@ -124,7 +125,7 @@ step) the LLM provider. The MVP scope is in
   also runs the pre-commit hooks.
 - Production image: the `prod` stage collects static files at build time and
   runs uvicorn as a non-root user behind Traefik. Production Compose and the
-  deploy workflow follow in MVP step 7; a deploy runs `migrate`.
+  deploy workflow follow later in the MVP plan; a deploy runs `migrate`.
 
 ## Cross-Cutting Concerns
 

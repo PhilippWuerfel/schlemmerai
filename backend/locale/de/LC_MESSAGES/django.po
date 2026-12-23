@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: schlemmerai\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 19:18+0100\n"
+"POT-Creation-Date: 2026-12-23 18:14+0100\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -131,7 +131,7 @@ msgstr "Standard-Portionen"
 msgid "default time budget"
 msgstr "Standard-Zeitbudget"
 
-#: accounts/models.py
+#: accounts/models.py recipes/models.py
 msgid "diet"
 msgstr "Ernährungsweise"
 
@@ -429,6 +429,62 @@ msgstr "Keine ausgeschlossenen Zutaten."
 msgid "“%(name)s” is already excluded."
 msgstr "„%(name)s“ ist schon ausgeschlossen."
 
+#: recipes/models.py
+msgid "title"
+msgstr "Titel"
+
+#: recipes/models.py
+msgid "minutes"
+msgstr "Minuten"
+
+#: recipes/models.py
+msgid "servings"
+msgstr "Portionen"
+
+#: recipes/models.py
+msgid "recipe"
+msgstr "Rezept"
+
+#: recipes/models.py
+msgid "recipes"
+msgstr "Rezepte"
+
+#: recipes/templates/recipes/recipes.html templates/ui/sidebar.html
+#: templates/ui/tab_bar.html
+msgid "Recipes"
+msgstr "Rezepte"
+
+#: recipes/templates/recipes/recipes.html
+#, python-format
+msgid "%(n)s saved recipe"
+msgid_plural "%(n)s saved recipes"
+msgstr[0] "%(n)s gespeichertes Rezept"
+msgstr[1] "%(n)s gespeicherte Rezepte"
+
+#: recipes/templates/recipes/recipes.html
+#, python-format
+msgid "%(n)s serving"
+msgid_plural "%(n)s servings"
+msgstr[0] "%(n)s Portion"
+msgstr[1] "%(n)s Portionen"
+
+#: recipes/templates/recipes/recipes.html
+#, python-format
+msgid "%(n)s min"
+msgstr "%(n)s Min"
+
+#: recipes/templates/recipes/recipes.html
+msgid "No recipes yet"
+msgstr "Noch keine Rezepte"
+
+#: recipes/templates/recipes/recipes.html
+msgid "Saved recipes appear here."
+msgstr "Gespeicherte Rezepte erscheinen hier."
+
+#: recipes/templates/recipes/recipes.html
+msgid "Go to cooking"
+msgstr "Zum Kochen"
+
 #: templates/404.html
 msgid "Not found"
 msgstr "Nicht gefunden"
@@ -537,7 +593,3 @@ msgstr "Impressum"
 #: templates/ui/legal_links.html
 msgid "Privacy"
 msgstr "Datenschutz"
-
-#: templates/ui/sidebar.html templates/ui/tab_bar.html
-msgid "Recipes"
-msgstr "Rezepte"

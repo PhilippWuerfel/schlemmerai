@@ -11,6 +11,7 @@ from accounts.models import Diet, TimeBudget, User
 from accounts.services import update_preferences
 from pantry.models import ExcludedIngredient, PantryItem
 from pantry.services import add_item, seed_starter_pantry
+from recipes.services import save_recipe
 
 PASSWORD = "demo-password-dev-only"
 
@@ -43,6 +44,39 @@ DEMO = {
         "Paprika powder",
     ],
     "excluded": ["Coriander"],
+    # Newest first, as the recipe list shows them.
+    "recipes": [
+        {
+            "title": "Red lentil dal with spinach",
+            "servings": 2,
+            "minutes": 30,
+            "diet": Diet.VEGAN,
+        },
+        {
+            "title": "Shakshuka with feta",
+            "servings": 2,
+            "minutes": 25,
+            "diet": Diet.VEGETARIAN,
+        },
+        {
+            "title": "Lemon chickpea orzo",
+            "servings": 4,
+            "minutes": 30,
+            "diet": Diet.VEGAN,
+        },
+        {
+            "title": "Potato and leek soup",
+            "servings": 4,
+            "minutes": 40,
+            "diet": Diet.VEGETARIAN,
+        },
+        {
+            "title": "Baked oatmeal with apple",
+            "servings": 2,
+            "minutes": 35,
+            "diet": Diet.VEGETARIAN,
+        },
+    ],
 }
 
 # Only what registration gives every new user.
@@ -78,4 +112,6 @@ def reset_user(data: dict) -> User:
         add_item(PantryItem, user, name)
     for name in data["excluded"]:
         add_item(ExcludedIngredient, user, name)
+    for recipe in reversed(data.get("recipes", [])):
+        save_recipe(user, **recipe)
     return user

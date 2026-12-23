@@ -7,7 +7,8 @@
   {% url 'pantry' as href %}
   {% include "ui/tab_bar_item.html" with key="pantry" icon="package" %}
   {% translate "Recipes" as label %}
-  {% include "ui/tab_bar_item.html" with key="recipes" icon="book" href="#" %}
+  {% url 'recipes' as href %}
+  {% include "ui/tab_bar_item.html" with key="recipes" icon="book" %}
   {% translate "Settings" as label %}
   {% url 'settings' as href %}
   {% include "ui/tab_bar_item.html" with key="settings" icon="sliders" %}
