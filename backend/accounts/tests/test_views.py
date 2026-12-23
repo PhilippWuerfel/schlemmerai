@@ -185,6 +185,15 @@ def test_resend_verification_sends_for_unverified_address(client):
     assert len(mail.outbox) == 1
 
 
+def test_resend_verification_is_skipped_silently_when_rate_limited(client):
+    client.force_login(UserFactory(verified=False))
+    client.post(reverse("resend_verification"))
+    client.get(reverse("home"))  # shows and clears the first message
+    response = client.post(reverse("resend_verification"), follow=True)
+    assert len(mail.outbox) == 1
+    assert list(response.context["messages"]) == []
+
+
 def test_resend_verification_does_nothing_when_verified(client):
     client.force_login(UserFactory())
     client.post(reverse("resend_verification"))
