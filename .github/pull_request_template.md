@@ -6,8 +6,8 @@ tour`. -->
 
 ## Evidence
 
-<!-- One row per acceptance criterion, or per changed behavior outside a plan.
-Use the checks defined before implementation. Result: a relevant test result,
+<!-- One row per acceptance criterion, as stated before implementation. Use the
+checks defined then. Result: a relevant test result,
 a command with its output, or a concrete observation such as a screenshot. For
 a bug, where practical, a test that failed before the change and passes after
 it. A documentation diff is evidence only for documentation. -->

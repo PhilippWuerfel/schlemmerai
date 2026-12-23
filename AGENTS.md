@@ -23,9 +23,12 @@ tooling, and delete a line once it no longer changes what an agent does.
   speculative workarounds, rollback automation, or configurability.
 - Assess security findings against code and configuration; scanner severity
   alone does not justify work. Avoid broad audits without a concrete reason.
-- Before implementation, record observable acceptance criteria and planned
-  checks (in the session, issue or plan). Derive expected results from
-  intended behavior, not from the implementation under test.
+- Before implementation, state observable acceptance criteria and planned
+  checks in the session, issue or plan. Outside a plan, a request that already
+  settles the behavior confirms them; if it leaves behavior open, propose
+  criteria and wait for the owner. Pass the criteria unchanged to the review
+  and the pull request, and the owner's request to the review. Derive expected
+  results from intended behavior, not from the implementation under test.
 - Match test scope to risk. Never weaken or skip checks, or rerun them until
   they pass; an unrun required check is missing evidence, not a pass.
 - Consider property-based tests when a rule must hold across many inputs or
@@ -33,6 +36,10 @@ tooling, and delete a line once it no longer changes what an agent does.
   tests for specific scenarios and known regressions.
 - Update the governing specification, architecture section, or decision in the
   same pull request as the behavior.
+- Before reporting a change as done or opening its pull request, also outside
+  a plan, have the diff reviewed in a subagent: with `review-change`, and also
+  with `documentation-review` if it changes documentation. A documentation-only
+  change needs only `documentation-review`. Report the findings.
 - Give each pull request its own branch from the latest `origin/main`, or from
   the branch it builds on.
 - Parallel work gets its own worktree under `.worktrees/`; never change

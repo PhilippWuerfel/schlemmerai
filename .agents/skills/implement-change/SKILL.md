@@ -26,10 +26,9 @@ approval boundaries are under Ask First in `AGENTS.md`.
    as its lifecycle describes and pass the confirmed acceptance criteria
    unchanged to the review and the PR evidence.
 6. Run relevant and project-required local checks; leave broader checks to
-   CI where configured. Have the diff reviewed with `review-change`, and with
-   `documentation-review` if it changes documentation. Fix what they find,
-   or stop as the plan rules require; keep each finding you leave unfixed,
-   with the reason, for the pull request.
+   CI where configured. Have the diff reviewed as `AGENTS.md` describes. Fix
+   what the review finds, or stop as the plan rules require; keep each finding
+   you leave unfixed, with the reason, for the pull request.
 7. Open the pull request against the branch you created it from, titled
    `<change ID>: <title>`, and fill in `.github/pull_request_template.md`.
    Then check the CI result: fix failures the change caused, and list checks
