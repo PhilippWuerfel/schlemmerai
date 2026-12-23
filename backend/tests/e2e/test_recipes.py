@@ -31,8 +31,16 @@ def test_saved_recipes_are_listed_newest_first(
             "Linsensuppe Vegan 4 Portionen · 40 Min",
         ]
     )
-    # A long title is cut off; its badge stays visible and nothing scrolls sideways.
-    expect(rows.first.get_by_text("Vegetarisch")).to_be_in_viewport(ratio=1)
+    # A long title wraps instead of being cut off, and its badge moves below it.
+    title = rows.first.get_by_text(long_title)
+    assert title.evaluate("el => getComputedStyle(el).textOverflow") == "clip"
+    title_box = title.bounding_box()
+    badge_box = rows.first.get_by_text("Vegetarisch").bounding_box()
+    assert badge_box["y"] >= title_box["y"] + title_box["height"]
+    # A short title keeps its badge beside it; nothing scrolls sideways.
+    short_box = rows.last.get_by_text("Linsensuppe").bounding_box()
+    short_badge_box = rows.last.get_by_text("Vegan").bounding_box()
+    assert short_badge_box["y"] < short_box["y"] + short_box["height"]
     assert page.evaluate(
         "document.documentElement.scrollWidth <= document.documentElement.clientWidth"
     )
