@@ -589,16 +589,16 @@
     `<span class="badge badge-lg badge-outline gap-1 pr-1 h-9 font-normal">${n}<button class="btn btn-ghost btn-xs btn-circle" aria-label="${n} entfernen"><i data-icon="x" class="size-3.5"></i></button></span>`).join(""));
 
   const recipes = [
-    ["Rote-Linsen-Dal mit Spinat", "2 Portionen · 30 Min", true, "", "Rote Linsen und Babyspinat in cremiger Kokosmilch."],
-    ["Shakshuka mit Feta", "2 Portionen · 25 Min", false, "", "Eier in würziger Tomaten-Paprika-Sauce, dazu Joghurt."],
-    ["Lemon Chickpea Orzo", "4 Portionen · 30 Min", true, "EN", "Orzo with chickpeas and a squeeze of lemon."],
-    ["Kartoffel-Lauch-Suppe", "4 Portionen · 40 Min", false, "", "Eine cremige Suppe aus Kartoffeln und mildem Lauch."],
-    ["Gebackener Haferbrei mit Apfel", "2 Portionen · 35 Min", false, "", "Haferflocken mit Apfel und Zimt, warm aus dem Ofen."],
-    ["Kichererbsen-Curry", "2 Portionen · 35 Min", false, "", "Mit Spinat, Ingwer und Reis – mild und sättigend."],
+    ["Rote-Linsen-Dal mit Spinat", "2 Portionen · 30 Min", true, "", "Rote Linsen und Babyspinat in cremiger Kokosmilch.", "Vegan"],
+    ["Shakshuka mit Feta", "2 Portionen · 25 Min", false, "", "Eier in würziger Tomaten-Paprika-Sauce, dazu Joghurt.", "Vegetarisch"],
+    ["Lemon Chickpea Orzo", "4 Portionen · 30 Min", true, "EN", "Orzo with chickpeas and a squeeze of lemon.", "Vegan"],
+    ["Kartoffel-Lauch-Suppe", "4 Portionen · 40 Min", false, "", "Eine cremige Suppe aus Kartoffeln und mildem Lauch.", "Vegetarisch"],
+    ["Gebackener Haferbrei mit Apfel", "2 Portionen · 35 Min", false, "", "Haferflocken mit Apfel und Zimt, warm aus dem Ofen.", "Vegetarisch"],
+    ["Kichererbsen-Curry", "2 Portionen · 35 Min", false, "", "Mit Spinat, Ingwer und Reis – mild und sättigend.", "Vegan"],
   ];
-  $$("[data-recipes]").forEach(el => el.innerHTML = recipes.slice(0, +el.dataset.recipes || recipes.length).map(([t, m, f, lang]) => `
+  $$("[data-recipes]").forEach(el => el.innerHTML = recipes.slice(0, +el.dataset.recipes || recipes.length).map(([t, m, f, lang, , diet]) => `
     <li class="flex items-center pl-4 pr-2 active:bg-base-200">
-      <div class="min-w-0 flex-1 py-3"><div class="text-sm font-medium truncate flex items-center gap-2">${t}${lang ? ` <span class="badge badge-xs badge-ghost">${lang}</span>` : ""}</div><div class="text-xs text-muted">${m}</div></div>
+      <div class="min-w-0 flex-1 py-3"><div class="text-sm font-medium flex items-center gap-2"><span class="truncate">${t}</span> <span class="badge badge-sm badge-outline border-base-300 font-normal shrink-0">${diet}</span>${lang ? ` <span class="badge badge-xs badge-ghost">${lang}</span>` : ""}</div><div class="text-xs text-muted">${m}</div></div>
       <button class="btn btn-ghost btn-square" aria-label="Favorit"><i data-icon="star" class="size-5 ${f ? "fill-current text-accent" : "opacity-30"}"></i></button>
     </li>`).join(""));
 
