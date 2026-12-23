@@ -20,6 +20,7 @@
     </div>
     {% if recipes %}
       <ul id="recipes"
+          hx-ignore
           class="border-y lg:border-x lg:rounded-box border-base-300 divide-y divide-base-300">
         {% for recipe in recipes %}
           <li class="px-4 py-3">
