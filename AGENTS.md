@@ -33,6 +33,9 @@ tooling, and delete a line once it no longer changes what an agent does.
   tests for specific scenarios and known regressions.
 - Update the governing specification, architecture section, or decision in the
   same pull request as the behavior.
+- Before reporting a change as done or opening its pull request, also outside
+  a plan, have the diff reviewed with `review-change` in a subagent, and with
+  `documentation-review` if it changes documentation. Report the findings.
 - Give each pull request its own branch from the latest `origin/main`, or from
   the branch it builds on.
 - Parallel work gets its own worktree under `.worktrees/`; never change
