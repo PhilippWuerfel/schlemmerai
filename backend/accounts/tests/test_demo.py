@@ -6,6 +6,7 @@ from accounts.models import User
 from accounts.services import has_verified_email
 from pantry.models import ExcludedIngredient, PantryItem
 from pantry.services import item_names
+from recipes.services import list_recipes
 
 pytestmark = pytest.mark.django_db
 
@@ -43,6 +44,22 @@ def test_seed_demo_resets_to_the_same_state(settings):
     demo = User.objects.get(email=DEMO["email"])
     assert len(item_names(PantryItem, demo)) == len(DEMO["pantry"]) + 4
     assert User.objects.filter(email__in=[u["email"] for u in (DEMO, BASICS, ADMIN)]).count() == 3
+
+
+def test_seed_demo_gives_the_demo_user_the_recipes_from_the_mockup(settings):
+    settings.DEBUG = True
+    call_command("seed_demo")
+    call_command("seed_demo")  # resets instead of adding them again
+
+    demo = User.objects.get(email=DEMO["email"])
+    fields = ("title", "servings", "minutes", "diet")
+    assert list(list_recipes(demo).values_list(*fields)) == [
+        ("Red lentil dal with spinach", 2, 30, "vegan"),
+        ("Shakshuka with feta", 2, 25, "vegetarian"),
+        ("Lemon chickpea orzo", 4, 30, "vegan"),
+        ("Potato and leek soup", 4, 40, "vegetarian"),
+        ("Baked oatmeal with apple", 2, 35, "vegetarian"),
+    ]
 
 
 def test_seed_demo_refuses_without_debug(settings):
