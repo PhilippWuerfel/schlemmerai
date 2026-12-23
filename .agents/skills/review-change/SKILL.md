@@ -12,7 +12,8 @@ as a subagent or a new session. Read only: report findings, do not fix them.
 1. Read the full diff against its base branch, `AGENTS.md`, and the acceptance
    criteria the owner confirmed before implementation. Use the criteria
    supplied for review or recorded in the pull request, and report any
-   difference from the base plan or linked issue.
+   difference from the base plan or linked issue. Outside a plan, the caller
+   supplies the owner's request as the criteria.
 2. For each acceptance criterion, check that the diff meets it and that its
    evidence could detect missing or incorrect behavior, rather than merely
    mirror the implementation. An automated test for new or fixed behavior
