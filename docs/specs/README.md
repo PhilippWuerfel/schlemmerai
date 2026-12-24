@@ -11,7 +11,7 @@ change. The complete boundary between document types is defined in the
 |---|---|
 | [Accounts](accounts.md) | Registration, verification, access rules, preferences, language, deletion |
 | [Pantry](pantry.md) | Pantry, excluded ingredients, ingredient suggestions |
-| [Recipes](recipes.md) | Saved recipes, recipe list, diet of a recipe |
+| [Recipes](recipes.md) | Saved recipes, recipe list, recipe page, diet of a recipe |
 
 ## Lifecycle
 
