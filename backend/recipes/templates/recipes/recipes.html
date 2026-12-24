@@ -21,22 +21,25 @@
     {% if recipes %}
       <ul id="recipes"
           hx-ignore
-          class="border-y lg:border-x lg:rounded-box border-base-300 divide-y divide-base-300">
+          class="border-y lg:border-x lg:rounded-box border-base-300 divide-y divide-base-300 overflow-hidden">
         {% for recipe in recipes %}
-          <li class="px-4 py-3">
-            <div class="text-sm font-medium wrap-anywhere">{{ recipe.title }}</div>
-            <div class="text-xs text-muted mt-0.5">
-              {% blocktranslate count n=recipe.servings trimmed %}
-                {{ n }} serving
-              {% plural %}
-                {{ n }} servings
-              {% endblocktranslate %}
-              ·
-              {% blocktranslate with n=recipe.minutes trimmed %}
-                {{ n }} min
-              {% endblocktranslate %}
-              {% if recipe.diet_label %}· {{ recipe.diet_label }}{% endif %}
-            </div>
+          <li>
+            <a href="{% url 'recipe' recipe.id %}"
+               class="block px-4 py-3 hover:bg-base-200/60 focus-visible:-outline-offset-2">
+              <div class="text-sm font-medium wrap-anywhere">{{ recipe.title }}</div>
+              <div class="text-xs text-muted mt-0.5">
+                {% blocktranslate count n=recipe.servings trimmed %}
+                  {{ n }} serving
+                {% plural %}
+                  {{ n }} servings
+                {% endblocktranslate %}
+                ·
+                {% blocktranslate with n=recipe.minutes trimmed %}
+                  {{ n }} min
+                {% endblocktranslate %}
+                {% if recipe.diet_label %}· {{ recipe.diet_label }}{% endif %}
+              </div>
+            </a>
           </li>
         {% endfor %}
       </ul>

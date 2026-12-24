@@ -4,7 +4,7 @@
 
 ## Scope
 
-The user's saved recipes and the list that shows them.
+The user's saved recipes, the list that shows them, and the page of one recipe.
 
 ## Behavior
 
@@ -19,6 +19,9 @@ Tests are named relative to `backend/`.
 - The list shows each recipe's diet after servings and time, except omnivore,
   which is stored but never shown. Test:
   `recipes/tests/test_views.py::test_every_diet_but_omnivore_is_shown`
+- Another user's recipe and an unknown address give the same "not found" page.
+  Test:
+  `recipes/tests/test_views.py::test_recipes_of_others_and_unknown_addresses_are_not_found`
 - A recipe has at least one ingredient and one step. Test:
   `recipes/tests/test_services.py::test_save_recipe_refuses_invalid_values`
 - Ingredients and steps keep the order they were saved in. Test:

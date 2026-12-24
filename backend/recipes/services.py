@@ -3,6 +3,7 @@
 from collections.abc import Sequence
 from decimal import Decimal
 from typing import NamedTuple
+from uuid import UUID
 
 from django.core.exceptions import ValidationError
 from django.db import transaction
@@ -16,6 +17,15 @@ from recipes.models import Recipe, RecipeIngredient, RecipeStep
 def list_recipes(user: User) -> QuerySet[Recipe]:
     """The user's recipes, newest first."""
     return Recipe.objects.filter(user=user)
+
+
+def get_recipe(user: User, recipe_id: UUID) -> Recipe | None:
+    """The user's recipe with its ingredients and steps, or None if they have no such recipe."""
+    return (
+        Recipe.objects.filter(user=user, id=recipe_id)
+        .prefetch_related("ingredients", "steps")
+        .first()
+    )
 
 
 class NewIngredient(NamedTuple):
