@@ -37,19 +37,26 @@ def save_recipe(
     """Save a recipe with its ingredients and steps, in the given order.
 
     `diet` is the strictest one the recipe fits, not the user's preference.
+    Surrounding whitespace is removed, as forms do, so blank texts count as empty.
     """
-    recipe = Recipe(user=user, title=title, minutes=minutes, servings=servings, diet=diet)
+    recipe = Recipe(user=user, title=title.strip(), minutes=minutes, servings=servings, diet=diet)
     recipe.full_clean()
     if not ingredients:
         raise ValidationError({"ingredients": _("A recipe needs at least one ingredient.")})
     if not steps:
         raise ValidationError({"steps": _("A recipe needs at least one step.")})
     ingredient_rows = [
-        RecipeIngredient(recipe=recipe, position=position, **ingredient._asdict())
+        RecipeIngredient(
+            recipe=recipe,
+            position=position,
+            name=ingredient.name.strip(),
+            amount=ingredient.amount,
+            unit=ingredient.unit.strip(),
+        )
         for position, ingredient in enumerate(ingredients, start=1)
     ]
     step_rows = [
-        RecipeStep(recipe=recipe, position=position, text=text)
+        RecipeStep(recipe=recipe, position=position, text=text.strip())
         for position, text in enumerate(steps, start=1)
     ]
     for row in (*ingredient_rows, *step_rows):

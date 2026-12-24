@@ -27,6 +27,7 @@ def test_the_diet_belongs_to_the_recipe_not_to_the_user():
     "change",
     [
         {"title": ""},
+        {"title": "  "},
         {"title": "x" * 201},
         {"minutes": 0},
         {"servings": 0},
@@ -50,6 +51,7 @@ def test_save_recipe_refuses_invalid_values(change):
     ("ingredient", "field"),
     [
         (NewIngredient(""), "name"),
+        (NewIngredient("  "), "name"),
         (NewIngredient("x" * 201), "name"),
         (NewIngredient("Lentils", 0, "g"), "amount"),
         (NewIngredient("Lentils", -1, "g"), "amount"),
@@ -66,7 +68,7 @@ def test_save_recipe_refuses_an_invalid_ingredient(ingredient, field):
     assert not services.list_recipes(user).exists()
 
 
-@pytest.mark.parametrize("step", ["", "x" * 1001], ids=["empty", "too long"])
+@pytest.mark.parametrize("step", ["", " \n ", "x" * 1001], ids=["empty", "blank", "too long"])
 def test_save_recipe_refuses_an_invalid_step(step):
     user = UserFactory()
     with pytest.raises(ValidationError) as error:
@@ -99,3 +101,19 @@ def test_ingredients_and_steps_keep_their_order():
         ("Apple", 1, ""),
     ]
     assert list(recipe.steps.values_list("text", flat=True)) == ["Slice.", "Boil.", "Add."]
+
+
+def test_save_recipe_strips_surrounding_whitespace():
+    user = UserFactory()
+    make_recipe(
+        user,
+        title=" Dal ",
+        ingredients=[NewIngredient(" Lentils ", 200, " g "), NewIngredient("Salt", None, " ")],
+        steps=[" Simmer.\n"],
+    )
+
+    recipe = services.list_recipes(user).get()
+
+    assert recipe.title == "Dal"
+    assert list(recipe.ingredients.values_list("name", "unit")) == [("Lentils", "g"), ("Salt", "")]
+    assert recipe.steps.get().text == "Simmer."
