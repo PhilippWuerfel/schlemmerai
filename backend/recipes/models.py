@@ -4,6 +4,7 @@ from decimal import Decimal
 from django.conf import settings
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.utils.formats import number_format
 from django.utils.translation import gettext_lazy as _
 
 from accounts.models import MAX_SERVINGS, MIN_SERVINGS, Diet
@@ -74,6 +75,11 @@ class RecipeIngredient(models.Model):
 
     def __str__(self) -> str:
         return self.name
+
+    @property
+    def amount_label(self) -> str:
+        """The amount in the active language's notation, without trailing zeros."""
+        return "" if self.amount is None else number_format(self.amount.normalize())
 
 
 class RecipeStep(models.Model):

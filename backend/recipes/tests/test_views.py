@@ -1,4 +1,6 @@
 import re
+from decimal import Decimal
+from uuid import uuid4
 
 import pytest
 from django.urls import reverse
@@ -6,6 +8,7 @@ from django.utils.html import strip_tags
 
 from accounts.models import Diet
 from accounts.tests.factories import UserFactory
+from recipes.services import NewIngredient
 from recipes.tests.factories import make_recipe
 
 pytestmark = pytest.mark.django_db
@@ -27,7 +30,7 @@ def test_every_diet_but_omnivore_is_shown(client, diet, details):
 
     content = client.get(reverse("recipes")).content.decode()
 
-    row = re.search(r"<li class=\"px-4 py-3\">(.*?)</li>", content, re.DOTALL).group(1)
+    row = re.search(r"id=\"recipes\".*?<li>(.*?)</li>", content, re.DOTALL).group(1)
     assert " ".join(strip_tags(row).split()) == f"Eintopf {details}"
 
 
@@ -42,3 +45,41 @@ def test_recipes_of_other_users_never_appear(client):
     assert "My soup" in content
     assert "Their soup" not in content
     assert "1 saved recipe\n" in content
+
+
+@pytest.mark.parametrize(
+    ("language", "ingredient", "expected"),
+    [
+        ("en", NewIngredient("flour", Decimal("1.5"), "kg"), "1.5 kg flour"),
+        ("de", NewIngredient("Mehl", Decimal("1.5"), "kg"), "1,5 kg Mehl"),
+        ("de", NewIngredient("Safran", Decimal("0.25"), "g"), "0,25 g Safran"),
+        ("de", NewIngredient("Linsen", 200, "g"), "200 g Linsen"),
+        ("de", NewIngredient("Wasser", 1500, "ml"), "1500 ml Wasser"),
+        ("de", NewIngredient("Zwiebel", 1), "1 Zwiebel"),
+        ("de", NewIngredient("Salz"), "Salz"),
+    ],
+)
+def test_amounts_follow_the_language_without_extra_zeros(client, language, ingredient, expected):
+    user = UserFactory(language=language)
+    recipe = make_recipe(user, ingredients=[ingredient])
+    client.force_login(user)
+
+    content = client.get(reverse("recipe", args=[recipe.id])).content.decode()
+
+    row = re.search(r"<ul aria-labelledby=\"ingredients\".*?<li>(.*?)</li>", content, re.DOTALL).group(1)
+    assert " ".join(row.split()) == expected
+
+
+def test_recipes_of_others_and_unknown_addresses_are_not_found(client):
+    user, other = UserFactory(language="en"), UserFactory()
+    theirs = make_recipe(other, title="Their soup")
+    client.force_login(user)
+
+    for address in (
+        reverse("recipe", args=[theirs.id]),
+        reverse("recipe", args=[uuid4()]),
+        reverse("recipes") + "not-a-recipe/",
+    ):
+        response = client.get(address)
+        assert response.status_code == 404
+        assert "Their soup" not in response.content.decode()

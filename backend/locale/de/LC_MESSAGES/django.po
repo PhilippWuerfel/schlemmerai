@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: schlemmerai\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 08:50+0100\n"
+"POT-Creation-Date: 2026-12-24 16:16+0100\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -493,10 +493,30 @@ msgstr "Ein Rezept braucht mindestens eine Zutat."
 msgid "A recipe needs at least one step."
 msgstr "Ein Rezept braucht mindestens einen Schritt."
 
-#: recipes/templates/recipes/recipes.html templates/ui/sidebar.html
-#: templates/ui/tab_bar.html
+#: recipes/templates/recipes/recipe.html recipes/templates/recipes/recipes.html
+#: templates/ui/sidebar.html templates/ui/tab_bar.html
 msgid "Recipes"
 msgstr "Rezepte"
+
+#: recipes/templates/recipes/recipe.html recipes/templates/recipes/recipes.html
+#, python-format
+msgid "%(n)s min"
+msgstr "%(n)s Min"
+
+#: recipes/templates/recipes/recipe.html recipes/templates/recipes/recipes.html
+#, python-format
+msgid "%(n)s serving"
+msgid_plural "%(n)s servings"
+msgstr[0] "%(n)s Portion"
+msgstr[1] "%(n)s Portionen"
+
+#: recipes/templates/recipes/recipe.html
+msgid "Ingredients"
+msgstr "Zutaten"
+
+#: recipes/templates/recipes/recipe.html
+msgid "Preparation"
+msgstr "Zubereitung"
 
 #: recipes/templates/recipes/recipes.html
 #, python-format
@@ -504,18 +524,6 @@ msgid "%(n)s saved recipe"
 msgid_plural "%(n)s saved recipes"
 msgstr[0] "%(n)s gespeichertes Rezept"
 msgstr[1] "%(n)s gespeicherte Rezepte"
-
-#: recipes/templates/recipes/recipes.html
-#, python-format
-msgid "%(n)s serving"
-msgid_plural "%(n)s servings"
-msgstr[0] "%(n)s Portion"
-msgstr[1] "%(n)s Portionen"
-
-#: recipes/templates/recipes/recipes.html
-#, python-format
-msgid "%(n)s min"
-msgstr "%(n)s Min"
 
 #: recipes/templates/recipes/recipes.html
 msgid "No recipes yet"
