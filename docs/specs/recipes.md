@@ -4,7 +4,7 @@
 
 ## Scope
 
-The user's saved recipes and the list that shows them.
+The user's saved recipes, the list that shows them, and the page of one recipe.
 
 ## Behavior
 
