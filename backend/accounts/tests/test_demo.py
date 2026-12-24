@@ -60,6 +60,8 @@ def test_seed_demo_gives_the_demo_user_the_recipes_from_the_mockup(settings):
         ("Potato and leek soup", 4, 40, "vegetarian"),
         ("Baked oatmeal with apple", 2, 35, "vegetarian"),
     ]
+    for recipe in list_recipes(demo):
+        assert recipe.ingredients.exists() and recipe.steps.exists(), recipe.title
 
 
 def test_seed_demo_refuses_without_debug(settings):

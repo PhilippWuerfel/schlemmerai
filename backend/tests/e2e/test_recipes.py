@@ -2,7 +2,7 @@ import pytest
 from playwright.sync_api import Page, expect
 
 from accounts.models import Diet
-from recipes.services import save_recipe
+from recipes.tests.factories import make_recipe
 from tests.e2e.conftest import DESKTOP, PHONE
 
 pytestmark = pytest.mark.django_db(transaction=True)
@@ -16,9 +16,9 @@ def test_saved_recipes_are_listed_newest_first(
 ):
     page = logged_in_page
     page.set_viewport_size(viewport)
-    save_recipe(user, title="Linsensuppe", minutes=40, servings=4, diet=Diet.VEGAN)
+    make_recipe(user, title="Linsensuppe", minutes=40, servings=4, diet=Diet.VEGAN)
     long_title = ("Sehr langer Titel " * 11).strip()
-    save_recipe(user, title=long_title, minutes=25, servings=1, diet=Diet.VEGETARIAN)
+    make_recipe(user, title=long_title, minutes=25, servings=1, diet=Diet.VEGETARIAN)
 
     page.get_by_role("link", name="Rezepte").click()
 
