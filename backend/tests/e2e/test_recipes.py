@@ -133,6 +133,8 @@ def test_long_recipe_texts_wrap(logged_in_page: Page, live_server, user, viewpor
     assert page.evaluate(
         "document.documentElement.scrollWidth <= document.documentElement.clientWidth"
     )
-    for text in page.get_by_role("main").get_by_text(long_word).all():
+    texts = page.get_by_role("main").get_by_text(long_word)
+    expect(texts).to_have_count(3)  # title, ingredient, step
+    for text in texts.all():
         assert text.evaluate("el => el.scrollWidth <= el.clientWidth")
         assert text.evaluate("el => getComputedStyle(el).textOverflow") == "clip"

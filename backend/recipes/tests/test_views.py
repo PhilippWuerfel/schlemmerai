@@ -66,7 +66,9 @@ def test_amounts_follow_the_language_without_extra_zeros(client, language, ingre
 
     content = client.get(reverse("recipe", args=[recipe.id])).content.decode()
 
-    row = re.search(r"<ul aria-labelledby=\"ingredients\".*?<li>(.*?)</li>", content, re.DOTALL).group(1)
+    row = re.search(
+        r"<ul aria-labelledby=\"ingredients\".*?<li>(.*?)</li>", content, re.DOTALL
+    ).group(1)
     assert " ".join(row.split()) == expected
 
 
@@ -75,11 +77,15 @@ def test_recipes_of_others_and_unknown_addresses_are_not_found(client):
     theirs = make_recipe(other, title="Their soup")
     client.force_login(user)
 
-    for address in (
-        reverse("recipe", args=[theirs.id]),
-        reverse("recipe", args=[uuid4()]),
-        reverse("recipes") + "not-a-recipe/",
-    ):
-        response = client.get(address)
-        assert response.status_code == 404
-        assert "Their soup" not in response.content.decode()
+    responses = [
+        client.get(address)
+        for address in (
+            reverse("recipe", args=[theirs.id]),
+            reverse("recipe", args=[uuid4()]),
+            reverse("recipes") + "not-a-recipe/",
+        )
+    ]
+
+    assert [response.status_code for response in responses] == [404, 404, 404]
+    # The same page for all, so it does not tell that the recipe exists.
+    assert len({response.content for response in responses}) == 1
