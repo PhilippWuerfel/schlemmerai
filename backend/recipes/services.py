@@ -1,9 +1,16 @@
 """The user's saved recipes. Every query filters by the owner in the query itself."""
 
+from collections.abc import Sequence
+from decimal import Decimal
+from typing import NamedTuple
+
+from django.core.exceptions import ValidationError
+from django.db import transaction
 from django.db.models import QuerySet
+from django.utils.translation import gettext as _
 
 from accounts.models import Diet, User
-from recipes.models import Recipe
+from recipes.models import Recipe, RecipeIngredient, RecipeStep
 
 
 def list_recipes(user: User) -> QuerySet[Recipe]:
@@ -11,9 +18,44 @@ def list_recipes(user: User) -> QuerySet[Recipe]:
     return Recipe.objects.filter(user=user)
 
 
-def save_recipe(user: User, *, title: str, minutes: int, servings: int, diet: Diet) -> Recipe:
-    """Save a recipe; `diet` is the strictest one it fits, not the user's preference."""
+class NewIngredient(NamedTuple):
+    name: str
+    amount: Decimal | int | None = None
+    unit: str = ""
+
+
+def save_recipe(
+    user: User,
+    *,
+    title: str,
+    minutes: int,
+    servings: int,
+    diet: Diet,
+    ingredients: Sequence[NewIngredient],
+    steps: Sequence[str],
+) -> Recipe:
+    """Save a recipe with its ingredients and steps, in the given order.
+
+    `diet` is the strictest one the recipe fits, not the user's preference.
+    """
     recipe = Recipe(user=user, title=title, minutes=minutes, servings=servings, diet=diet)
     recipe.full_clean()
-    recipe.save()
+    if not ingredients:
+        raise ValidationError({"ingredients": _("A recipe needs at least one ingredient.")})
+    if not steps:
+        raise ValidationError({"steps": _("A recipe needs at least one step.")})
+    ingredient_rows = [
+        RecipeIngredient(recipe=recipe, position=position, **ingredient._asdict())
+        for position, ingredient in enumerate(ingredients, start=1)
+    ]
+    step_rows = [
+        RecipeStep(recipe=recipe, position=position, text=text)
+        for position, text in enumerate(steps, start=1)
+    ]
+    for row in (*ingredient_rows, *step_rows):
+        row.full_clean(exclude=["recipe"])  # not saved yet
+    with transaction.atomic():
+        recipe.save()
+        RecipeIngredient.objects.bulk_create(ingredient_rows)
+        RecipeStep.objects.bulk_create(step_rows)
     return recipe

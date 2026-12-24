@@ -6,7 +6,7 @@ from django.utils.html import strip_tags
 
 from accounts.models import Diet
 from accounts.tests.factories import UserFactory
-from recipes.services import save_recipe
+from recipes.tests.factories import make_recipe
 
 pytestmark = pytest.mark.django_db
 
@@ -22,7 +22,7 @@ pytestmark = pytest.mark.django_db
 )
 def test_every_diet_but_omnivore_is_shown(client, diet, details):
     user = UserFactory(language="de")
-    save_recipe(user, title="Eintopf", minutes=30, servings=2, diet=diet)
+    make_recipe(user, title="Eintopf", minutes=30, servings=2, diet=diet)
     client.force_login(user)
 
     content = client.get(reverse("recipes")).content.decode()
@@ -33,8 +33,8 @@ def test_every_diet_but_omnivore_is_shown(client, diet, details):
 
 def test_recipes_of_other_users_never_appear(client):
     user, other = UserFactory(language="en"), UserFactory()
-    save_recipe(user, title="My soup", minutes=30, servings=1, diet=Diet.VEGAN)
-    save_recipe(other, title="Their soup", minutes=30, servings=2, diet=Diet.VEGAN)
+    make_recipe(user, title="My soup", minutes=30, servings=1, diet=Diet.VEGAN)
+    make_recipe(other, title="Their soup", minutes=30, servings=2, diet=Diet.VEGAN)
     client.force_login(user)
 
     content = client.get(reverse("recipes")).content.decode()

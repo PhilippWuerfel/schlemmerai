@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: schlemmerai\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 18:14+0100\n"
+"POT-Creation-Date: 2026-12-24 08:50+0100\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -353,7 +353,7 @@ msgstr "Suppen und Soßen"
 msgid "Prepared foods"
 msgstr "Fertiggerichte"
 
-#: pantry/models.py
+#: pantry/models.py recipes/models.py
 msgid "name"
 msgstr "Name"
 
@@ -448,6 +448,50 @@ msgstr "Rezept"
 #: recipes/models.py
 msgid "recipes"
 msgstr "Rezepte"
+
+#: recipes/models.py
+msgid "position"
+msgstr "Position"
+
+#: recipes/models.py
+msgid "amount"
+msgstr "Menge"
+
+#: recipes/models.py
+msgid "unit"
+msgstr "Einheit"
+
+#: recipes/models.py
+msgid "ingredient"
+msgstr "Zutat"
+
+#: recipes/models.py
+msgid "ingredients"
+msgstr "Zutaten"
+
+#: recipes/models.py
+msgid "A unit needs an amount."
+msgstr "Eine Einheit braucht eine Menge."
+
+#: recipes/models.py
+msgid "text"
+msgstr "Text"
+
+#: recipes/models.py
+msgid "step"
+msgstr "Schritt"
+
+#: recipes/models.py
+msgid "steps"
+msgstr "Schritte"
+
+#: recipes/services.py
+msgid "A recipe needs at least one ingredient."
+msgstr "Ein Rezept braucht mindestens eine Zutat."
+
+#: recipes/services.py
+msgid "A recipe needs at least one step."
+msgstr "Ein Rezept braucht mindestens einen Schritt."
 
 #: recipes/templates/recipes/recipes.html templates/ui/sidebar.html
 #: templates/ui/tab_bar.html

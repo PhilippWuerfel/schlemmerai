@@ -1,6 +1,6 @@
 # Recipes
 
-**Last reviewed:** 2026-12-23
+**Last reviewed:** 2026-12-24
 
 ## Scope
 
@@ -19,6 +19,10 @@ Tests are named relative to `backend/`.
 - The list shows each recipe's diet after servings and time, except omnivore,
   which is stored but never shown. Test:
   `recipes/tests/test_views.py::test_every_diet_but_omnivore_is_shown`
+- A recipe has at least one ingredient and one step. Test:
+  `recipes/tests/test_services.py::test_save_recipe_refuses_invalid_values`
+- Ingredients and steps keep the order they were saved in. Test:
+  `recipes/tests/test_services.py::test_ingredients_and_steps_keep_their_order`
 
 ## Related Documentation
 
