@@ -6,7 +6,7 @@ from playwright.sync_api import Page, expect
 from accounts.models import User
 from pantry.catalog import load_ingredients
 from pantry.models import ExcludedIngredient, PantryItem
-from tests.e2e.conftest import DESKTOP, PHONE, log_in
+from tests.e2e.conftest import DESKTOP, PHONE, log_in, next_page_loaded
 
 pytestmark = pytest.mark.django_db(transaction=True)
 
@@ -23,8 +23,10 @@ def register(page: Page, base: str, email: str) -> None:
     page.goto(f"{base}/accounts/signup/")
     page.get_by_label("E-Mail").fill(email)
     page.get_by_label("Passwort").fill("a-long-first-password")
-    page.get_by_role("button", name="Registrieren").click()
-    page.get_by_role("link", name="Weiter zur App").click()
+    with next_page_loaded(page):
+        page.get_by_role("button", name="Registrieren").click()
+    with next_page_loaded(page):
+        page.get_by_role("link", name="Weiter zur App").click()
 
 
 @pytest.mark.parametrize("viewport", [DESKTOP, PHONE], ids=["desktop", "phone"])

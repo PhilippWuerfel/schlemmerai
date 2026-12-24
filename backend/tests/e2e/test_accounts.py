@@ -4,7 +4,7 @@ import pytest
 from playwright.sync_api import Page, expect
 
 from accounts.models import Diet, User
-from tests.e2e.conftest import DESKTOP, PHONE, link_from_mail, log_in
+from tests.e2e.conftest import DESKTOP, PHONE, link_from_mail, log_in, next_page_loaded
 
 pytestmark = pytest.mark.django_db(transaction=True)
 
@@ -55,7 +55,8 @@ def test_account_lifecycle_on_desktop(page: Page, live_server, mailoutbox, csp_v
     assert (user.diet, user.default_time_budget, user.default_servings) == (Diet.VEGAN, "15", 3)
 
     # Switching the language re-renders the whole app.
-    page.locator("select[name=language]").select_option("en")
+    with next_page_loaded(page):
+        page.locator("select[name=language]").select_option("en")
     expect(page.get_by_role("heading", name="Settings", level=1)).to_be_visible()
     expect(page.locator("aside")).to_contain_text("Recipes")
 
