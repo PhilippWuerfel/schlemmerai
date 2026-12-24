@@ -26,11 +26,21 @@ def csp_violations(page):
     return violations
 
 
+def next_page_loaded(page: Page):
+    """Wait in a `with` block for the page that its action opens.
+
+    Without its stylesheet a page shows its desktop and phone variants at once,
+    so a locator can match both; its scripts do not react to input yet either.
+    """
+    return page.expect_event("load")
+
+
 def log_in(page: Page, base_url: str, email: str, password: str = PASSWORD) -> None:
     page.goto(f"{base_url}/accounts/login/")
     page.get_by_label("E-Mail").fill(email)
     page.get_by_label("Passwort").fill(password)
-    page.get_by_role("button", name="Anmelden").click()
+    with next_page_loaded(page):
+        page.get_by_role("button", name="Anmelden").click()
 
 
 @pytest.fixture

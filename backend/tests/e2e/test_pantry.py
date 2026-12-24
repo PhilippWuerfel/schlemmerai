@@ -6,7 +6,7 @@ from playwright.sync_api import Page, expect
 from accounts.models import User
 from pantry.catalog import load_ingredients
 from pantry.models import ExcludedIngredient, PantryItem
-from tests.e2e.conftest import DESKTOP, PHONE, log_in
+from tests.e2e.conftest import DESKTOP, PHONE, log_in, next_page_loaded
 
 pytestmark = pytest.mark.django_db(transaction=True)
 
@@ -23,8 +23,10 @@ def register(page: Page, base: str, email: str) -> None:
     page.goto(f"{base}/accounts/signup/")
     page.get_by_label("E-Mail").fill(email)
     page.get_by_label("Passwort").fill("a-long-first-password")
-    page.get_by_role("button", name="Registrieren").click()
-    page.get_by_role("link", name="Weiter zur App").click()
+    with next_page_loaded(page):
+        page.get_by_role("button", name="Registrieren").click()
+    with next_page_loaded(page):
+        page.get_by_role("link", name="Weiter zur App").click()
 
 
 @pytest.mark.parametrize("viewport", [DESKTOP, PHONE], ids=["desktop", "phone"])
@@ -110,8 +112,10 @@ def test_excluded_ingredients_on_phone_have_their_own_screen(
 ):
     page.set_viewport_size(PHONE)
     log_in(page, live_server.url, user.email)
-    page.get_by_role("link", name="Einstellungen").click()
-    page.get_by_role("link", name=re.compile("Ausgeschlossene Zutaten")).click()
+    with next_page_loaded(page):
+        page.get_by_role("link", name="Einstellungen").click()
+    with next_page_loaded(page):
+        page.get_by_role("link", name=re.compile("Ausgeschlossene Zutaten")).click()
     expect(page).to_have_url(re.compile(r"/settings/excluded/$"))
 
     page.get_by_role("searchbox", name="Zutat ausschließen…").fill("haseln")
