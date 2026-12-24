@@ -8,5 +8,6 @@ relevant to the task; do not assume clients discover this directory automaticall
 | [`documentation-review`](documentation-review/SKILL.md) | semantic review of changed documentation and agent guidance |
 | [`implement-change`](implement-change/SKILL.md) | one planned change implemented and opened as a pull request with behavior-based evidence |
 | [`issue-creation`](issue-creation/SKILL.md) | reproduced, labeled GitHub issues from findings |
+| [`retro`](retro/SKILL.md) | evidence-based look back at recent pull requests with at most one proposed change to the way of working |
 | [`review-change`](review-change/SKILL.md) | fresh-context review of one pull request against its acceptance criteria and project rules |
 | [`status-overview`](status-overview/SKILL.md) | generated HTML overview of release tags, PRs, issues, plan progress, and local work |
