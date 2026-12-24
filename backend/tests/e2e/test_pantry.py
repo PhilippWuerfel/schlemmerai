@@ -113,7 +113,8 @@ def test_excluded_ingredients_on_phone_have_their_own_screen(
     page.set_viewport_size(PHONE)
     log_in(page, live_server.url, user.email)
     page.get_by_role("link", name="Einstellungen").click()
-    page.get_by_role("link", name=re.compile("Ausgeschlossene Zutaten")).click()
+    with next_page_loaded(page):
+        page.get_by_role("link", name=re.compile("Ausgeschlossene Zutaten")).click()
     expect(page).to_have_url(re.compile(r"/settings/excluded/$"))
 
     page.get_by_role("searchbox", name="Zutat ausschließen…").fill("haseln")

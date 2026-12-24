@@ -30,7 +30,7 @@ def next_page_loaded(page: Page):
     """Wait in a `with` block for the page that its action opens.
 
     Without its stylesheet a page shows its desktop and phone variants at once,
-    so a locator can match both.
+    so a locator can match both; its scripts do not react to input yet either.
     """
     return page.expect_event("load")
 
