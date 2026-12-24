@@ -94,7 +94,8 @@ def test_account_lifecycle_on_desktop(page: Page, live_server, mailoutbox, csp_v
 def test_preferences_on_phone_use_sheets(page: Page, live_server, user, csp_violations):
     page.set_viewport_size(PHONE)
     log_in(page, live_server.url, user.email)
-    page.get_by_role("link", name="Einstellungen").click()
+    with next_page_loaded(page):
+        page.get_by_role("link", name="Einstellungen").click()
 
     page.get_by_role("button", name="Ernährungsweise").click()
     sheet = page.locator("dialog#sheet-diet")
